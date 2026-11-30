@@ -986,10 +986,13 @@ function wearableCard(slot, item) {
   const card = item.effect ? ringCard(item, selected, slot) : optionCard(item.name, selected, null, null, () => select(slot, item.id), item.check, item.icon);
   if (item.classicId) card.title = `${card.title} · Classic ${item.classicId}`;
   if (item.collab) card.append(el('span', { className: 'badge collab-badge', textContent: `${item.collab.toUpperCase()} COLLAB` }));
-  if (item.released === false) { card.classList.add('unreleased'); if (item.tag === NEW_TAG) card.classList.add('datamine-new'); card.append(unreleasedBadge(item)); }
+  // One label per item: UPCOMING (marked dyeable in the game files but in no shop yet, or a possible crate item) beats every other one, so an item that is
+  // also DATAMINE · NEW is just UPCOMING; otherwise DATAMINE · NEW (the newest version only), FOUNDERS, EXPIRING NX or DATAMINE.
+  const upcoming = (item.upcoming && SHOW_UPCOMING) || !!item.dyeVersion;
+  if (item.released === false) { card.classList.add('unreleased'); if (!upcoming) { if (item.tag === NEW_TAG) card.classList.add('datamine-new'); card.append(unreleasedBadge(item)); } }
   // A possible upcoming item has its own violet look (the Next Crate tab's colour), apart from the blue DATAMINE one, so a card can carry both.
   // The Upcoming tab's cards (unreleased dyeable items) carry the same violet UPCOMING label; the version (whose update newly marked the item dyeable) is in the hover text and the tabs.
-  if ((item.upcoming && SHOW_UPCOMING) || (item.dyeVersion && activeTab === 'upcoming')) { card.classList.add('upcoming-card'); card.append(el('span', { className: 'badge upcoming-badge', title: item.dyeVersion ? `Marked dyeable in the game files, not in the shop yet (unconfirmed) · ${item.dyeVersion}` : 'Possible item for a coming Mystery Fashion Crate (unconfirmed)' }, 'UPCOMING', el('i', { className: 'q-icon', 'aria-hidden': 'true' }))); }
+  if (upcoming) { card.classList.add('upcoming-card'); card.append(el('span', { className: 'badge upcoming-badge', title: item.dyeVersion ? `Not in the shop yet (unconfirmed) · ${item.dyeVersion}` : 'Possible item for a coming Mystery Fashion Crate (unconfirmed)' }, 'UPCOMING', el('i', { className: 'q-icon', 'aria-hidden': 'true' }))); }
   return card;
 }
 
@@ -1123,7 +1126,6 @@ function petCard(x, selected, onClick, title) {
   return b;
 }
 function petNote(c) {
-  if (source === 'datamine') c.append(el('p', { className: 'datamine-note', textContent: 'Showing everything in the game files, including pets and pet equipment that are not released yet.' }));
 }
 const petListed = x => x.released !== false || source === 'datamine';
 function renderPets(c) {
@@ -1186,18 +1188,9 @@ function renderStyles(c, kind) {
 }
 
 // The Upcoming tab: equipment the game files mark as dyeable that is not in the shop yet. UNCONFIRMED, and the page says so (the old explanation, without the seasons).
-let noteOpen = false; // whether the explanation is expanded (kept while the lists redraw)
-const unconfirmedNote = () => {
-  // Three lines when collapsed (Read more opens the rest); one paragraph of inline text so the line clamp counts the whole thing.
-  const text = el('p', { className: `note-text${noteOpen ? '' : ' collapsed'}` },
-    el('strong', { textContent: 'Upcoming items are speculative and based on datamined info. ' }),
-    el('span', { className: 'note-para', textContent: 'These are the only datamined items marked as dyeable that are not in the shop yet. ' }),
-    el('span', { className: 'note-para', textContent: 'Dyeable items have turned up in boxes before, but there is no guarantee that these will.' }));
-  const toggle = el('button', { className: 'note-toggle', type: 'button', textContent: noteOpen ? 'Show less' : 'Read more' });
-  toggle.setAttribute('aria-expanded', String(noteOpen));
-  toggle.onclick = () => { noteOpen = !noteOpen; text.classList.toggle('collapsed', !noteOpen); toggle.textContent = noteOpen ? 'Show less' : 'Read more'; toggle.setAttribute('aria-expanded', String(noteOpen)); };
-  return el('div', { className: 'empty-note unconfirmed', role: 'note' }, el('span', { className: 'empty-badge', textContent: '?', 'aria-hidden': 'true' }), el('div', { className: 'note-main' }, text, toggle));
-};
+const unconfirmedNote = () => // one short paragraph, no line breaks and no Read more
+  el('div', { className: 'empty-note unconfirmed', role: 'note' }, el('span', { className: 'empty-badge', textContent: '?', 'aria-hidden': 'true' }),
+    el('div', { className: 'note-main' }, el('p', { className: 'note-text' }, el('strong', { textContent: 'Upcoming items are speculative and based on datamined info. ' }), 'Up to 50 items are expected to be in the upcoming box. Datamines have been historically accurate, but there is no guarantee.')));
 // ---------- Past tab: every past crate and box and what it held ----------
 const pct = r => `${+r.toFixed(2)}%`; // 2 -> "2%", 2.5 -> "2.5%", 16.67 -> "16.67%"
 function boxCards(box) {
@@ -1275,7 +1268,7 @@ function renderNewMine(c) {
   c.append(row);
   c.append(el('div', { className: 'past-title' }, el('h2', { textContent: `${ver.name} Datamine` }),
     el('p', { className: 'past-meta' }, `Released ${versionDate(ver.released)}`, el('span', { className: 'dot', textContent: '·', 'aria-hidden': 'true' }), `${total} item${total === 1 ? '' : 's'}`)));
-  c.append(infoNote(el('strong', { textContent: 'Newly mined: ' }), 'what the game files gained with this version. In the newest one, items not released yet are badged DATAMINE · NEW. Nothing here is confirmed for a box or a date.'));
+  c.append(infoNote(el('strong', { textContent: 'Newly mined: ' }), 'what the game files gained with this version.'));
   for (const [title, cards] of mined) c.append(el('h3', { className: 'group-title', textContent: `${title} · ${cards.length}` }), el('div', { className: 'grid' }, ...cards));
   for (const sec of styleSecs) {
     c.append(el('h3', { className: 'past-section', textContent: sec.title }));
@@ -1382,9 +1375,12 @@ function renderAbout(c) {
 }
 
 // The Upcoming tab (henehoes pro only), laid out like the old one: every unreleased item the game files mark as dyeable, with the unconfirmed note, a heading per slot and its count.
-// Version tabs filter by the version whose update newly marked an item dyeable (none selected: all of them; v.1.0.0 = marked before the first version listed in data/newly-dyeable.json).
+// A pill per version (as in the other tabs) filters by the version whose update newly marked an item dyeable (v.1.0.0 = marked before the first version listed in
+// data/newly-dyeable.json); it opens on the newest version.
 let upcomingVersion = null;
 function renderUpcoming(c) {
+  const versions = catalog.dyeVersions ?? [];
+  if (!versions.includes(upcomingVersion)) upcomingVersion = versions[versions.length - 1] ?? null;
   const sections = [];
   for (const slot of WEAR_ORDER) {
     const items = (catalog.wearables[slot]?.items ?? []).filter(i => i.dyeVersion && (upcomingVersion == null || i.dyeVersion === upcomingVersion));
@@ -1392,14 +1388,14 @@ function renderUpcoming(c) {
   }
   const total = sections.reduce((n, [, l]) => n + l.length, 0);
   c.append(el('p', { className: 'upcoming-total', textContent: `${total} item${total === 1 ? '' : 's'}${upcomingVersion ? ` in ${upcomingVersion}` : ''}` })); // the overall count, under the title
-  const tabs = el('div', { className: 'past-tabs', role: 'tablist', 'aria-label': 'Version' });
-  for (const v of catalog.dyeVersions ?? []) {
-    const t = el('button', { className: 'past-tab', type: 'button', role: 'tab', textContent: v, title: v === catalog.dyeVersions[0] ? `${v}: marked dyeable before the later versions` : `${v}: newly marked dyeable by that version's update` });
-    t.setAttribute('aria-selected', String(upcomingVersion === v));
-    t.onclick = () => { upcomingVersion = upcomingVersion === v ? null : v; renderContent(true); }; // click again to clear: nothing selected shows all
-    tabs.append(t);
+  const row = el('div', { className: 'pills', role: 'radiogroup', 'aria-label': 'Version' });
+  for (const v of versions) {
+    const pill = el('button', { className: 'pill', type: 'button', role: 'radio', title: `${v} (unconfirmed)` }, v);
+    pill.setAttribute('aria-pressed', String(upcomingVersion === v)); pill.setAttribute('aria-checked', String(upcomingVersion === v));
+    pill.onclick = () => { upcomingVersion = v; renderContent(true); };
+    row.append(pill);
   }
-  c.append(tabs, unconfirmedNote());
+  c.append(row, unconfirmedNote());
   for (const [slot, items] of sections) c.append(el('h3', { className: 'group-title', textContent: `${CHAPTER_TITLES[slot] ?? catalog.wearables[slot].label} · ${items.length}` }), el('div', { className: 'grid' }, ...items.map(i => wearableCard(slot, i))));
   if (!sections.length) c.append(el('p', { className: 'empty', textContent: 'Nothing here.' }));
 }
@@ -1407,7 +1403,6 @@ function renderUpcoming(c) {
 function renderWearable(c, slot) {
   const data = catalog.wearables[slot];
   const grid = el('div', { className: 'grid' });
-  if (RING_SLOTS.includes(slot) && SHOW_DATAMINE_WEARABLES && source === 'datamine') c.append(el('p', { className: 'datamine-note', textContent: 'Showing everything in the game data. Rings marked DATAMINE are not released yet.' }));
   if (hasUpcoming(slot) && crate === 'upcoming') c.append(unconfirmedNote());
   // One list in the game's own id order: in All · Datamine the released and datamined items are mixed as they come, so patterns in what was released show.
   for (const item of data.items.filter(i => inView(slot, i) && matches(i.name) && listedWear(i) && (slot !== 'cap' || hatFit === 'all' || hairEffectOf(i) === hatFit) && (slot !== 'weapon' || worksWithShown(i)))) grid.append(wearableCard(slot, item));
