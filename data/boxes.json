@@ -910,7 +910,6 @@
      "dates": "Nov 25 – Dec 2",
      "start": "2026-11-25T08:00Z",
      "end": "2026-12-02T07:59Z",
-     "latest": true,
      "items": [
       {
        "name": "Dark Musician Headphones",
@@ -1113,6 +1112,216 @@
        "rate": 1.5
       }
      ]
+    },
+    {
+     "id": "mystery-crate-dec2",
+     "name": "Mystery Fashion Crate",
+     "dates": "Dec 2 – Dec 16",
+     "start": "2026-12-02T08:00Z",
+     "latest": true,
+     "items": [
+      {
+       "name": "Gothic Mini Hat",
+       "rate": 2.0
+      },
+      {
+       "name": "Gothic Headband",
+       "rate": 2.0
+      },
+      {
+       "name": "Gothic Overall",
+       "rate": 2.0
+      },
+      {
+       "name": "Gothic Boots",
+       "rate": 2.0
+      },
+      {
+       "name": "Khaki Goggled Beanie",
+       "rate": 1.0
+      },
+      {
+       "name": "Black Snowboard Helmet",
+       "rate": 1.0
+      },
+      {
+       "name": "Black Snowboard Overall",
+       "rate": 2.0
+      },
+      {
+       "name": "Yellow Snowboard Top",
+       "rate": 2.0
+      },
+      {
+       "name": "Yellow Snowboard Pants",
+       "rate": 2.0
+      },
+      {
+       "name": "Snowboard Boots",
+       "rate": 2.0
+      },
+      {
+       "name": "Bat Costume Hood",
+       "rate": 2.5
+      },
+      {
+       "name": "Bat Costume Sweater",
+       "rate": 2.5
+      },
+      {
+       "name": "Dark Purple Jeans",
+       "rate": 2.5
+      },
+      {
+       "name": "Black High Tops",
+       "rate": 2.5
+      },
+      {
+       "name": "Eye Scar",
+       "rate": 1.0
+      },
+      {
+       "name": "Angora Hat",
+       "rate": 2.0
+      },
+      {
+       "name": "Paper Boat Hat",
+       "rate": 1.0
+      },
+      {
+       "name": "Newspaper Cape",
+       "rate": 1.5
+      },
+      {
+       "name": "Ramling Hair Pin",
+       "rate": 2.0
+      },
+      {
+       "name": "Ramling PJs",
+       "rate": 2.0
+      },
+      {
+       "name": "Ramling Slippers",
+       "rate": 2.0
+      },
+      {
+       "name": "Ramling Fur Glove",
+       "rate": 2.0
+      },
+      {
+       "name": "Pink Wool Jacket",
+       "rate": 2.5
+      },
+      {
+       "name": "Vintage Hoodie Jacket",
+       "rate": 2.5
+      },
+      {
+       "name": "Red Turtleneck Sweater",
+       "rate": 2.5
+      },
+      {
+       "name": "Blue Down Parka",
+       "rate": 2.5
+      },
+      {
+       "name": "Denim Skirt & Striped Sox",
+       "rate": 2.5
+      },
+      {
+       "name": "Rolled-Up Jeans",
+       "rate": 2.5
+      },
+      {
+       "name": "Hip Hop Jeans",
+       "rate": 2.5
+      },
+      {
+       "name": "Apple Bubble Gum",
+       "rate": 1.0
+      },
+      {
+       "name": "Pink Angel Wing Cap",
+       "rate": 2.5
+      },
+      {
+       "name": "Pink Angel Uniform",
+       "rate": 2.5
+      },
+      {
+       "name": "Pink Angel Syringe",
+       "rate": 1.0
+      },
+      {
+       "name": "Pink Angel Wing Shoes",
+       "rate": 2.5
+      },
+      {
+       "name": "Pink Ribbon",
+       "rate": 1.0
+      },
+      {
+       "name": "Black Rider Jacket",
+       "rate": 2.0
+      },
+      {
+       "name": "Bohemian Hooded Jacket",
+       "rate": 2.0
+      },
+      {
+       "name": "Red Wild Pants",
+       "rate": 2.5
+      },
+      {
+       "name": "Cargo Pants",
+       "rate": 2.0
+      },
+      {
+       "name": "Frog Claw",
+       "rate": 2.0
+      },
+      {
+       "name": "Big Kimono",
+       "rate": 2.0
+      },
+      {
+       "name": "Coastal Winter Wear",
+       "rate": 2.0
+      },
+      {
+       "name": "Navy Blue Au Luxe",
+       "rate": 2.0
+      },
+      {
+       "name": "Sky Blue Padded Coat",
+       "rate": 2.0
+      },
+      {
+       "name": "Japanesque Dress",
+       "rate": 2.0
+      },
+      {
+       "name": "Kimono Shoes",
+       "rate": 2.0
+      },
+      {
+       "name": "Angora Mustang",
+       "rate": 2.0
+      },
+      {
+       "name": "Orange Pea Coat",
+       "rate": 2.0
+      },
+      {
+       "name": "White Faded Jeans",
+       "rate": 2.0
+      },
+      {
+       "name": "Snowflake Gloves",
+       "rate": 2.0
+      }
+     ],
+     "end": "2026-12-16T07:59Z"
     }
    ]
   },
