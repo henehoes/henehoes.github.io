@@ -829,6 +829,18 @@ await page.screenshot({ path: 'tmp/ui-final.png' });
   const s1 = await play('oneHanded'), s2 = await play('oneHanded');
   check('One-handed swing: the first click plays swing 1 once and rests in the one-handed stance, button pressed', acts(s1).join() === 'swingO1' && s1.rest === 'oneHanded:stand1:0' && (await pressed()) === 'oneHanded', JSON.stringify(s1));
   check('One-handed swing: the next click plays the next swing', acts(s2).length === 1 && /^swingO[23]$/.test(acts(s2)[0]) && s2.rest === 'oneHanded:stand1:0', JSON.stringify(s2));
+  // A picture that fails to load once must not break the pose: it is tried again, and the character still goes back to standing (a failed load
+  // used to stay cached as a failed promise, so one hiccup froze the preview on an attack's last frame). The third swing's pictures are new: each fails its first request.
+  {
+    const failed = new Set(), before = errors.length;
+    const onReq = r => { const u = r.url(); if (/\/sprites\/pose\//.test(u) && !failed.has(u)) { failed.add(u); r.abort('failed'); } else r.continue(); };
+    await page.setRequestInterception(true); page.on('request', onReq);
+    const s3 = await play('oneHanded');
+    page.off('request', onReq); await page.setRequestInterception(false);
+    const stray = errors.splice(before).filter(e => !/Failed to load resource|ERR_FAILED/.test(e)); // the aborted requests log console errors on purpose
+    errors.push(...stray);
+    check('a picture that fails to load once is tried again: the swing still plays and the character goes back to standing', failed.size > 0 && acts(s3).length === 1 && /^swingO[123]$/.test(acts(s3)[0]) && s3.rest === 'oneHanded:stand1:0' && !stray.length, `${failed.size} aborted; ${JSON.stringify(s3)}; ${stray.join(' | ')}`);
+  }
   if (!(await page.$eval('#pose-tools [data-pose="twoHanded"]', b => b.disabled))) {
     const t1 = await play('twoHanded');
     check('Two-handed swing: a new motion starts at its first swing and rests holding the weapon in both hands', acts(t1).join() === 'swingT1' && /^twoHanded:stand[12]:0$/.test(t1.rest), JSON.stringify(t1));
@@ -1011,6 +1023,19 @@ await page.screenshot({ path: 'tmp/ui-final.png' });
   const missing = [];
   for (const [act, frames] of Object.entries(body.actions)) frames.forEach((fr, i) => { for (const t of tones) for (const l of act === 'ladder' ? ['backBody', 'backHead'] : ['body', 'head']) if (!fr.parts.some(p => p.layer === l && p.files[t])) missing.push(`${t}:${act}/${i}:${l}`); });
   check('poses: every skin tone has a body and head picture in every frame of every attack, two-handed and ladder pose', tones.length >= 10 && Object.keys(body.actions).length > 10 && !missing.length, missing.slice(0, 5).join(' '));
+  // Every skin tone has ears in every attack and two-handed frame (the ladder shows the back of the head): a separate humanEar picture, or a head
+  // 39 wide with the ears drawn in (Ghostly and Fair). The extractor once dropped the ear, so ears vanished in the polearm and every other attack pose.
+  const widthOf = f => readFileSync(`public/${f}`).readUInt32BE(16);
+  const noEar = []; let earFrames = 0;
+  for (const [act, frames] of Object.entries(body.actions)) if (act !== 'ladder') frames.forEach((fr, i) => { earFrames++; for (const t of tones) {
+    const ear = fr.parts.some(p => p.layer === 'humanEar' && p.files[t]), wideHead = fr.parts.some(p => p.layer === 'head' && p.files[t] && widthOf(p.files[t]) >= 39);
+    if (!ear && !wideHead) noEar.push(`${t}:${act}/${i}`);
+  } });
+  const earTones = new Set(body.actions.stand2[0].parts.filter(p => p.layer === 'humanEar').flatMap(p => Object.keys(p.files)));
+  check('poses: every skin tone has ears in every attack and two-handed frame (a humanEar picture, or a head with the ears in it)', earFrames > 30 && !noEar.length && earTones.size >= 8, `${noEar.slice(0, 5).join(' ')} ${[...earTones].join()}`);
+  // The ear sits on its own layer at the hair shade's depth, and no worn item hides it (the standing picture keeps its ears under every hat too)
+  const earPart = body.actions.stand2[0].parts.find(p => p.layer === 'humanEar'), shadeZ = JSON.parse(readFileSync('data/zmap.json', 'utf8')).indexOf('hairShade');
+  check('poses: the ear is drawn at the hair shade depth and is never hidden by an item', !!earPart && earPart.z === shadeZ && earPart.hiddenBy === undefined, JSON.stringify(earPart && { z: earPart.z, hiddenBy: earPart.hiddenBy, shadeZ }));
 }
 
 // Hair is the front view only (no backDefault layers: those are the back-facing pose) plus the hair shade, one picture per skin tone

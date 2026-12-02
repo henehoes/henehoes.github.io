@@ -68,9 +68,11 @@ setStageHeight();
 
 // ---------- images ----------
 const imgCache = new Map();
+// A picture that fails to load (a flaky connection, a deploy in progress) is tried twice more and then FORGOTTEN: it used to stay in the cache as a
+// failed promise, so one hiccup broke every later draw that needed it (the preview stopped on an attack's last frame and never went back to standing).
 function loadImg(file) {
   if (!imgCache.has(file)) {
-    imgCache.set(file, new Promise((resolve, reject) => {
+    const once = () => new Promise((resolve, reject) => {
       const im = loadCors(new Image());
       im.onload = () => {
         const c = document.createElement('canvas');
@@ -81,7 +83,10 @@ function loadImg(file) {
       };
       im.onerror = () => reject(new Error(`failed to load ${file}`));
       im.src = assetUrl(file);
-    }));
+    });
+    const p = (async () => { for (let n = 0; ; n++) { try { return await once(); } catch (e) { if (n >= 2) throw e; await new Promise(r => setTimeout(r, 500 * (n + 1))); } } })();
+    imgCache.set(file, p);
+    p.catch(() => imgCache.delete(file));
   }
   return imgCache.get(file);
 }
@@ -1606,16 +1611,21 @@ async function playPose(name) {
   if (motion) motionStep = (pose.name === name ? motionStep + 1 : 0) % motion.acts.length; // a ladder in between keeps the count
   const act = motion ? motion.acts[motionStep] : name, frames = body.actions[act];
   const back = motion ? { name, act: motion.rest, frame: 0 } : resting;
-  await Promise.all(frames.map((_, frame) => buildLayers(state, { name, act, frame })));
+  // The stance it goes back to is built too, so the last step does not wait for the network
+  try { await Promise.all([...frames.map((_, frame) => buildLayers(state, { name, act, frame })), buildLayers(state, back)]); } catch { if (run === poseRun) flash('Could not load the pictures for this pose'); return; }
   if (run !== poseRun) return;
   if (motion) resting = back;
-  for (let round = 0; round < (motion ? 1 : 2); round++) for (let i = 0; i < frames.length; i++) {
-    pose = { name, act, frame: i }; poseButtons();
-    await renderPreview();
-    await sleep(frames[i].delay);
-    if (run !== poseRun) return;
-  }
-  pose = back; poseButtons(); return renderPreview();
+  try {
+    for (let round = 0; round < (motion ? 1 : 2); round++) for (let i = 0; i < frames.length; i++) {
+      pose = { name, act, frame: i }; poseButtons();
+      await renderPreview();
+      await sleep(frames[i].delay);
+      if (run !== poseRun) return;
+    }
+  } catch { /* a picture failed mid-pose: fall through to the stance below */ }
+  if (run !== poseRun) return;
+  pose = back; poseButtons();
+  try { return await renderPreview(); } catch { stopPose(); poseButtons(); return renderPreview().catch(() => {}); } // the stance cannot be drawn: plain standing, never a frozen last frame
 }
 const stopPose = () => { poseRun++; pose = resting = { name: 'stand' }; };
 // The pose buttons' icons: 16 x 16 pixel drawings of each weapon (designed by the user) and a ladder, in the button's ink. A letter is a

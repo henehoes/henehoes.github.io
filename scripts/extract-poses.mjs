@@ -62,7 +62,7 @@ const follow = (node, img) => { // a frame or part that is a link to another one
 function pieces(frame, img) {
   const out = [];
   for (const c of frame?.wzProperties() ?? []) {
-    const name = c.getName(); if (name === 'delay' || name === 'face' || name === 'move' || /ear$/i.test(name) && name !== 'accessoryEar') continue;
+    const name = c.getName(); if (name === 'delay' || name === 'face' || name === 'move' || /ear$/i.test(name) && name !== 'accessoryEar' && name !== 'humanEar') continue; // the elf ear variants (ear, lefEar, highlefEar) stay out; humanEar is the skin's ear: it was dropped until 2026-12-02, so ears vanished in every attack pose
     const node = follow(c, img); if (!node) continue;
     if (name === 'hairShade') {
       const byPic = new Map();
@@ -85,7 +85,8 @@ function pieces(frame, img) {
 function piece(name, own, p, tones) {
   const [ox, oy] = originOf(own), maps = {};
   for (const m of own.getFromPath('map')?.wzProperties() ?? []) { const v = val(m); if (Array.isArray(v)) maps[m.getName()] = v; }
-  return { name, p, origin: [ox, oy], maps, layer: typeof str(own, 'z') === 'string' ? str(own, 'z') : name, ...(tones && { tones }) };
+  // The skin's ear is drawn at the hair shade's depth (the game's own z) but on its own layer, so a helmet does not hide it: the standing picture keeps it too.
+  return { name, p, origin: [ox, oy], maps, layer: name === 'humanEar' ? 'humanEar' : typeof str(own, 'z') === 'string' ? str(own, 'z') : name, ...(tones && { tones }) };
 }
 // Places pieces onto the points placed so far (and adds their own points). Returns [{ piece, x, y }] (top-left, game coordinates).
 function place(list, points) {
@@ -121,6 +122,8 @@ for (const act of ACTIONS) {
     for (const tone of SKIN_TONES) {
       const pts = {};
       const placed = place([...pieces(frameOf(bodyImg(tone), `${act}/${i}`), bodyImg(tone)), ...pieces(frameOf(headImg(tone), `${act}/${i}`), headImg(tone))], pts);
+      // Every skin has ears: a separate humanEar picture, or (Ghostly, Fair) a 39-wide head with the ears drawn in. One without either lost its ears (2026-12-02).
+      if (!placed.some(({ pc }) => pc.name === 'humanEar' || pc.name === 'head' && pc.p.getWidth() >= 39)) throw new Error(`skin tone ${tone} has no ears in ${act} frame ${i}: no humanEar picture and a narrow head`);
       if (tone === 0) Object.assign(points, pts);
       for (const { pc, x, y } of placed) {
         const k = `${pc.name}|${x}|${y}`;
