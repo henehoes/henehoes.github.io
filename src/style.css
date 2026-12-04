@@ -374,11 +374,15 @@ input { font: inherit; border-radius: 0; }
 /* ---- Past tab ---- */
 .pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 3px 4px; }
 .pill { padding: 5px 11px; border: 2px solid var(--sepia); background: var(--paper); color: var(--sepia); font: 11px var(--font-label); letter-spacing: .03em; cursor: pointer; }
-.pill { display: inline-flex; align-items: center; gap: 7px; }
+.pill { display: inline-flex; align-items: center; gap: 7px; max-width: 100%; overflow-wrap: anywhere; text-align: left; }
 .sale-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: #b3aca0; box-shadow: 0 0 0 1px var(--paper); }
 .sale-dot.on { background: #2fa24f; }
 .sale-dot.upcoming { background: #f0b400; } /* a box that has not started yet */
 .pill:hover { background: var(--paper-deep); }
+.pill-group { display: contents; } /* the radio group takes no box of its own, so its pills wrap together with the "View N more" pill */
+.pill[hidden], .pill-more[hidden] { display: none; }
+.pill-more { padding: 5px 11px; border: 2px dashed var(--sepia); background: transparent; color: var(--sepia); font: 11px var(--font-label); letter-spacing: .03em; cursor: pointer; }
+.pill-more:hover { background: var(--paper-deep); }
 .pill[aria-pressed="true"] { background: var(--sepia); color: var(--paper); }
 
 /* The selected box's title on the Released tab: the name, then dates and size. */
