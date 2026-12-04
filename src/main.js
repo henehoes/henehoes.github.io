@@ -1438,12 +1438,16 @@ function renderUpcoming(c) {
   if (!sections.length) c.append(el('p', { className: 'empty', textContent: 'Nothing here.' }));
 }
 
+const relMs = item => item.rel ? Date.parse(item.rel) : 0; // an item's release date (the start of its box); 0 for one with no known date
 function renderWearable(c, slot) {
   const data = catalog.wearables[slot];
   const grid = el('div', { className: 'grid' });
   if (hasUpcoming(slot) && crate === 'upcoming') c.append(unconfirmedNote());
   // One list in the game's own id order: in All · Datamine the released and datamined items are mixed as they come, so patterns in what was released show.
-  for (const item of data.items.filter(i => inView(slot, i) && matches(i.name) && listedWear(i) && (slot !== 'cap' || hatFit === 'all' || hairEffectOf(i) === hatFit) && (slot !== 'weapon' || worksWithShown(i)))) grid.append(wearableCard(slot, item));
+  const shown = data.items.filter(i => inView(slot, i) && matches(i.name) && listedWear(i) && (slot !== 'cap' || hatFit === 'all' || hairEffectOf(i) === hatFit) && (slot !== 'weapon' || worksWithShown(i)));
+  // The Released view runs newest release first, then by id (an item with no date, `rel`, last); All · Datamine keeps the id order.
+  if (!(SHOW_DATAMINE_WEARABLES && source === 'datamine')) shown.sort((a, b) => relMs(b) - relMs(a) || a.id - b.id);
+  for (const item of shown) grid.append(wearableCard(slot, item));
   for (const p of (data.placeholders ?? []).filter(p => matches(p.name))) grid.append(placeholderCard(p));
   c.append(grid);
 }

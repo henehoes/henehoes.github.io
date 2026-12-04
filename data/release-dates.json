@@ -1,0 +1,4 @@
+{
+  "_comment": "Release dates (ISO, UTC) of released wearables that are in no box in boxes.json, by Classic id: the Frieren collab clothes, weapons and shoes, and the Founder's, Classic Beginnings and MapleStory Fest rings. build-catalog.mjs gives every other released item the start of its box. An item with no date here is listed last in the Released view (warnings.noReleaseDate lists them). Hand-maintained: add the date when it is known, then run node scripts/build-catalog.mjs.",
+  "dates": {}
+}

@@ -223,6 +223,22 @@ catalog.boxes = read('data/boxes.json').groups.map(g => ({ id: g.id, title: g.ti
     warnings.boxUnresolved.push(`${b.name}: ${it.name}`); return [];
   }) })) }));
 
+// Release date of each released wearable (`rel`, an ISO date): the start of the box that holds it (the earliest, if it is in several). An item in no box
+// (the Frieren collab, the Founder's, Classic Beginnings and MapleStory Fest rings) takes its date from data/release-dates.json, which is filled in by hand;
+// without one it has no `rel` and the Released view lists it last. The Released view sorts by it, latest first, then by id; All · Datamine stays in id order.
+const boxStart = new Map(); // `${slot}|${id}` -> ISO start
+for (const g of catalog.boxes) for (const b of g.boxes) if (b.start) for (const it of b.items) if (it.kind === 'wearable') {
+  const k = `${it.slot}|${it.id}`;
+  if (!boxStart.has(k) || Date.parse(b.start) < Date.parse(boxStart.get(k))) boxStart.set(k, b.start);
+}
+const handDates = read('data/release-dates.json').dates ?? {};
+warnings.noReleaseDate = [];
+for (const [slot, data] of Object.entries(catalog.wearables)) for (const it of data.items) {
+  if (it.released === false) continue;
+  const d = boxStart.get(`${slot}|${it.id}`) ?? handDates[it.id];
+  if (d) it.rel = d; else warnings.noReleaseDate.push(`${slot} ${it.id} ${it.name}`);
+}
+
 // Hats the Fit filter files as Helmet by hand (they cover the face or most of the head although their slot codes do not hide the hair).
 for (const it of catalog.wearables.cap?.items ?? []) if (rules.fitHelmet?.includes(it.id)) it.fit = 'helmet';
 // Datamined clothing, weapons and rings (released: false) go in a file of their own, public/catalog-datamine.json: only a VITE_DATAMINE=1

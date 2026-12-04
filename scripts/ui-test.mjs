@@ -114,6 +114,15 @@ await (await page.$$('#content .grid .card:not(.placeholder)'))[0].click(); awai
 const slotsNow = async () => (await page.$$('#colour .slot')).length, slidersNow = async () => (await page.$$('#colour .slider')).length;
 const worn0 = await slotsNow();
 await clickTab('Hat'); await settle();
+// The Released view runs newest release first (the start of the item's box), then by id; an item with no known date comes last
+const releaseWant = slot => CAT[slot].items.filter(i => i.released !== false && !i.upcoming).sort((x, y) => (y.rel ? Date.parse(y.rel) : 0) - (x.rel ? Date.parse(x.rel) : 0) || x.id - y.id).map(i => i.name);
+const cardNames = () => page.$$eval('#content .grid .card', cs => cs.map(c => c.title.split(' · ')[0]));
+const hatsShown = await cardNames(), hatsWant = releaseWant('cap');
+check('Hat tab: released hats are listed newest release first, then by id (the Dec 2 crate leads, undated items last)', JSON.stringify(hatsShown) === JSON.stringify(hatsWant) && CAT.cap.items.find(i => i.name === hatsWant[0]).rel?.startsWith('2026-12-02') && !CAT.cap.items.find(i => i.name === hatsWant.at(-1)).rel, JSON.stringify([hatsShown.slice(0, 4), hatsWant.slice(0, 4)]));
+await clickTab('Overall'); await settle();
+const overallsShown = await cardNames();
+check('Overall tab: released overalls are listed newest release first, then by id', JSON.stringify(overallsShown) === JSON.stringify(releaseWant('longcoat')), JSON.stringify([overallsShown.slice(0, 4), releaseWant('longcoat').slice(0, 4)]));
+await clickTab('Hat'); await settle();
 await page.type('.search-input', 'Aura Hair'); await settle(); await (await page.$$('#content .grid .card'))[0].click(); await settle();
 check('an item the game cannot dye (Aura Hair (Hat)) has no colour sliders and says why', await slotsNow() === worn0 + 1 && await slidersNow() === 0 && /can't be dyed/.test(await page.$eval('#colour .hint', e => e.textContent)));
 await (await page.$$('#content .grid .card'))[0].click(); await settle();
@@ -195,8 +204,8 @@ check('changing face colour changes preview', (await pixels()).h !== f1.h);
 
 // Wearable with HSB
 await clickTab('Overall'); await settle();
-const outfit = await page.$$('#content .grid .card:not(.none)');
-await outfit[1].click(); await settle();
+const outfitName = CAT.longcoat.items.filter(i => i.released !== false && !i.upcoming).sort((a, b) => a.id - b.id)[1].name; // the second overall by id, a dyeable one (the list now runs by release, so not by position)
+await page.evaluate(n => [...document.querySelectorAll('#content .grid .card:not(.none)')].find(c => c.title.split(' · ')[0] === n).click(), outfitName); await settle();
 const w0 = await pixels();
 const hue = await page.$('#s-Tone');
 check('tone slider appears after choosing an overall', !!hue);
@@ -463,7 +472,7 @@ check('Chestnut is listed under male hair', (await names()).includes('Chestnut')
   const showSource = async label => { await page.evaluate(l => [...document.querySelectorAll('#source .seg button')].find(b => b.textContent === l).click(), label); await settle(); };
   const labels = () => page.$$eval('#content .card .label', e => e.map(x => x.textContent));
   const tagCards = await labels();
-  check('Name tag, Released: the seven released tags, White Label Ring first and only once', JSON.stringify(tagCards) === JSON.stringify(['White Label Ring', 'Classic Beginnings Label Ring', 'MapleStory Fest 2026 Label Ring', "Founder's Label Ring", 'Chocolate Label Ring', 'Frog Label Ring', 'Ink-and-Wash Painting Name Tag Ring']), tagCards.join(', '));
+  check('Name tag, Released: the seven released tags, newest release first (Frog Label Ring), the three with no known date last, White Label Ring only once', JSON.stringify(tagCards) === JSON.stringify(['Frog Label Ring', 'White Label Ring', 'Chocolate Label Ring', 'Ink-and-Wash Painting Name Tag Ring', 'Classic Beginnings Label Ring', 'MapleStory Fest 2026 Label Ring', "Founder's Label Ring"]), tagCards.join(', '));
   check(DM ? 'Name tag: the Released / All · Datamine switch is above the search box' : 'Name tag: no datamine switch', await page.evaluate(() => [...document.querySelectorAll('#source .seg button')].map(b => b.textContent).join('|')) === (DM ? 'Released|All · Datamine' : ''));
   if (DM) await showSource('All · Datamine');
   const allTags = await labels();
@@ -482,7 +491,7 @@ check('Chestnut is listed under male hair', (await names()).includes('Chestnut')
   if (DM) await showSource('Released');
   await clickTab('Chat Ring'); await settle();
   const chatCards = await labels();
-  check('Chat bubble, Released: the eight released bubbles', JSON.stringify(chatCards) === JSON.stringify(['Kitty Chat Ring', 'Teddy Bear Chat Ring', 'Classic Beginnings Chat Ring', 'MapleStory Fest 2026 Chat Ring', "Founder's Chat Ring", 'Ink-and-Wash Thought Bubble Ring', 'Chocolate Chat Ring', 'Frog Word Bubble Ring']), chatCards.join(', '));
+  check('Chat bubble, Released: the eight released bubbles, newest release first (Frog Word Bubble Ring), the three with no known date last', JSON.stringify(chatCards) === JSON.stringify(['Frog Word Bubble Ring', 'Teddy Bear Chat Ring', 'Kitty Chat Ring', 'Ink-and-Wash Thought Bubble Ring', 'Chocolate Chat Ring', 'Classic Beginnings Chat Ring', 'MapleStory Fest 2026 Chat Ring', "Founder's Chat Ring"]), chatCards.join(', '));
   if (DM) {
   await showSource('All · Datamine');
   check('Chat bubble, All · Datamine: all 81 bubbles', (await labels()).length === 81 && (await page.$$('#content .card .unreleased-badge')).length === 73, String((await labels()).length));
