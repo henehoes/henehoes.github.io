@@ -555,7 +555,7 @@ function renderTabs() {
     t.title = label;
     if (active) t.append(el('span', { className: 'tick', title: 'Equipped' }));
     if (needsFix.has(key)) t.append(el('span', { className: 'fix', title: 'Has placeholders to fix', textContent: '!' }));
-    t.onclick = () => { activeTab = key; if (key === 'past') { pastBox = latestBox().id; pastDatamine = false; } search = ''; note(''); renderTabs(); renderFilters(); renderContent(); };
+    t.onclick = () => { activeTab = key; if (key === 'past') { pastBox = latestBox().id; pastDatamine = false; pillsOpen.clear(); } search = ''; note(''); renderTabs(); renderFilters(); renderContent(); };
     tabs.append(t);
   };
   add('search', 'Search', false, 'lookup');
@@ -1229,8 +1229,41 @@ let datamineVersion = null; // the version open in the Datamine category (catalo
 const versionDate = (iso, month = 'long') => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month, year: 'numeric', timeZone: 'UTC' }); // '18 November 2026'
 const pillLabel = b => b.pill && b.dates ? `${b.dates} · ${b.pill}` : (b.dates ?? b.pill); // date first, then the name where there is one
 const allBoxes = () => catalog.boxes.flatMap(g => g.boxes);
-const latestBox = () => allBoxes().find(b => b.latest) ?? allBoxes()[0]; // the Released tab always opens on the newest box
+const latestBox = () => allBoxes().find(b => b.latest) ?? releaseOrder(catalog.boxes[0].boxes)[0]; // the Released tab always opens on the newest box
 const groupOf = box => catalog.boxes.find(g => g.boxes.some(x => x.id === box.id));
+// Release pills (crates, styles, game versions) grow with every release, so they run newest first: what is coming, then what is on sale, then the past
+// (each by start, latest first). Fixed lists (weapon types, tabs) keep their own order and do not use any of this.
+const releaseBand = b => isUpcoming(b) ? 0 : onSale(b) ? 1 : 2;
+const releaseOrder = boxes => [...boxes].sort((x, y) => releaseBand(x) - releaseBand(y) || startMs(y) - startMs(x));
+const PILL_ROWS = 2; // a release list shows this many rows of pills, the last slot being "View N more"
+const pillsOpen = new Set(); // release lists (by key) whose rest is showing; cleared whenever a tab or category is opened, so each opens on two rows
+// Draws the radio pills into c as a wrapped row; when they run past PILL_ROWS rows, the ones that do not fit hide behind a "View N more" pill ("Show fewer" once open).
+// The selected pill never hides. The cut is measured (it depends on the window), so it is redone when the width changes or the fonts arrive.
+function releasePills(c, key, label, pills) {
+  const group = el('div', { className: 'pill-group', role: 'radiogroup', 'aria-label': label }, ...pills);
+  const more = el('button', { className: 'pill-more', type: 'button' });
+  const row = el('div', { className: 'pills' }, group, more);
+  const rows = () => new Set([...pills, more].filter(e => !e.hidden).map(e => e.offsetTop)).size;
+  const fit = () => {
+    for (const p of pills) p.hidden = false;
+    more.hidden = true;
+    if (rows() <= PILL_ROWS) return; // everything fits: no toggle
+    const open = pillsOpen.has(key);
+    more.hidden = false; more.setAttribute('aria-expanded', String(open));
+    if (open) { more.textContent = 'Show fewer'; return; }
+    const hideable = pills.filter(p => p.getAttribute('aria-pressed') !== 'true').reverse(); // from the oldest
+    for (let n = 1; n <= hideable.length; n++) {
+      hideable[n - 1].hidden = true;
+      more.textContent = `View ${n} more`;
+      if (rows() <= PILL_ROWS) break;
+    }
+  };
+  more.onclick = () => { if (!pillsOpen.delete(key)) pillsOpen.add(key); fit(); };
+  c.append(row); fit();
+  let width = row.clientWidth;
+  new ResizeObserver(() => { if (row.clientWidth !== width) { width = row.clientWidth; fit(); } }).observe(row);
+  document.fonts?.ready.then(() => row.isConnected && fit());
+}
 // A box is on sale from its start until the end of its last minute; no `end` means it has not been given one, so it still is.
 const saleEnd = endMs;
 const onSale = box => Date.now() >= Date.parse(box.start ?? 0) && Date.now() < saleEnd(box);
@@ -1263,14 +1296,14 @@ function renderNewMine(c) {
   }
   const total = mined.reduce((n, [, l]) => n + l.length, 0) + catalog.hair.filter(s => s.mined === ver.name).length + catalog.face.filter(s => s.mined === ver.name).length;
   // Like a box in the other categories: a pill per version (with its release date), then the title with the date and size, then the groups.
-  const row = el('div', { className: 'pills', role: 'radiogroup', 'aria-label': 'Game versions' });
+  const pills = [];
   for (const v of versions) {
     const pill = el('button', { className: 'pill', type: 'button', role: 'radio', title: `${v.name}, released ${versionDate(v.released)}` }, `${v.name} · ${versionDate(v.released, 'short')}`);
     pill.setAttribute('aria-pressed', String(v.name === ver.name)); pill.setAttribute('aria-checked', String(v.name === ver.name));
     pill.onclick = () => { datamineVersion = v.name; renderContent(true); };
-    row.append(pill);
+    pills.push(pill);
   }
-  c.append(row);
+  releasePills(c, 'datamine', 'Game versions', pills);
   c.append(el('div', { className: 'past-title' }, el('h2', { textContent: `${ver.name} Datamine` }),
     el('p', { className: 'past-meta' }, `Released ${versionDate(ver.released)}`, el('span', { className: 'dot', textContent: '·', 'aria-hidden': 'true' }), `${total} item${total === 1 ? '' : 's'}`)));
   c.append(infoNote(el('strong', { textContent: 'Newly mined: ' }), 'what the game files gained with this version.'));
@@ -1284,8 +1317,8 @@ function renderNewMine(c) {
   }
 }
 function renderPast(c) {
-  // A tab per category (Mystery Fashion Crates, Mystery Styles, Aurora Stamp Shop); the selected category's boxes are pills, in date order,
-  // and the selected box's title and items are drawn below. Picking a category opens its newest box (the last pill).
+  // A tab per category (Mystery Fashion Crates, Mystery Styles, Aurora Stamp Shop); the selected category's boxes are pills, newest first (releaseOrder),
+  // and the selected box's title and items are drawn below. Picking a category opens its newest box (the first pill).
   const all = allBoxes();
   if (!all.some(b => b.id === pastBox)) pastBox = latestBox().id;
   const current = groupOf(all.find(b => b.id === pastBox));
@@ -1293,27 +1326,27 @@ function renderPast(c) {
   for (const g of catalog.boxes) {
     const t = el('button', { className: 'past-tab', type: 'button', role: 'tab', textContent: g.tab ?? g.title, title: g.title });
     t.setAttribute('aria-selected', String(!pastDatamine && g.id === current.id));
-    t.onclick = () => { pastDatamine = false; pastBox = (g.boxes.find(b => b.latest) ?? g.boxes[g.boxes.length - 1]).id; renderContent(true); };
+    t.onclick = () => { pastDatamine = false; pillsOpen.clear(); pastBox = (g.boxes.find(b => b.latest) ?? releaseOrder(g.boxes)[0]).id; renderContent(true); };
     tabs.append(t);
   }
   if (SHOW_DATAMINE_WEARABLES) { // henehoes pro: a last category, Datamine, lists everything the latest patch's files newly added
     const t = el('button', { className: 'past-tab', type: 'button', role: 'tab', textContent: 'Datamine', title: 'Datamine: what each game version added to the game files' });
     t.setAttribute('aria-selected', String(pastDatamine));
-    t.onclick = () => { pastDatamine = true; datamineVersion = null; renderContent(true); }; // opens on the newest version
+    t.onclick = () => { pastDatamine = true; datamineVersion = null; pillsOpen.clear(); renderContent(true); }; // opens on the newest version
     tabs.append(t);
   }
   c.append(tabs);
   if (pastDatamine && SHOW_DATAMINE_WEARABLES) return renderNewMine(c);
-  const row = el('div', { className: 'pills', role: 'radiogroup', 'aria-label': current.title });
-  for (const box of current.boxes) {
+  const pills = [];
+  for (const box of releaseOrder(current.boxes)) {
     const btn = el('button', { className: 'pill', type: 'button', role: 'radio', title: box.name + (box.dates ? ` (${box.dates})` : '') }, el('span', { className: 'sale-dot', 'aria-hidden': 'true' }), pillLabel(box));
     const dot = btn.firstChild; dot.dataset.end = saleEnd(box); dot.dataset.start = startMs(box); paintSaleDot(dot, saleState(box)); // yellow before the start, green while on sale, grey once off sale
     if (isUpcoming(box)) wakeAt(startMs(box)); else if (saleEnd(box) > Date.now()) wakeAt(saleEnd(box));
     btn.setAttribute('aria-pressed', String(box.id === pastBox)); btn.setAttribute('aria-checked', String(box.id === pastBox));
     btn.onclick = () => { pastBox = box.id; renderContent(true); };
-    row.append(btn);
+    pills.push(btn);
   }
-  c.append(row);
+  releasePills(c, current.id, current.title, pills);
   const box = all.find(b => b.id === pastBox), { groups, styles } = boxCards(box);
   const count = [...groups.values()].reduce((n, l) => n + l.length, 0) + styles.reduce((n, sec) => n + sec.subs.reduce((m, sub) => m + sub.builders.length, 0), 0);
   // The selected box's title: the name large, then its dates and size. Not an alert box.
