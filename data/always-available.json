@@ -1,0 +1,13 @@
+{
+  "_comment": "Faces and hairs that can be had at any time, not from a box: from character creation, or from the Signature Face / Signature Hair coupons. Hand-maintained from lists supplied by the owner (2026-12-04), by the catalogue's style name (exact) and gender. build-catalog.mjs puts the label on the style as `src` and warns about any name it cannot find; the Equipped panel's Availability line shows it. Only the released entry of a name counts (there is an unreleased female Cutie Hair).",
+  "sources": [
+    { "label": "Character Creation", "kind": "face", "gender": "male", "styles": ["Defiant Face", "Confident Face", "Prudent Face"] },
+    { "label": "Character Creation", "kind": "face", "gender": "female", "styles": ["Defiant Face", "Prudent Face", "Intelligent Face"] },
+    { "label": "Character Creation", "kind": "hair", "gender": "male", "styles": ["Toben Hair", "Unkempt Hair", "Shaved Hair"] },
+    { "label": "Character Creation", "kind": "hair", "gender": "female", "styles": ["Cutie Hair", "Edgy", "Rockstar Hair"] },
+    { "label": "Signature Hair", "kind": "hair", "gender": "female", "styles": ["Bridget", "Jolie", "Holla' Back 'Do", "Veronica", "Rastafari Hair", "Penelope Hair"] },
+    { "label": "Signature Hair", "kind": "hair", "gender": "male", "styles": ["Bowl Cut", "Line Scratch Hair", "Chestnut", "Mohecan Shaggy 'Do", "Medium Cornrows", "Mane"] },
+    { "label": "Signature Face", "kind": "face", "gender": "male", "styles": ["Smart Aleck", "Cool Guy Gaze", "Insomniac Daze", "Look of Wonder", "Wisdom Glance", "Babyface Pout"] },
+    { "label": "Signature Face", "kind": "face", "gender": "female", "styles": ["Curious Look", "Hera's Radiance", "Gentle Glow", "Hopeless Gaze", "Wide-eyed Girl", "Babyface Pout"] }
+  ]
+}

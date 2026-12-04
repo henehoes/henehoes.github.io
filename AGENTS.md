@@ -181,7 +181,7 @@ A tab shows a check (`.tick`) when something in it is worn (never on Look Book, 
   - Wearables: Tone/Chroma/Brightness sliders with typed number boxes (`sliderRow`; gradient tracks) plus Random dye (full range) and Reset colour, or the can't-be-dyed note.
   - Weapons add a "Works with" chip section.
   - Rings: the Name box or a note.
-- Every panel ends with **Availability** (`availability`, `BOX_NOUN`): "Available now · N days left · Mystery Face", "Last available … ago", "Not in any Mystery box on record" or "Not released yet".
+- Every panel ends with **Availability** (`availability`, `BOX_NOUN`): "Available now · N days left · Mystery Face", "Last available … ago", "Not in any Mystery box on record" or "Not released yet". A face or hair that can be had any time says where instead of "Last available" or "Coming": "Available now · Character Creation", "· Signature Face" or "· Signature Hair" (a box on sale now still shows first, with its time left). The lists are `data/always-available.json` (owner, 2026-12-04, by exact style name and gender; build-catalog puts the label on the style as `src` and warns about unresolved names). Wisdom Glance is male only; the female creation face is Intelligent Face, not Intelligent Eyes.
 - Empty state: an info note (says "above" on phones, `narrowLayout`).
 
 **Stage tools.**

@@ -1130,6 +1130,29 @@ await page.screenshot({ path: 'tmp/ui-final.png' });
   if (DM) check('Availability: a Founder\'s item (Manji\'s Clothes) says "Not available", a 10-day equip (Green Picnicwear) says "Not released yet"', (await availability('Overall', "Manji's Clothes", 'All · Datamine')) === 'Not available' && (await availability('Overall', 'Green Picnicwear', 'All · Datamine')) === 'Not released yet');
 }
 
+// Availability for faces and hairs that can be had any time (data/always-available.json): the line names where, and none of them says "Not in any Mystery box on record"
+{
+  const wornAvail = async (tab, name) => {
+    await clickTab(tab); await settle();
+    const found = await page.evaluate(n => { const c = [...document.querySelectorAll('#content .card')].find(c => c.querySelector('.label')?.textContent === n); c?.click(); return !!c; }, name); await settle();
+    const text = await page.$eval('#colour .avail', e => e.textContent).catch(() => null);
+    await page.evaluate(() => [...document.querySelectorAll('#colour .slot .remove')].forEach(b => b.click())); await settle();
+    return found ? text : 'no card ' + name;
+  };
+  const FACE = JSON.parse(readFileSync('public/catalog.json', 'utf8')).face;
+  const want = (label, name) => FACE.filter(f => f.style === name && f.src?.includes(label)).length > 0;
+  check('Availability: a character creation face says "Available now · Character Creation"', want('Character Creation', 'Defiant Face') && (await wornAvail('Face', 'Defiant Face')) === 'Available now · Character Creation');
+  check('Availability: a Signature Face says "Available now · Signature Face"', want('Signature Face', 'Babyface Pout') && (await wornAvail('Face', 'Babyface Pout')) === 'Available now · Signature Face');
+  const CAT = JSON.parse(readFileSync('public/catalog.json', 'utf8'));
+  const hairSrc = (name, gender) => CAT.hair.find(h => h.style === name && h.gender === gender && h.released !== false)?.src;
+  check('Availability data: Wisdom Glance is a Signature Face for males only; Intelligent Face (female) is character creation; the unreleased Cutie Hair has no source',
+    CAT.face.find(f => f.style === 'Wisdom Glance' && f.gender === 'male')?.src?.join() === 'Signature Face' && !CAT.face.find(f => f.style === 'Wisdom Glance' && f.gender === 'female')?.src
+    && CAT.face.find(f => f.style === 'Intelligent Face' && f.gender === 'female')?.src?.join() === 'Character Creation' && !CAT.face.find(f => f.style === 'Intelligent Eyes')?.src && !CAT.hair.find(h => h.style === 'Cutie Hair' && h.released === false)?.src);
+  check('Availability data: hairs - Toben (male) and Edgy (female) are character creation, Bowl Cut (male) and Veronica (female) are Signature Hair; 18 faces and 18 hairs have a source in all',
+    hairSrc('Toben Hair', 'male')?.join() === 'Character Creation' && hairSrc('Edgy', 'female')?.join() === 'Character Creation' && hairSrc('Bowl Cut', 'male')?.join() === 'Signature Hair' && hairSrc('Veronica', 'female')?.join() === 'Signature Hair'
+    && CAT.face.filter(f => f.src).length === 18 && CAT.hair.filter(h => h.src).length === 18, JSON.stringify([CAT.face.filter(f => f.src).length, CAT.hair.filter(h => h.src).length]));
+}
+
 // Pets and pet equipment. Two tabs of their own, above the Look Book.
 {
   const PETS = JSON.parse(readFileSync('public/catalog.json', 'utf8')).pets;

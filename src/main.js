@@ -840,7 +840,7 @@ const panelSection = (title, ...kids) => el('section', { className: 'panel-secti
 // The Equipped panel (left): what I am wearing as sprites, and the colour settings of the one I select.
 // Face and hair show every colour of the chosen style; a wearable shows hue, chroma and brightness.
 // The Availability section of a worn item's panel: whether it is in a box on sale now, or when it was last available, from the boxes in data/boxes.json.
-// The box's group names what it was ("Mystery Face", "Mystery Hair", "Mystery Fashion Crate"). An item in no box we know of says so, and one that is not released says that.
+// A face or hair that can be had at any time (`src`, from data/always-available.json) says where. The box's group names what it was ("Mystery Face", "Mystery Hair", "Mystery Fashion Crate"). An item in no box we know of says so, and one that is not released says that.
 const BOX_NOUN = { 'mystery-crates': () => 'Mystery Fashion Crate', aurora: () => 'Aurora Stamp Shop', 'mystery-styles': kind => kind === 'face' ? 'Mystery Face' : 'Mystery Hair' };
 function availability(target) {
   const kind = target === 'face' || target === 'hair' ? target : 'wearable';
@@ -851,6 +851,7 @@ function availability(target) {
   const line = (dot, text) => el('p', { className: `ends-line avail${dot === 'upcoming' ? ' upcoming' : dot ? '' : ' ended'}` }, el('i', { className: 'ends-dot', 'aria-hidden': 'true' }), el('span', { textContent: text }));
   const now = found.find(f => onSale(f.b));
   if (now) return line(true, `Available now${now.b.end ? ` · ${leftText(saleEnd(now.b) - Date.now(), isDay(now.b.end))}` : ''} · ${now.noun}`);
+  if (item.src) return line(true, `Available now · ${item.src.join(' · ')}`); // character creation and the Signature Face / Hair coupons: always on, so they beat "Coming" and "Last available"
   const soon = found.filter(f => isUpcoming(f.b)).sort((x, y) => startMs(x.b) - startMs(y.b))[0];
   if (soon) return line('upcoming', `Coming ${startsText(startMs(soon.b)).replace(/^Starts /, '')} · ${soon.noun}`);
   const last = found.filter(f => !isUpcoming(f.b)).sort((x, y) => saleEnd(y.b) - saleEnd(x.b))[0];

@@ -239,6 +239,14 @@ for (const [slot, data] of Object.entries(catalog.wearables)) for (const it of d
   if (d) it.rel = d; else warnings.noReleaseDate.push(`${slot} ${it.id} ${it.name}`);
 }
 
+// Faces and hairs available at any time (character creation, Signature Face / Signature Hair): data/always-available.json puts its label(s) on the style as `src`.
+warnings.alwaysAvailableUnresolved = [];
+for (const s of read('data/always-available.json').sources) for (const name of s.styles) {
+  const st = catalog[s.kind].find(x => x.style === name && x.gender === s.gender && x.released !== false);
+  if (!st) { warnings.alwaysAvailableUnresolved.push(`${s.label}: ${s.gender} ${name}`); continue; }
+  (st.src ??= []).push(s.label);
+}
+
 // Hats the Fit filter files as Helmet by hand (they cover the face or most of the head although their slot codes do not hide the hair).
 for (const it of catalog.wearables.cap?.items ?? []) if (rules.fitHelmet?.includes(it.id)) it.fit = 'helmet';
 // Datamined clothing, weapons and rings (released: false) go in a file of their own, public/catalog-datamine.json: only a VITE_DATAMINE=1
