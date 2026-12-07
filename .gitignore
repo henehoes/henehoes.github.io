@@ -12,3 +12,9 @@ tmp
 # Notes made from the saved Nexon pages (third-party text, for reading here only) and Python caches
 reference/
 __pycache__/
+
+# Saved third-party pages (ClassicRank API docs) and local secrets
+API*ClassicRank.html
+API*ClassicRank_files/
+.env.local
+.env*.local

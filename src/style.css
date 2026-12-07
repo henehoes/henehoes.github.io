@@ -75,15 +75,34 @@ input { font: inherit; border-radius: 0; }
 .tool:active, .small-btn:active { transform: translateY(2px); box-shadow: 0 -3px 0 0 var(--bench-line), 0 3px 0 0 var(--bench-line), -3px 0 0 0 var(--bench-line), 3px 0 0 0 var(--bench-line), inset 0 2px 0 0 var(--brass-dark); }
 .stage-tools { position: absolute; top: 12px; left: 12px; display: flex; gap: 10px; z-index: 2; }
 .tool { width: 30px; height: 30px; padding: 0; }
+.tool.saved svg path { fill: currentColor; } /* the save button's bookmark is filled when the look on the stage is already saved */
 .pose-tools { position: absolute; right: 12px; top: 12px; bottom: 12px; display: flex; flex-direction: column; justify-content: flex-end; gap: 10px; z-index: 2; pointer-events: none; }
 .pose-row { display: flex; flex-direction: column; flex-wrap: wrap-reverse; justify-content: flex-end; align-content: flex-end; gap: 10px; max-height: 100%; pointer-events: auto; } /* a short stage (phones) wraps it into a second column on the left */
 .tool.pose:disabled { opacity: .35; filter: grayscale(1); cursor: not-allowed; transform: none; }
 .tool.pose { color: oklch(20% .02 60); }
-.tool.pose[aria-pressed="true"] { background: linear-gradient(to bottom, var(--brass), var(--brass-dark)); box-shadow: 0 -3px 0 0 var(--bench-line), 0 3px 0 0 var(--bench-line), -3px 0 0 0 var(--bench-line), 3px 0 0 0 var(--bench-line), inset 0 2px 0 0 var(--brass-dark); }
+.tool[aria-pressed="true"] { background: linear-gradient(to bottom, var(--brass), var(--brass-dark)); box-shadow: 0 -3px 0 0 var(--bench-line), 0 3px 0 0 var(--bench-line), -3px 0 0 0 var(--bench-line), 3px 0 0 0 var(--bench-line), inset 0 2px 0 0 var(--brass-dark); }
 .small-btn { padding: 5px 12px; font: 11px var(--font-label); }
 .btn-row { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 14px; padding: 3px; }
-.stage-note { position: absolute; top: 18px; left: 176px; z-index: 2; font: 11px var(--font-label); color: #fff; text-shadow: 1px 1px 0 oklch(25% .05 255); opacity: 0; transition: opacity .2s; pointer-events: none; }
+.stage-note { position: absolute; top: 18px; left: 214px; z-index: 2; font: 11px var(--font-label); color: #fff; text-shadow: 1px 1px 0 oklch(25% .05 255); opacity: 0; transition: opacity .2s; pointer-events: none; }
 .stage-note.show { opacity: 1; }
+/* Import from ClassicRank: a panel over the stage, under the tool buttons */
+.import-pop { position: absolute; top: 54px; left: 12px; z-index: 3; width: min(290px, calc(100% - 24px)); max-height: calc(100% - 66px); overflow: auto; display: flex; flex-direction: column; gap: 8px; padding: 10px; background: var(--bench-deep); color: var(--bench-text); font: 13px/1.4 var(--font-text); box-shadow: 0 -3px 0 0 var(--bench-line), 0 3px 0 0 var(--bench-line), -3px 0 0 0 var(--bench-line), 3px 0 0 0 var(--bench-line), 6px 6px 0 0 var(--drop); overflow-wrap: anywhere; }
+.import-pop[hidden] { display: none; }
+.import-title { margin: 0; font: 600 15px var(--font-pixel); color: var(--head); }
+.import-sub { margin: 0; color: var(--bench-dim); font-size: 12px; }
+.import-sub a { color: var(--head); text-decoration: underline; text-underline-offset: 2px; }
+.import-sub a:hover { color: var(--maple-deep); }
+.import-form { display: flex; flex-direction: column; gap: 6px; }
+.import-row { display: flex; gap: 10px; align-items: center; padding: 3px; }
+.import-row input { flex: 1; min-width: 0; padding: 5px 8px; border: 0; background: var(--bench-deep); color: var(--bench-text); font: 14px var(--font-text); box-shadow: 0 -2px 0 0 var(--bench-line), 0 2px 0 0 var(--bench-line), -2px 0 0 0 var(--bench-line), 2px 0 0 0 var(--bench-line); }
+.import-row .small-btn { padding: 5px 12px; font: 13px var(--font-pixel); }
+.import-row .small-btn:disabled { opacity: .5; cursor: wait; }
+.import-status { margin: 0; min-height: 0; color: var(--bench-text); }
+.import-status:empty { display: none; }
+.import-status strong { font-weight: 700; }
+.import-status.bad { color: oklch(42% .17 28); }
+.import-status.warn { color: var(--bench-text); }
+
 
 /* ---- Equipped panel (the workbench) ---- */
 .colour {
@@ -277,9 +296,10 @@ input { font: inherit; border-radius: 0; }
 .card.unreleased { --c: oklch(60% .1 255); background: oklch(90% .03 250 / .55); }
 .card.datamine-new { --c: oklch(58% .12 195); background: oklch(91% .035 195 / .55); } /* DATAMINE · NEW: teal frame to match its label, as DATAMINE is blue and UPCOMING violet */
 .badge.unreleased-badge { position: absolute; top: 4px; left: 4px; z-index: 1; background: oklch(52% .12 255); }
-.badge.unreleased-badge[data-tag="FOUNDERS"] { background: oklch(58% .13 80); }       /* Founder's Package items: gold */
+.badge.group-badge { position: absolute; top: 4px; left: 4px; z-index: 1; }
+.badge.group-badge[data-tag="FOUNDER'S"] { background: oklch(58% .13 80); }   /* Founder's Package items: gold */
+.badge.group-badge[data-tag="EXPIRING NX"] { background: oklch(56% .15 45); } /* 10-day expiring NX equips: orange */
 .badge.unreleased-badge[data-tag="DATAMINE · NEW"] { background: oklch(55% .13 195); }  /* found by the latest scrape: teal */
-.badge.unreleased-badge[data-tag="EXPIRING NX"] { background: oklch(56% .15 45); }   /* 10-day expiring NX equips: orange */
 .card.upcoming-card { --c: oklch(60% .2 305); background: oklch(92% .04 305 / .6); } /* possible upcoming item: violet, like the Next Crate tab; unlike the blue DATAMINE look */
 .badge.upcoming-badge { position: absolute; top: 4px; left: 4px; z-index: 1; display: inline-flex; align-items: center; background: oklch(55% .2 305); }
 .badge.upcoming-badge .q-icon { width: 8px; height: 8px; margin-left: 3px; vertical-align: 0; }

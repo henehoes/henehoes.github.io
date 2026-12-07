@@ -13,6 +13,8 @@ const errors = [];
 page.on('pageerror', e => errors.push(e.message));
 page.on('console', m => m.type() === 'error' && errors.push(m.text()));
 await page.goto(BASE, { waitUntil: 'networkidle0' });
+const importAutoOpened = await page.evaluate(() => { const p = document.getElementById('import-pop'); return !!p && !p.hidden && document.activeElement?.id !== 'import-name'; }); // a naked character opens the import panel by itself, without the keyboard focus
+await page.keyboard.press('Escape'); // closed again, so it does not sit over the stage in every test below
 
 // Counts come from the built catalogue, so the checks follow the data (items move from upcoming to released as boxes come out)
 const CAT = (DM ? readCatalog() : JSON.parse(readFileSync('public/catalog.json', 'utf8'))).wearables; // the datamined items only count in a VITE_DATAMINE=1 run
@@ -67,7 +69,7 @@ check('picking a face and a hair equips them', (await page.$$('#colour .slot')).
     window.__copied = null;
     navigator.clipboard.write = async items => { const blob = await items[0].getType('image/png'); const bmp = await createImageBitmap(blob); const c = document.createElement('canvas'); c.width = bmp.width; c.height = bmp.height; const x = c.getContext('2d'); x.drawImage(bmp, 0, 0); const d = x.getImageData(0, 0, c.width, c.height).data; let opaque = 0; for (let k = 3; k < d.length; k += 4) if (d[k]) opaque++; window.__copied = { w: c.width, h: c.height, corner: d[3], opaque, type: blob.type }; };
   });
-  await page.click('button.tool[aria-label^="Copy character image"]');
+  await page.click('button.tool[aria-label^="Copy character to clipboard"]');
   await page.waitForFunction(() => window.__copied, { timeout: 5000 }).catch(() => {});
   const got = await page.evaluate(() => window.__copied);
   check('the copy button puts a PNG of the character alone on the clipboard, corner transparent', !!got && got.type === 'image/png' && got.corner === 0 && got.opaque > 500 && got.opaque < got.w * got.h * 0.9, JSON.stringify(got));
@@ -901,11 +903,15 @@ await page.screenshot({ path: 'tmp/ui-final.png' });
   const looks = () => page.evaluate(() => JSON.parse(localStorage.getItem('maple-layers:looks-v1') ?? '[]').map(x => x.id).join());
   const shot = () => page.$eval('#preview', c => c.toDataURL());
   const save = async () => { await page.click('#stage-tools [title^="Save to the Look Book"]'); await settle(); };
+  const filled = () => page.$eval('#stage-tools [data-tool="save"]', b => b.classList.contains('saved') && getComputedStyle(b.querySelector('path')).fill !== 'none');
   const before = await looks();
   await save(); const first = await shot();
+  check('Save: once the look is saved, the bookmark is filled', await filled());
   await clickTab('Hat'); await settle();
   await page.evaluate(() => [...document.querySelectorAll('#content .grid .card:not(.none)')].find(c => c.getAttribute('aria-pressed') !== 'true').click()); await settle();
+  check('Save: changing the saved look empties the bookmark again', !(await filled()));
   await save();
+  check('Save: saving fills it again', await filled());
   const ids = (await looks()).split(',');
   check('Look Book: each save adds a new look (never overwrites)', ids.length === (before ? before.split(',').length : 0) + 2 && new Set(ids).size === ids.length, ids.join());
   await clickTab('Hat'); await settle();
@@ -919,10 +925,12 @@ await page.screenshot({ path: 'tmp/ui-final.png' });
   check('Look Book: pictures only (no caption), newest first, numbered and dated in the tooltip, each with a hover x', /^Look \d+ · /.test(labels[0]) && labels[0].split(' ')[1] > labels[1].split(' ')[1] && labels.length === ids.length && (await page.$$('#content .looks .slot .remove')).length === labels.length, labels.join(' | '));
   await page.evaluate(() => document.querySelectorAll('#content .looks .card')[1].click()); await settle(); await settle();
   check('Look Book: clicking a card wears that look and stays on the tab', (await shot()) === first && (await page.$eval('#chapter', e => e.textContent)) === 'Look Book');
+  check('Save: wearing a saved look from the book fills the bookmark', await filled());
   await clickTab('Hat'); await settle();
   await page.evaluate(() => [...document.querySelectorAll('#content .grid .card:not(.none)')].find(c => c.getAttribute('aria-pressed') !== 'true').click()); await settle();
   await page.click('#stage-tools [title^="Undo changes"]'); await settle(); await settle();
   check('Undo: goes back to the look last loaded from the book', (await shot()) === first);
+  check('Save: after Undo the look is the saved one again, so the bookmark is filled', await filled());
   await clickTab('Look Book'); await settle();
   await page.hover('#content .looks .slot'); await page.click('#content .looks .slot .remove'); await settle();
   check('Look Book: the x deletes that look', (await looks()).split(',').length === ids.length - 1 && (await page.$$('#content .looks .card')).length === ids.length - 1);
@@ -1089,30 +1097,44 @@ await page.screenshot({ path: 'tmp/ui-final.png' });
   const shade = FULL.hair.flatMap(h => h.variants.flatMap(v => v.parts.filter(p => p.layer === 'hairShade')));
   check('hair shade: each picture lists the skin tones it is for, and every skin tone is covered', shade.length > 0 && shade.every(p => Array.isArray(p.tones)) && FULL.skins.every(sk => FULL.hair[0].variants[0].parts.filter(p => p.layer === 'hairShade').some(p => p.tones.includes(sk.tone))));
 }
-// Founder's Package items and the 10-day expiring equips are datamine, not part of the main lists: the Released lists and the Released tab leave them out;
-// in a datamine build (VITE_DATAMINE=1) the one All · Datamine list includes them, labelled FOUNDERS and EXPIRING NX
+// Founder's Package items and the 10-day expiring equips are released items since 2026-12-07 (owner's decision): they are in every Released list, keep their
+// FOUNDER'S and EXPIRING NX labels, are not in the Releases tab (no group of their own), and in a datamine build the All · Datamine list still shows them
 {
   const SECTIONS = JSON.parse(readFileSync('data/datamine-sections.json', 'utf8')).sections;
   const listed = async (tab, view) => { await clickTab(tab); await settle(); if (DM) { await page.evaluate(v => [...document.querySelectorAll('#source .seg button')].find(x => x.textContent === v)?.click(), view); await settle(); } return page.$$eval('#content .card .label', l => l.map(x => x.textContent)); };
   const everyName = SECTIONS.flatMap(sec => sec.items.map(x => x.name));
-  const released = [...(await listed('Overall', 'Released')), ...(await listed('Hat', 'Released')), ...(await listed('Cape', 'Released')), ...(await listed('Bottom', 'Released')), ...(await listed('Shoes', 'Released'))];
-  check("Founder's and 10-day items: none of them is in the Released lists (Overall, Hat, Cape, Bottom, Shoes)", !released.some(n => everyName.includes(n)));
+  const taggedIn = slot => CAT[slot].items.filter(i => i.tag === "FOUNDER'S" || i.tag === 'EXPIRING NX');
+  const taggedAll = Object.keys(CAT).flatMap(taggedIn);
+  check("Founder's and 10-day items: all " + everyName.length + ' are in the catalogue as released items (not datamine), each with its label', taggedAll.length === everyName.length && taggedAll.every(i => i.released !== false && !!i.tag), `${taggedAll.length} of ${everyName.length}`);
+  const missingFrom = [];
+  for (const [tab, slot] of [['Overall', 'longcoat'], ['Hat', 'cap'], ['Cape', 'cape'], ['Bottom', 'pants'], ['Shoes', 'shoes']]) {
+    const names = await listed(tab, 'Released');
+    for (const i of taggedIn(slot)) if (!names.includes(i.name)) missingFrom.push(`${tab}:${i.name}`);
+  }
+  check("Founder's and 10-day items: every one is in its Released list (Overall, Hat, Cape, Bottom, Shoes), on the Vercel site too", missingFrom.length === 0, missingFrom.join(', '));
+  await clickTab('Overall'); await settle();
+  if (DM) { await page.evaluate(() => [...document.querySelectorAll('#source .seg button')].find(x => x.textContent === 'Released')?.click()); await settle(); }
+  const relBadges = await page.$$eval('#content .card', c => Object.fromEntries(c.map(x => [x.querySelector('.label')?.textContent, x.querySelector('.unreleased-badge, .group-badge')?.textContent ?? null])));
+  check("Founder's and 10-day items: in the Released Overall list their cards carry FOUNDER'S or EXPIRING NX, are not framed as datamine, and a crate item has no label", relBadges["Manji's Clothes"] === "FOUNDER'S" && relBadges['Green Picnicwear'] === 'EXPIRING NX' && !(await page.$$eval('#content .card.unreleased', c => c.length)) && Object.values(relBadges).some(v => v === null), JSON.stringify([relBadges["Manji's Clothes"], relBadges['Green Picnicwear']]));
+  const overallNames = await page.$$eval('#content .card .label', l => l.map(x => x.textContent));
+  const dated = CAT.longcoat.items.filter(i => i.released !== false && !i.upcoming && i.rel).length;
+  check("Founder's and 10-day items: they have no release date, so they are listed after every dated Overall", overallNames.slice(0, dated).every(n => { const it = CAT.longcoat.items.find(i => i.name === n); return !!it?.rel; }) && overallNames.slice(dated).every(n => !CAT.longcoat.items.find(i => i.name === n)?.rel));
   await clickTab('Releases'); await settle();
   check("Released tab: no Founder's Packages group (Mystery Fashion, Mystery Styles, Aurora only)", JSON.stringify(await page.$$eval('.past-tab', t => t.map(x => x.textContent))) === JSON.stringify(['Mystery Fashion', 'Mystery Styles', 'Aurora', ...(DM ? ['Datamine'] : [])])); // pro adds the Datamine category
   if (DM) {
     // In All · Datamine the released and datamined items are one list in id order (so patterns in what was released show); Founder's Package
-    // items carry a FOUNDERS label and the 10-day equips an EXPIRING NX label instead of DATAMINE
-    const view = async tab => { await clickTab(tab); await settle(); await page.evaluate(() => [...document.querySelectorAll('#source .seg button')].find(x => x.textContent === 'All · Datamine')?.click()); await settle(); return page.evaluate(() => ({ titles: [...document.querySelectorAll('#content .group-title')].map(e => e.textContent), cards: [...document.querySelectorAll('#content .card')].map(c => ({ name: c.querySelector('.label')?.textContent, badge: c.querySelector('.unreleased-badge')?.textContent ?? null })) })); };
+    // items carry a FOUNDER'S label and the 10-day equips an EXPIRING NX label instead of DATAMINE
+    const view = async tab => { await clickTab(tab); await settle(); await page.evaluate(() => [...document.querySelectorAll('#source .seg button')].find(x => x.textContent === 'All · Datamine')?.click()); await settle(); return page.evaluate(() => ({ titles: [...document.querySelectorAll('#content .group-title')].map(e => e.textContent), cards: [...document.querySelectorAll('#content .card')].map(c => ({ name: c.querySelector('.label')?.textContent, badge: c.querySelector('.unreleased-badge, .group-badge')?.textContent ?? null })) })); };
     const ov = await view('Overall');
     const byName = Object.fromEntries(ov.cards.map(c => [c.name, c.badge]));
     const want = CAT.longcoat.items.filter(i => !SHOW_UPCOMING || !i.upcoming).sort((a, b) => a.id - b.id).map(i => i.name); // while upcoming is off, an upcoming item is just a datamined one
     check('datamine list: Overall is one list with no group headings, released and datamined items mixed in id order', ov.titles.length === 0 && JSON.stringify(ov.cards.slice(0, want.length).map(c => c.name)) === JSON.stringify(want), JSON.stringify([ov.titles, ov.cards.length, want.length]));
-    check("datamine list: Founder's items are labelled FOUNDERS (Manji's Clothes, Founder's Thief Outfit, Well-Loved Blue Sauna Robe), none says DATAMINE", ["Manji's Clothes", "Founder's Thief Outfit", 'Well-Loved Blue Sauna Robe'].every(n => byName[n] === 'FOUNDERS'));
+    check("datamine list: Founder's items are labelled FOUNDER'S (Manji's Clothes, Founder's Thief Outfit, Well-Loved Blue Sauna Robe), none says DATAMINE", ["Manji's Clothes", "Founder's Thief Outfit", 'Well-Loved Blue Sauna Robe'].every(n => byName[n] === "FOUNDER'S"));
     check('datamine list: the 10-day equips are labelled EXPIRING NX (Green Picnicwear, Red Raincoat, Yellow Tights)', ['Green Picnicwear', 'Red Raincoat', 'Yellow Tights'].every(n => byName[n] === 'EXPIRING NX'));
-    const plain = ov.cards.find(c => c.badge && !['FOUNDERS', 'EXPIRING NX'].includes(c.badge));
+    const plain = ov.cards.find(c => c.badge && !["FOUNDER'S", 'EXPIRING NX'].includes(c.badge));
     check('datamine list: other datamined items still say DATAMINE, and released items have no label', plain?.badge === 'DATAMINE' && ov.cards.some(c => c.badge === null));
     const hats = await view('Hat'), capes = await view('Cape');
-    check('datamine list: Hats and Capes label their Founder\'s items too (Manji\'s Bamboo Hat, Mark of the Founder (Tan), Silent Sea of Clouds, Well-Loved Pan Lid)', hats.cards.find(c => c.name === "Manji's Bamboo Hat")?.badge === 'FOUNDERS' && hats.cards.find(c => c.name === 'Mark of the Founder (Tan)')?.badge === 'FOUNDERS' && capes.cards.find(c => c.name === 'Silent Sea of Clouds')?.badge === 'FOUNDERS' && capes.cards.find(c => c.name === 'Well-Loved Pan Lid')?.badge === 'FOUNDERS');
+    check('datamine list: Hats and Capes label their Founder\'s items too (Manji\'s Bamboo Hat, Mark of the Founder (Tan), Silent Sea of Clouds, Well-Loved Pan Lid)', hats.cards.find(c => c.name === "Manji's Bamboo Hat")?.badge === "FOUNDER'S" && hats.cards.find(c => c.name === 'Mark of the Founder (Tan)')?.badge === "FOUNDER'S" && capes.cards.find(c => c.name === 'Silent Sea of Clouds')?.badge === "FOUNDER'S" && capes.cards.find(c => c.name === 'Well-Loved Pan Lid')?.badge === "FOUNDER'S");
   }
 }
 
@@ -1127,7 +1149,7 @@ await page.screenshot({ path: 'tmp/ui-final.png' });
     return text;
   };
   check('Availability: a Frieren collab item (Frieren\'s Clothes) says "Not available"', (await availability('Overall', "Frieren's Clothes")) === 'Not available');
-  if (DM) check('Availability: a Founder\'s item (Manji\'s Clothes) says "Not available", a 10-day equip (Green Picnicwear) says "Not released yet"', (await availability('Overall', "Manji's Clothes", 'All · Datamine')) === 'Not available' && (await availability('Overall', 'Green Picnicwear', 'All · Datamine')) === 'Not released yet');
+  check('Availability: a Founder\'s item (Manji\'s Clothes) says "Not available", a 10-day equip (Green Picnicwear) says "Not in any Mystery box on record"', (await availability('Overall', "Manji's Clothes", DM ? 'Released' : undefined)) === 'Not available' && (await availability('Overall', 'Green Picnicwear', DM ? 'Released' : undefined)) === 'Not in any Mystery box on record');
 }
 
 // Availability for faces and hairs that can be had any time (data/always-available.json): the line names where, and none of them says "Not in any Mystery box on record"
@@ -1151,6 +1173,104 @@ await page.screenshot({ path: 'tmp/ui-final.png' });
   check('Availability data: hairs - Toben (male) and Edgy (female) are character creation, Bowl Cut (male) and Veronica (female) are Signature Hair; 18 faces and 18 hairs have a source in all',
     hairSrc('Toben Hair', 'male')?.join() === 'Character Creation' && hairSrc('Edgy', 'female')?.join() === 'Character Creation' && hairSrc('Bowl Cut', 'male')?.join() === 'Signature Hair' && hairSrc('Veronica', 'female')?.join() === 'Signature Hair'
     && CAT.face.filter(f => f.src).length === 18 && CAT.hair.filter(h => h.src).length === 18, JSON.stringify([CAT.face.filter(f => f.src).length, CAT.hair.filter(h => h.src).length]));
+}
+
+// Import from ClassicRank: the button opens a panel, a name pulls the skin, face, hair and Cash Shop items with their dyes (the answers are stubbed here:
+// the real function needs the owner's key), and everything on the stage is replaced.
+{
+  const answer = (name, hatId = 1007136) => ({
+    name: 'Sample', world: 'windia', look: { skin: 2003, face: 21032, hair: 31866, gender: 1 },
+    cash: {
+      cape: { id: 1107010, name: 'Silent Sea of Clouds', prism: null }, face_acc: { id: 1017022, name: 'Dollish Pink', prism: null },
+      hat: { id: hatId, name: hatId === 1007136 ? 'Bunny Earmuffs' : 'A'.repeat(70), prism: hatId === 1007136 ? { range: 0, tone: 40, chroma: -10, brightness: 25 } : null },
+      overall: { id: 1057057, name: 'Bunny Costume', prism: null }, shoes: { id: 1077020, name: 'Bunny Slippers', prism: null },
+      earrings: { id: 1039999, name: 'Made-up Earrings', prism: null }, // not in the game: listed as not imported
+    },
+  });
+  const hits = [], errorsBefore = errors.length;
+  const onReq = r => {
+    const u = new URL(r.url());
+    if (u.pathname !== '/api/classicrank') return r.continue();
+    const name = u.searchParams.get('name'); hits.push(name);
+    const reply = (status, body) => r.respond({ status, contentType: 'application/json', body: JSON.stringify(body) });
+    if (name === 'nobody') return reply(404, { error: 'not_found' });
+    if (name === 'notset') return reply(503, { error: 'not_set_up' });
+    if (name === 'busy') return reply(429, { error: 'busy' });
+    if (name === 'longname') return reply(200, answer(name, 1));
+    if (name === 'clean') { const a = answer(name); delete a.cash.earrings; return reply(200, a); }
+    if (name === 'nolook') return reply(200, { ...answer(name), look: { skin: null, face: null, hair: null, gender: null } });
+    return reply(200, answer(name));
+  };
+  await page.evaluate(() => localStorage.removeItem('maple-layers:working-v1')); await page.reload({ waitUntil: 'networkidle0' }); await settle();
+  await page.setRequestInterception(true); page.on('request', onReq);
+  const tool = 'button.tool[aria-label^="Import a character"]';
+  const popOpen = () => page.evaluate(() => { const p = document.getElementById('import-pop'); return !!p && !p.hidden; });
+  const statusText = () => page.$eval('#import-status', e => e.textContent).catch(() => '');
+  const submit = async name => { await page.$eval('#import-name', e => { e.value = ''; }); if (name) await page.type('#import-name', name); await page.keyboard.press('Enter'); await settle(); };
+  const worn = () => page.evaluate(() => { const w = JSON.parse(localStorage.getItem('maple-layers:working-v1')).look; return w; });
+  check('Import: a naked character opens the import panel by itself on load, without taking the keyboard focus', importAutoOpened);
+  check('Import: its button looks pressed while the panel is open', (await page.$eval(tool, b => b.getAttribute('aria-pressed'))) === 'true');
+  const hover = await page.$$eval('#stage-tools .tool', b => b.map(x => x.title));
+  check('Stage buttons: Save says "Save to the Look Book" and Copy says "Copy character to clipboard", with no extra text', hover.includes('Save to the Look Book') && hover.includes('Copy character to clipboard'), hover.join(' | '));
+  const toolTitles = await page.$$eval('#stage-tools .tool', b => b.map(x => x.title.split(' ')[0]));
+  check('Import: the stage buttons run Import, Randomise, Save, Copy, Undo', toolTitles.join() === 'Import,Randomise,Save,Copy,Undo', toolTitles.join());
+  check('Save: the save button is a bookmark', await page.$eval('#stage-tools [title^="Save"] path', p => p.getAttribute('d').startsWith('m19 21-7-4-7 4')));
+  // something is worn first, so we can see it replaced: a weapon
+  await clickTab('Weapon'); await settle(); await page.evaluate(() => document.querySelector('#content .card')?.click()); await settle();
+  check('Import: (setup) a weapon is worn before importing', (await worn()).wear.weapon.item != null);
+  await page.keyboard.press('Escape'); // (it opened by itself on the naked page)
+  await page.click(tool); await settle();
+  check('Import: pressing it opens the panel with the name box focused, the title "Import your character", the subtext "Based on your latest ClassicRank scan." (ClassicRank is the link) and no "replaces everything" note', (await popOpen()) && (await page.evaluate(() => document.activeElement?.id)) === 'import-name' && (await page.$eval('.import-title', e => e.textContent)) === 'Import your character' && (await page.$eval('.import-sub', e => e.textContent)) === 'Based on your latest ClassicRank scan.' && (await page.$eval('.import-sub a', a => a.href)) === 'https://classicrank.com/' && !/replaces everything/i.test(await page.$eval('#import-pop', e => e.textContent)));
+  await page.keyboard.press('Escape');
+  check('Import: Escape closes the panel, and its button is no longer pressed', !(await popOpen()) && (await page.$eval(tool, b => b.getAttribute('aria-pressed'))) === 'false');
+  await page.click(tool); await settle();
+  await submit('');
+  check('Import: an empty name asks for one and calls nothing', /^Type a character name first\.$/.test(await statusText()) && hits.length === 0, await statusText());
+  await submit('nobody');
+  check('Import: an unknown name says ClassicRank does not have it, and the stage is left as it was', /doesn't have a character with that name/.test(await statusText()) && (await worn()).wear.weapon.item != null, await statusText());
+  await submit('notset');
+  check('Import: a server without the key says import is not switched on', /isn't switched on here yet/.test(await statusText()), await statusText());
+  await submit('busy');
+  check('Import: a busy ClassicRank says so', /ClassicRank is busy/.test(await statusText()), await statusText());
+  await submit('Sample');
+  const look = await worn();
+  const names = await page.$$eval('#colour .slot .card', c => c.map(x => x.title));
+  const has = n => names.some(t => t.includes(n));
+  check('Import: it wears the face, hair, overall, face accessory, hat and shoes, with the skin and body gender', ['Bright Eyes', 'Side Ponytail', 'Bunny Costume', 'Dollish Pink', 'Bunny Earmuffs', 'Bunny Slippers'].every(has) && look.skin === 3 && look.sex === 'female' && look.gender === 'female', JSON.stringify(names));
+  check('Import: it replaces everything - the weapon from before is gone, and the name tag shows the character name', look.wear.weapon.item === null && look.text.name === 'Sample');
+  check('Import: the saved dye comes across (hat: tone 40, chroma -10, brightness 25)', [look.wear.cap.h, look.wear.cap.c, look.wear.cap.b].join() === '40,-10,25', JSON.stringify(look.wear.cap));
+  const boldIn = sel => page.$$eval(sel, e => e.map(x => x.textContent).join('|'));
+  check('Import: the character name and each item that could not be imported are bold in the message', (await boldIn('#import-status strong')) === 'Sample|Made-up Earrings', await boldIn('#import-status strong'));
+  check("Import: the Founder's cape (Silent Sea of Clouds) is imported on both sites now, and the panel stays open and lists the made-up earrings as not imported", has('Silent Sea of Clouds') && (await popOpen()) && /Imported Sample\. Couldn't import: Made-up Earrings\. The app doesn't have it\./.test(await statusText()), await statusText());
+  await page.click(tool); await settle(); if (!(await popOpen())) { await page.click(tool); await settle(); }
+  await submit('nolook');
+  check('Import: a character with no look on record still gets the items, and the message says ClassicRank has no skin, face and hair for them', /ClassicRank has no skin, face and hair on record for this character\./.test(await statusText()) && (await page.$$eval('#colour .slot .card', c => c.length)) >= 3, await statusText());
+  await page.click(tool); await settle(); if (!(await popOpen())) { await page.click(tool); await settle(); }
+  await submit('clean');
+  check('Import: a clean import closes the panel, and the pop-up over the stage names the character in bold', !(await popOpen()) && (await boldIn('#stage-note strong')) === 'Sample', await boldIn('#stage-note strong'));
+  await page.click(tool); await settle(); if (!(await popOpen())) { await page.click(tool); await settle(); }
+  await submit('longname');
+  const fit = await page.evaluate(() => { const p = document.getElementById('import-pop'), s = document.getElementById('stage').getBoundingClientRect(), r = p.getBoundingClientRect(); return { scroll: p.scrollWidth <= p.clientWidth + 1, inside: r.left >= s.left && r.right <= s.right + 1, text: document.getElementById('import-status').textContent.length }; });
+  check('Import: a long unbroken item name wraps inside the panel', fit.scroll && fit.inside && fit.text > 70, JSON.stringify(fit));
+  await page.mouse.click(600, 400); await settle();
+  check('Import: clicking outside the panel closes it', !(await popOpen()));
+  page.off('request', onReq); await page.setRequestInterception(false);
+  await page.reload({ waitUntil: 'networkidle0' }); await settle();
+  check('Import: with a character worn, reloading does not open the panel by itself', !(await popOpen()));
+  errors.push(...errors.splice(errorsBefore).filter(e => !/Failed to load resource: the server responded with a status of (404|429|503)/.test(e))); // the stubbed 404, 503 and 429 answers log console errors on purpose
+  // Phone: the panel stays inside the (short) stage
+  const ph = await browser.newPage();
+  await ph.setViewport({ width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+  await ph.goto(BASE, { waitUntil: 'networkidle0' });
+  await ph.evaluate(() => localStorage.removeItem('maple-layers:working-v1')); await ph.reload({ waitUntil: 'networkidle0' });
+  await ph.setRequestInterception(true);
+  ph.on('request', r => new URL(r.url()).pathname === '/api/classicrank' ? r.respond({ status: 404, contentType: 'application/json', body: '{"error":"not_found"}' }) : r.continue());
+  if (!(await ph.evaluate(() => { const p = document.getElementById('import-pop'); return !!p && !p.hidden; }))) await ph.tap(tool); // a naked character has it open already
+  await settle();
+  await ph.type('#import-name', 'nobody'); await ph.keyboard.press('Enter'); await settle();
+  const phFit = await ph.evaluate(() => { const p = document.getElementById('import-pop'), s = document.getElementById('stage').getBoundingClientRect(), r = p.getBoundingClientRect(), t = document.querySelector('.tool[title^="Import"]').getBoundingClientRect(); return { open: !p.hidden, inside: r.left >= s.left - 1 && r.right <= s.right + 1 && r.bottom <= s.bottom + 1, belowTools: r.top >= t.bottom, scroll: p.scrollWidth <= p.clientWidth + 1 }; });
+  check('Import: on a phone the panel opens under the buttons and stays inside the stage', phFit.open && phFit.inside && phFit.belowTools && phFit.scroll, JSON.stringify(phFit));
+  await ph.close();
 }
 
 // Pets and pet equipment. Two tabs of their own, above the Look Book.
@@ -1203,13 +1323,13 @@ await page.screenshot({ path: 'tmp/ui-final.png' });
     window.__copied = null;
     navigator.clipboard.write = async items => { const blob = await items[0].getType('image/png'); const bmp = await createImageBitmap(blob); const c = document.createElement('canvas'); c.width = bmp.width; c.height = bmp.height; const x = c.getContext('2d'); x.drawImage(bmp, 0, 0); const d = x.getImageData(0, 0, c.width, c.height).data; let opaque = 0; for (let k = 3; k < d.length; k += 4) if (d[k]) opaque++; window.__copied = { w: c.width, h: c.height, opaque }; };
   });
-  await page.click('button.tool[aria-label^="Copy character image"]');
+  await page.click('button.tool[aria-label^="Copy character to clipboard"]');
   await page.waitForFunction(() => window.__copied, { timeout: 5000 }).catch(() => {});
   const copiedWith = await page.evaluate(() => window.__copied);
   await page.evaluate(() => document.querySelector('#colour .slot .remove[title^="Remove White Bunny"]')?.click()); await settle();
   check('Pet tabs: the remove button takes the pet (and its gear) off', (await labels()).length === 0 && !(await page.$('.tab[title="Pet"] .tick')));
   await page.evaluate(() => { window.__copied = null; });
-  await page.click('button.tool[aria-label^="Copy character image"]');
+  await page.click('button.tool[aria-label^="Copy character to clipboard"]');
   await page.waitForFunction(() => window.__copied, { timeout: 5000 }).catch(() => {});
   const copiedWithout = await page.evaluate(() => window.__copied);
   check('Copy character image: the same picture with or without a pet (the pet is left out)', !!copiedWith && !!copiedWithout && copiedWith.w === copiedWithout.w && copiedWith.h === copiedWithout.h && copiedWith.opaque === copiedWithout.opaque, JSON.stringify([copiedWith, copiedWithout]));

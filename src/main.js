@@ -9,6 +9,7 @@ import '@fontsource/nunito/700.css';
 import { adjustColour, composite } from './compose.js';
 import { drawNameTag, drawPlainTag, loadFont } from './ring.js';
 import * as housing from './housing.js';
+import { fetchRank, lookFromRank } from './classicrank.js';
 
 // Vercel Web Analytics (page views only). Only in the production build: during development and tests it would load a debug script
 // from vercel-scripts.com and log to the console. On a deployment it needs Analytics switched on in the Vercel project settings.
@@ -179,6 +180,7 @@ let baseline = null; // { id, look }
 const WORK_KEY = 'maple-layers:working-v1';
 let workSeen = '';
 function keepWorking() {
+  syncStageTools();
   try { const v = JSON.stringify({ look: pack(), baseline }); if (v !== workSeen) { localStorage.setItem(WORK_KEY, v); workSeen = v; } } catch { /* storage blocked */ }
 }
 function readWorking() { try { return JSON.parse(localStorage.getItem(WORK_KEY)); } catch { return null; } }
@@ -856,8 +858,8 @@ function availability(target) {
   if (soon) return line('upcoming', `Coming ${startsText(startMs(soon.b)).replace(/^Starts /, '')} · ${soon.noun}`);
   const last = found.filter(f => !isUpcoming(f.b)).sort((x, y) => saleEnd(y.b) - saleEnd(x.b))[0];
   if (last) return line(false, `Last available ${agoText(Date.now() - saleEnd(last.b), isDay(last.b.end))} · ${last.noun}`);
-  // Frieren collab items and Founder's items (the FOUNDERS-tagged datamine ones and the two Founder rings) are simply not available
-  if (item.collab || item.tag === 'FOUNDERS' || /^Founder's (Label|Chat) Ring$/.test(item.name)) return line(false, 'Not available');
+  // Frieren collab items and Founder's items (the FOUNDER'S-tagged datamine ones and the two Founder rings) are simply not available
+  if (item.collab || item.tag === "FOUNDER'S" || /^Founder's (Label|Chat) Ring$/.test(item.name)) return line(false, 'Not available');
   return line(false, item.released === false || item.upcoming ? 'Not released yet' : 'Not in any Mystery box on record');
 }
 function renderColour() {
@@ -965,8 +967,9 @@ function skinCard(s) {
   return card;
 }
 
-// The label on an item that is not released: DATAMINE, or its own where it belongs to a group (FOUNDERS for Founder's Package items, EXPIRING NX for 10-day equips).
+// The label on an item that is not released: DATAMINE, or its own where it belongs to a group (FOUNDER'S for Founder's Package items, EXPIRING NX for 10-day equips).
 const NEW_TAG = 'DATAMINE · NEW'; // the label on what the newest game version added (data/mined-versions.json); its cards get their own frame colour (teal)
+const groupBadge = item => { const b = el('span', { className: 'badge group-badge', textContent: item.tag }); b.dataset.tag = item.tag; return b; }; // the label of a released item that belongs to a group (not a DATAMINE label)
 const unreleasedBadge = item => { const b = el('span', { className: 'badge unreleased-badge', textContent: item.tag ?? 'DATAMINE' }); if (item.tag) b.dataset.tag = item.tag; return b; };
 function styleCard(kind, s, i) {
   const first = s.variants.find(v => v.colour === browse[kind]) ?? s.variants[0];
@@ -993,9 +996,10 @@ function wearableCard(slot, item) {
   if (item.classicId) card.title = `${card.title} · Classic ${item.classicId}`;
   if (item.collab) card.append(el('span', { className: 'badge collab-badge', textContent: `${item.collab.toUpperCase()} COLLAB` }));
   // One label per item: UPCOMING (marked dyeable in the game files but in no shop yet, or a possible crate item) beats every other one, so an item that is
-  // also DATAMINE · NEW is just UPCOMING; otherwise DATAMINE · NEW (the newest version only), FOUNDERS, EXPIRING NX or DATAMINE.
+  // also DATAMINE · NEW is just UPCOMING; otherwise DATAMINE · NEW (the newest version only), FOUNDER'S, EXPIRING NX or DATAMINE.
   const upcoming = (item.upcoming && SHOW_UPCOMING) || !!item.dyeVersion;
   if (item.released === false) { card.classList.add('unreleased'); if (!upcoming) { if (item.tag === NEW_TAG) card.classList.add('datamine-new'); card.append(unreleasedBadge(item)); } }
+  else if (item.tag && item.tag !== NEW_TAG) card.append(groupBadge(item)); // a released Founder's or 10-day item keeps its FOUNDER'S / EXPIRING NX label
   // A possible upcoming item has its own violet look (the Next Crate tab's colour), apart from the blue DATAMINE one, so a card can carry both.
   // The Upcoming tab's cards (unreleased dyeable items) carry the same violet UPCOMING label; the version (whose update newly marked the item dyeable) is in the hover text and the tabs.
   if (upcoming) { card.classList.add('upcoming-card'); card.append(el('span', { className: 'badge upcoming-badge', title: item.dyeVersion ? `Not in the shop yet (unconfirmed) · ${item.dyeVersion}` : 'Possible item for a coming Mystery Fashion Crate (unconfirmed)' }, 'UPCOMING', el('i', { className: 'q-icon', 'aria-hidden': 'true' }))); }
@@ -1599,7 +1603,7 @@ function wearLook(entry) {
 function undoChanges() { wearLook(baseline); afterChangeKeep(true); }
 function flash(message) {
   const note = $('stage-note');
-  note.textContent = message; note.classList.add('show');
+  note.replaceChildren(...[message].flat()); note.classList.add('show'); // a string, or parts (strings and elements) so a name can be bold
   clearTimeout(flash.timer);
   flash.timer = setTimeout(() => note.classList.remove('show'), 1600);
 }
@@ -1610,6 +1614,7 @@ function saveLook() {
     const entry = { id: `look-${n}`, saved: new Date().toISOString(), look: pack() };
     writeLooks([...looks, entry]);
     baseline = { id: entry.id, look: entry.look };
+    syncStageTools();
     flash('Saved to your Look Book');
     if (activeTab === 'looks') renderContent(true);
     renderTabs();
@@ -1630,7 +1635,7 @@ function renderLooks(c) {
     card.title = `${label}: click to wear this look`; card.setAttribute('aria-label', label);
     const x = el('button', { className: 'remove', type: 'button', title: `Delete ${label}` });
     x.setAttribute('aria-label', x.title);
-    x.onclick = () => { try { writeLooks(readLooks().filter(l => l.id !== entry.id)); } catch { flash('Could not delete: browser storage is blocked'); } renderContent(true); };
+    x.onclick = () => { try { writeLooks(readLooks().filter(l => l.id !== entry.id)); } catch { flash('Could not delete: browser storage is blocked'); } renderContent(true); syncStageTools(); };
     grid.append(el('div', { className: 'slot' }, card, x));
   }
   c.append(grid);
@@ -1716,15 +1721,84 @@ function poseButtons() {
 }
 const ICONS = {
   random: '<rect width="12" height="12" x="2" y="10" rx="2" ry="2"/><path d="m17.92 14 3.5-3.5a2.24 2.24 0 0 0 0-3l-5-4.92a2.24 2.24 0 0 0-3 0L10 6"/><path stroke-width="3" d="M6 18h.01M10 14h.01M15 6h.01M18 9h.01"/>', // two dice (the Lucide "dices" icon, ISC licence, as in the mockup)
-  save: '<path d="M5 3h11l3 3v15H5zM8 3v5h7V3M8 21v-7h8v7"/>',
+  save: '<path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>', // a bookmark (the Lucide "bookmark" icon, ISC licence): saves the look to the Look Book
   reset: '<path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v4.5h4.5"/>',
+  import: '<path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>', // a tray with a down arrow (the Lucide "download" icon, ISC licence): nothing else in the app uses it
   copy: '<rect width="13" height="13" x="8" y="8" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',
   trash: '<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>', // Lucide "trash-2" (ISC licence)
 };
+// Import from ClassicRank: a small panel over the stage with a name box. It asks our own function (api/classicrank.js) for the character's skin,
+// face, hair and Cash Shop items with their dyes, and replaces everything on the stage with them. Anything the app does not have is listed.
+const IMPORT_ERRORS = {
+  bad_name: "That doesn't look like a character name. Names are 3 to 12 letters and numbers.",
+  not_found: "ClassicRank doesn't have a character with that name.",
+  busy: 'ClassicRank is busy. Try again in a moment.',
+  not_set_up: "Import isn't switched on here yet.",
+  offline: "Couldn't reach ClassicRank. Try again in a moment.",
+};
+function closeImport() { setImportOpen(false); }
+function buildImport() {
+  let pop = $('import-pop');
+  if (pop) return pop;
+  const input = el('input', { id: 'import-name', type: 'text', maxLength: 12, autocomplete: 'off', autocapitalize: 'off', spellcheck: false, placeholder: 'Character name' });
+  const go = el('button', { className: 'small-btn', type: 'submit', textContent: 'Import' });
+  const status = el('p', { className: 'import-status', id: 'import-status', role: 'status' });
+  input.setAttribute('aria-label', 'Character name'); // no visible label: the placeholder says it
+  const form = el('form', { className: 'import-form' }, el('div', { className: 'import-row' }, input, go));
+  form.onsubmit = async e => {
+    e.preventDefault();
+    const name = input.value.trim();
+    status.className = 'import-status';
+    if (!name) { status.textContent = 'Type a character name first.'; status.classList.add('bad'); return; }
+    go.disabled = true; status.textContent = 'Looking up the character…';
+    try {
+      const data = await fetchRank(name);
+      const r = lookFromRank(data, catalog, fresh(), i => i.released !== false || datamineOn());
+      state = r.state; gender = r.gender; baseline = null; configTarget = null;
+      afterChangeKeep(true);
+      // The character's name and each item that could not be imported are bold.
+      const bold = t => el('strong', { textContent: t }), names = r.missing.flatMap((t, i) => i ? [', ', bold(t)] : [bold(t)]);
+      const lacks = r.noLook.length > 1 ? `${r.noLook.slice(0, -1).join(', ')} and ${r.noLook.at(-1)}` : r.noLook[0]; // "skin, face and hair"
+      const notes = [...r.noLook.length ? [` ClassicRank has no ${lacks} on record for this character.`] : [], ...r.missing.length ? [" Couldn't import: ", ...names, `. The app doesn't have ${r.missing.length === 1 ? 'it' : 'them'}.`] : [], ...r.ranges ? [" Some dyes use a colour range, which the app doesn't have. Those were applied to the whole item."] : []];
+      status.replaceChildren('Imported ', bold(data.name), '.', ...notes);
+      if (notes.length) status.classList.add('warn'); else { closeImport(); flash(['Imported ', bold(data.name)]); }
+    } catch (err) { status.textContent = IMPORT_ERRORS[err.code] ?? IMPORT_ERRORS.offline; status.classList.add('bad'); }
+    go.disabled = false;
+  };
+  // ClassicRank asks for a visible link wherever its data is shown: the word in the subtext is that link.
+  const sub = el('p', { className: 'import-sub' }, 'Based on your latest ', el('a', { href: 'https://classicrank.com', target: '_blank', rel: 'noopener', textContent: 'ClassicRank' }), ' scan.');
+  pop = el('div', { className: 'import-pop', id: 'import-pop', role: 'dialog', hidden: true }, el('h3', { className: 'import-title', textContent: 'Import your character' }), form, status, sub);
+  pop.setAttribute('aria-label', 'Import your character');
+  $('stage').append(pop);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !pop.hidden) { setImportOpen(false); document.querySelector('.tool[title^="Import"]')?.focus(); } });
+  document.addEventListener('pointerdown', e => { if (!pop.hidden && !pop.contains(e.target) && !e.target.closest('.tool[title^="Import"]')) setImportOpen(false); });
+  return pop;
+}
+function toggleImport() {
+  const pop = buildImport();
+  setImportOpen(pop.hidden);
+  if (!pop.hidden) $('import-name').focus();
+}
+// A naked character (the first visit, or an emptied stage) opens the panel by itself, without taking the keyboard focus (a phone would pop its keyboard up).
+const isNaked = () => state.face.style == null && state.hair.style == null && !state.pet.id && WEAR_ORDER.every(k => state.wear[k].item == null);
+// Two stage buttons show a state. Import is pressed (as the pose buttons are) while its panel is open. Save is filled when the look on the stage is the
+// saved look it started from (the one last loaded from the Look Book or saved into it, still in the book, with nothing changed since).
+const lookKey = st => JSON.stringify([st.sex, st.skin, st.text.name, catalog.face[st.face.style]?.key ?? null, st.face.colour, catalog.hair[st.hair.style]?.key ?? null, st.hair.colour, st.pet.id, st.pet.equip, WEAR_ORDER.map(k => [st.wear[k].item, st.wear[k].h, st.wear[k].c, st.wear[k].b])]);
+function lookIsSaved() {
+  if (!baseline || !readLooks().some(l => l.id === baseline.id)) return false;
+  const was = unpack(baseline.look)?.state;
+  return !!was && lookKey(was) === lookKey(state);
+}
+function syncStageTools() {
+  const tool = name => document.querySelector(`#stage-tools [data-tool="${name}"]`), pop = $('import-pop');
+  tool('save')?.classList.toggle('saved', lookIsSaved());
+  tool('import')?.setAttribute('aria-pressed', String(!!pop && !pop.hidden));
+}
+function setImportOpen(open) { const pop = open ? buildImport() : $('import-pop'); if (pop) { pop.hidden = !open; syncStageTools(); } }
 function stageTools() {
   const make = (icon, label, onClick) => {
     const b = el('button', { className: 'tool', type: 'button', title: label });
-    b.setAttribute('aria-label', label);
+    b.setAttribute('aria-label', label); b.dataset.tool = icon;
     b.innerHTML = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[icon]}</svg>`;
     b.onclick = onClick;
     return b;
@@ -1732,10 +1806,12 @@ function stageTools() {
   $('stage-tools').replaceChildren(...(mode === 'housing' ? [
     make('trash', 'Clear all furniture from this home', () => { housing.clearAll(); afterChangeKeep(true); })]
   : [
+    make('import', 'Import a character from ClassicRank', toggleImport),
     make('random', 'Randomise look', randomise),
-    make('save', 'Save to the Look Book (adds a new look)', saveLook),
-    make('reset', 'Undo changes since the look was loaded or saved', undoChanges),
-    make('copy', 'Copy character image (transparent background)', copyCharacter)]));  poseButtons();
+    make('save', 'Save to the Look Book', saveLook),
+    make('copy', 'Copy character to clipboard', copyCharacter),
+    make('reset', 'Undo changes since the look was loaded or saved', undoChanges)]));  poseButtons();
+  syncStageTools();
 }
 
 // The two books, as tabs along the top of the page: dressing up a character, and decorating a home.
@@ -1755,7 +1831,7 @@ async function setMode(m) {
     try { await housing.load({ el, $, iconBox, flash, refresh: () => { renderTabs(); renderContent(true); renderColour(); } }); }
     catch { flash('Could not load the housing data'); return; }
   }
-  stopPose();
+  stopPose(); closeImport();
   lastTab[mode] = activeTab; mode = m; activeTab = lastTab[m]; search = ''; note('');
   document.querySelector('.app').classList.toggle('housing', m === 'housing');
   renderBooks();
@@ -1800,6 +1876,7 @@ async function init() {
   const work = readWorking(), had = work && unpack(work.look);
   if (had) { state = had.state; gender = had.gender; baseline = work.baseline?.look ? work.baseline : null; } else wearLook(readLooks().at(-1));
   afterChangeKeep();
+  if (isNaked()) setImportOpen(true);
   // Redraw at the right pixel sizes when the window changes size or moves to another display.
   let timer;
   const redraw = () => { clearTimeout(timer); timer = setTimeout(() => { setStageHeight(); fitRail(); renderContent(true); renderColour(); renderPreview(); }, 150); };

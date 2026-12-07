@@ -1,5 +1,5 @@
 {
- "_comment": "Two groups of items inside the All · Datamine views (clothing and weapon tabs). They stay in the one full list, in its normal order, among the released and other datamine items, but are not labelled DATAMINE: Founder's Packages items carry a FOUNDERS label and the 10-day expiring NX equips an EXPIRING NX label (`badge` below). They are not mystery crate or event box items, so the main (Released) lists leave them out. build-catalog.mjs gives each item a `tag` with its badge. Founder's Packages: the Well-Loved, Founder's Thief and Manji's outfit sets and the Marks of the Founder (game strings: the Avatar Sets in String/Consume.img; MeowDB for which package has which; the Tan mark is inferred). 10-Day Equip Covers: the 10-day expiring NX equips on sale in the cash shop (reference/cash-shop, 'Cash Shop Update' pages; the same 15 on Oct 21, Oct 28 and Nov 4).",
+ "_comment": "Two groups of released items that are not crate or box items: Founder's Packages items carry a FOUNDER'S label and the 10-day expiring NX equips an EXPIRING NX label (`badge` below). Until 2026-12-07 they were datamine only; the owner moved them into the Released lists that day (they keep their labels, are listed after the dated items, and the Availability line still says \"Not available\" for Founder's items). build-catalog.mjs gives each item a `tag` with its badge and does not mark them `released: false`. Founder's Packages: the Well-Loved, Founder's Thief and Manji's outfit sets and the Marks of the Founder (game strings: the Avatar Sets in String/Consume.img; MeowDB for which package has which; the Tan mark is inferred). 10-Day Equip Covers: the 10-day expiring NX equips on sale in the cash shop (reference/cash-shop, 'Cash Shop Update' pages; the same 15 on Oct 21, Oct 28 and Nov 4).",
  "sections": [
   {
    "title": "Founder's Packages",
@@ -85,7 +85,7 @@
      "name": "Mark of the Founder (Black)"
     }
    ],
-   "badge": "FOUNDERS"
+   "badge": "FOUNDER'S"
   },
   {
    "title": "10-Day Equip Covers",
