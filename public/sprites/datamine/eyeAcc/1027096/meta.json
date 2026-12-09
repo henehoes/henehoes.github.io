@@ -1,0 +1,32 @@
+{
+ "id": 1027096,
+ "name": "Blazing Eyes",
+ "source": "game files",
+ "kind": "wearable",
+ "vslots": [
+  "Af"
+ ],
+ "islots": [
+  "Af"
+ ],
+ "parts": [
+  {
+   "key": "default",
+   "w": 28,
+   "h": 23,
+   "origin": {
+    "x": -2,
+    "y": 7,
+    "isEmpty": false
+   },
+   "maps": {
+    "brow": {
+     "x": 0,
+     "y": 0,
+     "isEmpty": false
+    }
+   },
+   "position": "accessoryOverHair"
+  }
+ ]
+}

@@ -74,6 +74,18 @@
    "name": "Moon and Sun Cape"
   },
   {
+   "id": 1107027,
+   "name": "Penguin Sled"
+  },
+  {
+   "id": 1107028,
+   "name": "Icy Sweet Penguin"
+  },
+  {
+   "id": 1107029,
+   "name": "Seraphim Cape"
+  },
+  {
    "id": 1107030,
    "name": "Pink Ribbon"
   },
@@ -240,6 +252,14 @@
   {
    "id": 1107077,
    "name": "Blue Wing Bag"
+  },
+  {
+   "id": 1107078,
+   "name": "Mini-Mini Slime"
+  },
+  {
+   "id": 1107079,
+   "name": "Snowman Cape"
   }
  ]
 }

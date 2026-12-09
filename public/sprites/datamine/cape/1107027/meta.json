@@ -1,0 +1,32 @@
+{
+ "id": 1107027,
+ "name": "Penguin Sled",
+ "source": "game files",
+ "kind": "wearable",
+ "vslots": [
+  "Sr"
+ ],
+ "islots": [
+  "Sr"
+ ],
+ "parts": [
+  {
+   "key": "cape",
+   "w": 75,
+   "h": 49,
+   "origin": {
+    "x": -20,
+    "y": 18,
+    "isEmpty": false
+   },
+   "maps": {
+    "navel": {
+     "x": 9,
+     "y": 10,
+     "isEmpty": false
+    }
+   },
+   "position": "capeBelowBody"
+  }
+ ]
+}

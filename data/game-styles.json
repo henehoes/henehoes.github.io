@@ -1578,6 +1578,5016 @@
      "colour": 8
     }
    ]
+  },
+  {
+   "style": "Unbalanced",
+   "matchedAs": "Unbalanced",
+   "kind": "hair",
+   "gender": "male",
+   "region": "MCW",
+   "version": "1",
+   "key": 3091,
+   "classicId": 30910,
+   "released": false,
+   "colours": [
+    {
+     "id": 30910,
+     "name": "Unbalanced",
+     "colour": 0
+    },
+    {
+     "id": 30911,
+     "name": "Unbalanced",
+     "colour": 1
+    },
+    {
+     "id": 30912,
+     "name": "Unbalanced",
+     "colour": 2
+    },
+    {
+     "id": 30913,
+     "name": "Unbalanced",
+     "colour": 3
+    },
+    {
+     "id": 30914,
+     "name": "Unbalanced",
+     "colour": 4
+    },
+    {
+     "id": 30915,
+     "name": "Unbalanced",
+     "colour": 5
+    },
+    {
+     "id": 30916,
+     "name": "Unbalanced",
+     "colour": 6
+    },
+    {
+     "id": 30917,
+     "name": "Unbalanced",
+     "colour": 7
+    }
+   ]
+  },
+  {
+   "style": "Alex Hair",
+   "matchedAs": "Alex Hair",
+   "kind": "hair",
+   "gender": "male",
+   "region": "MCW",
+   "version": "1",
+   "key": 3092,
+   "classicId": 30920,
+   "released": false,
+   "colours": [
+    {
+     "id": 30920,
+     "name": "Alex Hair",
+     "colour": 0
+    },
+    {
+     "id": 30921,
+     "name": "Alex Hair",
+     "colour": 1
+    },
+    {
+     "id": 30922,
+     "name": "Alex Hair",
+     "colour": 2
+    },
+    {
+     "id": 30923,
+     "name": "Alex Hair",
+     "colour": 3
+    },
+    {
+     "id": 30924,
+     "name": "Alex Hair",
+     "colour": 4
+    },
+    {
+     "id": 30925,
+     "name": "Alex Hair",
+     "colour": 5
+    },
+    {
+     "id": 30926,
+     "name": "Alex Hair",
+     "colour": 6
+    },
+    {
+     "id": 30927,
+     "name": "Alex Hair",
+     "colour": 7
+    }
+   ]
+  },
+  {
+   "style": "Boy Band Cut",
+   "matchedAs": "Boy Band Cut",
+   "kind": "hair",
+   "gender": "male",
+   "region": "MCW",
+   "version": "1",
+   "key": 3093,
+   "classicId": 30930,
+   "released": false,
+   "colours": [
+    {
+     "id": 30930,
+     "name": "Boy Band Cut",
+     "colour": 0
+    },
+    {
+     "id": 30931,
+     "name": "Boy Band Cut",
+     "colour": 1
+    },
+    {
+     "id": 30932,
+     "name": "Boy Band Cut",
+     "colour": 2
+    },
+    {
+     "id": 30933,
+     "name": "Boy Band Cut",
+     "colour": 3
+    },
+    {
+     "id": 30934,
+     "name": "Boy Band Cut",
+     "colour": 4
+    },
+    {
+     "id": 30935,
+     "name": "Boy Band Cut",
+     "colour": 5
+    },
+    {
+     "id": 30936,
+     "name": "Boy Band Cut",
+     "colour": 6
+    },
+    {
+     "id": 30937,
+     "name": "Boy Band Cut",
+     "colour": 7
+    }
+   ]
+  },
+  {
+   "style": "Maestro Hair",
+   "matchedAs": "Maestro Hair",
+   "kind": "hair",
+   "gender": "male",
+   "region": "MCW",
+   "version": "1",
+   "key": 3094,
+   "classicId": 30940,
+   "released": false,
+   "colours": [
+    {
+     "id": 30940,
+     "name": "Maestro Hair",
+     "colour": 0
+    },
+    {
+     "id": 30941,
+     "name": "Maestro Hair",
+     "colour": 1
+    },
+    {
+     "id": 30942,
+     "name": "Maestro Hair",
+     "colour": 2
+    },
+    {
+     "id": 30943,
+     "name": "Maestro Hair",
+     "colour": 3
+    },
+    {
+     "id": 30944,
+     "name": "Maestro Hair",
+     "colour": 4
+    },
+    {
+     "id": 30945,
+     "name": "Maestro Hair",
+     "colour": 5
+    },
+    {
+     "id": 30946,
+     "name": "Maestro Hair",
+     "colour": 6
+    },
+    {
+     "id": 30947,
+     "name": "Maestro Hair",
+     "colour": 7
+    }
+   ]
+  },
+  {
+   "style": "Bleached tie-up hair",
+   "matchedAs": "Bleached tie-up hair",
+   "kind": "hair",
+   "gender": "male",
+   "region": "MCW",
+   "version": "1",
+   "key": 3095,
+   "classicId": 30950,
+   "released": false,
+   "colours": [
+    {
+     "id": 30950,
+     "name": "Bleached tie-up hair",
+     "colour": 0
+    },
+    {
+     "id": 30951,
+     "name": "Bleached tie-up hair",
+     "colour": 1
+    },
+    {
+     "id": 30952,
+     "name": "Bleached tie-up hair",
+     "colour": 2
+    },
+    {
+     "id": 30953,
+     "name": "Bleached tie-up hair",
+     "colour": 3
+    },
+    {
+     "id": 30954,
+     "name": "Bleached tie-up hair",
+     "colour": 4
+    },
+    {
+     "id": 30955,
+     "name": "Bleached tie-up hair",
+     "colour": 5
+    },
+    {
+     "id": 30956,
+     "name": "Bleached tie-up hair",
+     "colour": 6
+    },
+    {
+     "id": 30957,
+     "name": "Bleached tie-up hair",
+     "colour": 7
+    }
+   ]
+  },
+  {
+   "style": "Ballad Hair",
+   "matchedAs": "Ballad Hair",
+   "kind": "hair",
+   "gender": "male",
+   "region": "MCW",
+   "version": "1",
+   "key": 3096,
+   "classicId": 30960,
+   "released": false,
+   "colours": [
+    {
+     "id": 30960,
+     "name": "Ballad Hair",
+     "colour": 0
+    },
+    {
+     "id": 30961,
+     "name": "Ballad Hair",
+     "colour": 1
+    },
+    {
+     "id": 30962,
+     "name": "Ballad Hair",
+     "colour": 2
+    },
+    {
+     "id": 30963,
+     "name": "Ballad Hair",
+     "colour": 3
+    },
+    {
+     "id": 30964,
+     "name": "Ballad Hair",
+     "colour": 4
+    },
+    {
+     "id": 30965,
+     "name": "Ballad Hair",
+     "colour": 5
+    },
+    {
+     "id": 30966,
+     "name": "Ballad Hair",
+     "colour": 6
+    },
+    {
+     "id": 30967,
+     "name": "Ballad Hair",
+     "colour": 7
+    }
+   ]
+  },
+  {
+   "style": "Windblown Wave Hair",
+   "matchedAs": "Windblown Wave Hair",
+   "kind": "hair",
+   "gender": "male",
+   "region": "MCW",
+   "version": "1",
+   "key": 3097,
+   "classicId": 30970,
+   "released": false,
+   "colours": [
+    {
+     "id": 30970,
+     "name": "Windblown Wave Hair",
+     "colour": 0
+    },
+    {
+     "id": 30971,
+     "name": "Windblown Wave Hair",
+     "colour": 1
+    },
+    {
+     "id": 30972,
+     "name": "Windblown Wave Hair",
+     "colour": 2
+    },
+    {
+     "id": 30973,
+     "name": "Windblown Wave Hair",
+     "colour": 3
+    },
+    {
+     "id": 30974,
+     "name": "Windblown Wave Hair",
+     "colour": 4
+    },
+    {
+     "id": 30975,
+     "name": "Windblown Wave Hair",
+     "colour": 5
+    },
+    {
+     "id": 30976,
+     "name": "Windblown Wave Hair",
+     "colour": 6
+    },
+    {
+     "id": 30977,
+     "name": "Windblown Wave Hair",
+     "colour": 7
+    }
+   ]
+  },
+  {
+   "style": "Layered Wave Cut",
+   "matchedAs": "Layered Wave Cut",
+   "kind": "hair",
+   "gender": "male",
+   "region": "MCW",
+   "version": "1",
+   "key": 3098,
+   "classicId": 30980,
+   "released": false,
+   "colours": [
+    {
+     "id": 30980,
+     "name": "Layered Wave Cut",
+     "colour": 0
+    },
+    {
+     "id": 30981,
+     "name": "Layered Wave Cut",
+     "colour": 1
+    },
+    {
+     "id": 30982,
+     "name": "Layered Wave Cut",
+     "colour": 2
+    },
+    {
+     "id": 30983,
+     "name": "Layered Wave Cut",
+     "colour": 3
+    },
+    {
+     "id": 30984,
+     "name": "Layered Wave Cut",
+     "colour": 4
+    },
+    {
+     "id": 30985,
+     "name": "Layered Wave Cut",
+     "colour": 5
+    },
+    {
+     "id": 30986,
+     "name": "Layered Wave Cut",
+     "colour": 6
+    },
+    {
+     "id": 30987,
+     "name": "Layered Wave Cut",
+     "colour": 7
+    }
+   ]
+  },
+  {
+   "style": "Hooligan Hair",
+   "matchedAs": "Hooligan Hair",
+   "kind": "hair",
+   "gender": "male",
+   "region": "MCW",
+   "version": "1",
+   "key": 3099,
+   "classicId": 30990,
+   "released": false,
+   "colours": [
+    {
+     "id": 30990,
+     "name": "Hooligan Hair",
+     "colour": 0
+    },
+    {
+     "id": 30991,
+     "name": "Hooligan Hair",
+     "colour": 1
+    },
+    {
+     "id": 30992,
+     "name": "Hooligan Hair",
+     "colour": 2
+    },
+    {
+     "id": 30993,
+     "name": "Hooligan Hair",
+     "colour": 3
+    },
+    {
+     "id": 30994,
+     "name": "Hooligan Hair",
+     "colour": 4
+    },
+    {
+     "id": 30995,
+     "name": "Hooligan Hair",
+     "colour": 5
+    },
+    {
+     "id": 30996,
+     "name": "Hooligan Hair",
+     "colour": 6
+    },
+    {
+     "id": 30997,
+     "name": "Hooligan Hair",
+     "colour": 7
+    }
+   ]
+  },
+  {
+   "style": "Lilin Hair",
+   "matchedAs": "Lilin Hair",
+   "kind": "hair",
+   "gender": "female",
+   "region": "MCW",
+   "version": "1",
+   "key": 3188,
+   "classicId": 31880,
+   "released": false,
+   "colours": [
+    {
+     "id": 31880,
+     "name": "Lilin Hair",
+     "colour": 0
+    },
+    {
+     "id": 31881,
+     "name": "Lilin Hair",
+     "colour": 1
+    },
+    {
+     "id": 31882,
+     "name": "Lilin Hair",
+     "colour": 2
+    },
+    {
+     "id": 31883,
+     "name": "Lilin Hair",
+     "colour": 3
+    },
+    {
+     "id": 31884,
+     "name": "Lilin Hair",
+     "colour": 4
+    },
+    {
+     "id": 31885,
+     "name": "Lilin Hair",
+     "colour": 5
+    },
+    {
+     "id": 31886,
+     "name": "Lilin Hair",
+     "colour": 6
+    },
+    {
+     "id": 31887,
+     "name": "Lilin Hair",
+     "colour": 7
+    }
+   ]
+  },
+  {
+   "style": "Siren Hair",
+   "matchedAs": "Siren Hair",
+   "kind": "hair",
+   "gender": "female",
+   "region": "MCW",
+   "version": "1",
+   "key": 3189,
+   "classicId": 31890,
+   "released": false,
+   "colours": [
+    {
+     "id": 31890,
+     "name": "Siren Hair",
+     "colour": 0
+    },
+    {
+     "id": 31891,
+     "name": "Siren Hair",
+     "colour": 1
+    },
+    {
+     "id": 31892,
+     "name": "Siren Hair",
+     "colour": 2
+    },
+    {
+     "id": 31893,
+     "name": "Siren Hair",
+     "colour": 3
+    },
+    {
+     "id": 31894,
+     "name": "Siren Hair",
+     "colour": 4
+    },
+    {
+     "id": 31895,
+     "name": "Siren Hair",
+     "colour": 5
+    },
+    {
+     "id": 31896,
+     "name": "Siren Hair",
+     "colour": 6
+    },
+    {
+     "id": 31897,
+     "name": "Siren Hair",
+     "colour": 7
+    }
+   ]
+  },
+  {
+   "style": "Lilac Hair",
+   "matchedAs": "Lilac Hair",
+   "kind": "hair",
+   "gender": "female",
+   "region": "MCW",
+   "version": "1",
+   "key": 3190,
+   "classicId": 31900,
+   "released": false,
+   "colours": [
+    {
+     "id": 31900,
+     "name": "Lilac Hair",
+     "colour": 0
+    },
+    {
+     "id": 31901,
+     "name": "Lilac Hair",
+     "colour": 1
+    },
+    {
+     "id": 31902,
+     "name": "Lilac Hair",
+     "colour": 2
+    },
+    {
+     "id": 31903,
+     "name": "Lilac Hair",
+     "colour": 3
+    },
+    {
+     "id": 31904,
+     "name": "Lilac Hair",
+     "colour": 4
+    },
+    {
+     "id": 31905,
+     "name": "Lilac Hair",
+     "colour": 5
+    },
+    {
+     "id": 31906,
+     "name": "Lilac Hair",
+     "colour": 6
+    },
+    {
+     "id": 31907,
+     "name": "Lilac Hair",
+     "colour": 7
+    }
+   ]
+  },
+  {
+   "style": "Long Tied Hair",
+   "matchedAs": "Long Tied Hair",
+   "kind": "hair",
+   "gender": "female",
+   "region": "MCW",
+   "version": "1",
+   "key": 3191,
+   "classicId": 31910,
+   "released": false,
+   "colours": [
+    {
+     "id": 31910,
+     "name": "Long Tied Hair",
+     "colour": 0
+    },
+    {
+     "id": 31911,
+     "name": "Long Tied Hair",
+     "colour": 1
+    },
+    {
+     "id": 31912,
+     "name": "Long Tied Hair",
+     "colour": 2
+    },
+    {
+     "id": 31913,
+     "name": "Long Tied Hair",
+     "colour": 3
+    },
+    {
+     "id": 31914,
+     "name": "Long Tied Hair",
+     "colour": 4
+    },
+    {
+     "id": 31915,
+     "name": "Long Tied Hair",
+     "colour": 5
+    },
+    {
+     "id": 31916,
+     "name": "Long Tied Hair",
+     "colour": 6
+    },
+    {
+     "id": 31917,
+     "name": "Long Tied Hair",
+     "colour": 7
+    }
+   ]
+  },
+  {
+   "style": "Long Pigtails Hair",
+   "matchedAs": "Long Pigtails Hair",
+   "kind": "hair",
+   "gender": "female",
+   "region": "MCW",
+   "version": "1",
+   "key": 3192,
+   "classicId": 31920,
+   "released": false,
+   "colours": [
+    {
+     "id": 31920,
+     "name": "Long Pigtails Hair",
+     "colour": 0
+    },
+    {
+     "id": 31921,
+     "name": "Long Pigtails Hair",
+     "colour": 1
+    },
+    {
+     "id": 31922,
+     "name": "Long Pigtails Hair",
+     "colour": 2
+    },
+    {
+     "id": 31923,
+     "name": "Long Pigtails Hair",
+     "colour": 3
+    },
+    {
+     "id": 31924,
+     "name": "Long Pigtails Hair",
+     "colour": 4
+    },
+    {
+     "id": 31925,
+     "name": "Long Pigtails Hair",
+     "colour": 5
+    },
+    {
+     "id": 31926,
+     "name": "Long Pigtails Hair",
+     "colour": 6
+    },
+    {
+     "id": 31927,
+     "name": "Long Pigtails Hair",
+     "colour": 7
+    }
+   ]
+  },
+  {
+   "style": "Luscious Locks",
+   "matchedAs": "Luscious Locks",
+   "kind": "hair",
+   "gender": "female",
+   "region": "MCW",
+   "version": "1",
+   "key": 3193,
+   "classicId": 31930,
+   "released": false,
+   "colours": [
+    {
+     "id": 31930,
+     "name": "Luscious Locks",
+     "colour": 0
+    },
+    {
+     "id": 31931,
+     "name": "Luscious Locks",
+     "colour": 1
+    },
+    {
+     "id": 31932,
+     "name": "Luscious Locks",
+     "colour": 2
+    },
+    {
+     "id": 31933,
+     "name": "Luscious Locks",
+     "colour": 3
+    },
+    {
+     "id": 31934,
+     "name": "Luscious Locks",
+     "colour": 4
+    },
+    {
+     "id": 31935,
+     "name": "Luscious Locks",
+     "colour": 5
+    },
+    {
+     "id": 31936,
+     "name": "Luscious Locks",
+     "colour": 6
+    },
+    {
+     "id": 31937,
+     "name": "Luscious Locks",
+     "colour": 7
+    }
+   ]
+  },
+  {
+   "style": "Moonlight Fairy Hair",
+   "matchedAs": "Moonlight Fairy Hair",
+   "kind": "hair",
+   "gender": "female",
+   "region": "MCW",
+   "version": "1",
+   "key": 3194,
+   "classicId": 31940,
+   "released": false,
+   "colours": [
+    {
+     "id": 31940,
+     "name": "Moonlight Fairy Hair",
+     "colour": 0
+    },
+    {
+     "id": 31941,
+     "name": "Moonlight Fairy Hair",
+     "colour": 1
+    },
+    {
+     "id": 31942,
+     "name": "Moonlight Fairy Hair",
+     "colour": 2
+    },
+    {
+     "id": 31943,
+     "name": "Moonlight Fairy Hair",
+     "colour": 3
+    },
+    {
+     "id": 31944,
+     "name": "Moonlight Fairy Hair",
+     "colour": 4
+    },
+    {
+     "id": 31945,
+     "name": "Moonlight Fairy Hair",
+     "colour": 5
+    },
+    {
+     "id": 31946,
+     "name": "Moonlight Fairy Hair",
+     "colour": 6
+    },
+    {
+     "id": 31947,
+     "name": "Moonlight Fairy Hair",
+     "colour": 7
+    }
+   ]
+  },
+  {
+   "style": "Danika Hair",
+   "matchedAs": "Danika Hair",
+   "kind": "hair",
+   "gender": "female",
+   "region": "MCW",
+   "version": "1",
+   "key": 3195,
+   "classicId": 31950,
+   "released": false,
+   "colours": [
+    {
+     "id": 31950,
+     "name": "Danika Hair",
+     "colour": 0
+    },
+    {
+     "id": 31951,
+     "name": "Danika Hair",
+     "colour": 1
+    },
+    {
+     "id": 31952,
+     "name": "Danika Hair",
+     "colour": 2
+    },
+    {
+     "id": 31953,
+     "name": "Danika Hair",
+     "colour": 3
+    },
+    {
+     "id": 31954,
+     "name": "Danika Hair",
+     "colour": 4
+    },
+    {
+     "id": 31955,
+     "name": "Danika Hair",
+     "colour": 5
+    },
+    {
+     "id": 31956,
+     "name": "Danika Hair",
+     "colour": 6
+    },
+    {
+     "id": 31957,
+     "name": "Danika Hair",
+     "colour": 7
+    }
+   ]
+  },
+  {
+   "style": "Muse Hair",
+   "matchedAs": "Muse Hair",
+   "kind": "hair",
+   "gender": "female",
+   "region": "MCW",
+   "version": "1",
+   "key": 3196,
+   "classicId": 31960,
+   "released": false,
+   "colours": [
+    {
+     "id": 31960,
+     "name": "Muse Hair",
+     "colour": 0
+    },
+    {
+     "id": 31961,
+     "name": "Muse Hair",
+     "colour": 1
+    },
+    {
+     "id": 31962,
+     "name": "Muse Hair",
+     "colour": 2
+    },
+    {
+     "id": 31963,
+     "name": "Muse Hair",
+     "colour": 3
+    },
+    {
+     "id": 31964,
+     "name": "Muse Hair",
+     "colour": 4
+    },
+    {
+     "id": 31965,
+     "name": "Muse Hair",
+     "colour": 5
+    },
+    {
+     "id": 31966,
+     "name": "Muse Hair",
+     "colour": 6
+    },
+    {
+     "id": 31967,
+     "name": "Muse Hair",
+     "colour": 7
+    }
+   ]
+  },
+  {
+   "style": "Double Hoop Hair",
+   "matchedAs": "Double Hoop Hair",
+   "kind": "hair",
+   "gender": "female",
+   "region": "MCW",
+   "version": "1",
+   "key": 3197,
+   "classicId": 31970,
+   "released": false,
+   "colours": [
+    {
+     "id": 31970,
+     "name": "Double Hoop Hair",
+     "colour": 0
+    },
+    {
+     "id": 31971,
+     "name": "Double Hoop Hair",
+     "colour": 1
+    },
+    {
+     "id": 31972,
+     "name": "Double Hoop Hair",
+     "colour": 2
+    },
+    {
+     "id": 31973,
+     "name": "Double Hoop Hair",
+     "colour": 3
+    },
+    {
+     "id": 31974,
+     "name": "Double Hoop Hair",
+     "colour": 4
+    },
+    {
+     "id": 31975,
+     "name": "Double Hoop Hair",
+     "colour": 5
+    },
+    {
+     "id": 31976,
+     "name": "Double Hoop Hair",
+     "colour": 6
+    },
+    {
+     "id": 31977,
+     "name": "Double Hoop Hair",
+     "colour": 7
+    }
+   ]
+  },
+  {
+   "style": "Sylph Hair",
+   "matchedAs": "Sylph Hair",
+   "kind": "hair",
+   "gender": "female",
+   "region": "MCW",
+   "version": "1",
+   "key": 3198,
+   "classicId": 31980,
+   "released": false,
+   "colours": [
+    {
+     "id": 31980,
+     "name": "Sylph Hair",
+     "colour": 0
+    },
+    {
+     "id": 31981,
+     "name": "Sylph Hair",
+     "colour": 1
+    },
+    {
+     "id": 31982,
+     "name": "Sylph Hair",
+     "colour": 2
+    },
+    {
+     "id": 31983,
+     "name": "Sylph Hair",
+     "colour": 3
+    },
+    {
+     "id": 31984,
+     "name": "Sylph Hair",
+     "colour": 4
+    },
+    {
+     "id": 31985,
+     "name": "Sylph Hair",
+     "colour": 5
+    },
+    {
+     "id": 31986,
+     "name": "Sylph Hair",
+     "colour": 6
+    },
+    {
+     "id": 31987,
+     "name": "Sylph Hair",
+     "colour": 7
+    }
+   ]
+  },
+  {
+   "style": "Antennae-For-Girls",
+   "matchedAs": "Antennae-For-Girls",
+   "kind": "hair",
+   "gender": "female",
+   "region": "MCW",
+   "version": "1",
+   "key": 3199,
+   "classicId": 31990,
+   "released": false,
+   "colours": [
+    {
+     "id": 31990,
+     "name": "Antennae-For-Girls",
+     "colour": 0
+    },
+    {
+     "id": 31991,
+     "name": "Antennae-For-Girls",
+     "colour": 1
+    },
+    {
+     "id": 31992,
+     "name": "Antennae-For-Girls",
+     "colour": 2
+    },
+    {
+     "id": 31993,
+     "name": "Antennae-For-Girls",
+     "colour": 3
+    },
+    {
+     "id": 31994,
+     "name": "Antennae-For-Girls",
+     "colour": 4
+    },
+    {
+     "id": 31995,
+     "name": "Antennae-For-Girls",
+     "colour": 5
+    },
+    {
+     "id": 31996,
+     "name": "Antennae-For-Girls",
+     "colour": 6
+    },
+    {
+     "id": 31997,
+     "name": "Antennae-For-Girls",
+     "colour": 7
+    }
+   ]
+  },
+  {
+   "style": "Pop Star Layered Hair",
+   "matchedAs": "Pop Star Layered Hair",
+   "kind": "hair",
+   "gender": "male",
+   "region": "MCW",
+   "version": "1",
+   "key": 3300,
+   "classicId": 33000,
+   "released": false,
+   "colours": [
+    {
+     "id": 33000,
+     "name": "Pop Star Layered Hair",
+     "colour": 0
+    },
+    {
+     "id": 33001,
+     "name": "Pop Star Layered Hair",
+     "colour": 1
+    },
+    {
+     "id": 33002,
+     "name": "Pop Star Layered Hair",
+     "colour": 2
+    },
+    {
+     "id": 33003,
+     "name": "Pop Star Layered Hair",
+     "colour": 3
+    },
+    {
+     "id": 33004,
+     "name": "Pop Star Layered Hair",
+     "colour": 4
+    },
+    {
+     "id": 33005,
+     "name": "Pop Star Layered Hair",
+     "colour": 5
+    },
+    {
+     "id": 33006,
+     "name": "Pop Star Layered Hair",
+     "colour": 6
+    },
+    {
+     "id": 33007,
+     "name": "Pop Star Layered Hair",
+     "colour": 7
+    }
+   ]
+  },
+  {
+   "style": "Messy Bowl Hair",
+   "matchedAs": "Messy Bowl Hair",
+   "kind": "hair",
+   "gender": "male",
+   "region": "MCW",
+   "version": "1",
+   "key": 3301,
+   "classicId": 33010,
+   "released": false,
+   "colours": [
+    {
+     "id": 33010,
+     "name": "Messy Bowl Hair",
+     "colour": 0
+    },
+    {
+     "id": 33011,
+     "name": "Messy Bowl Hair",
+     "colour": 1
+    },
+    {
+     "id": 33012,
+     "name": "Messy Bowl Hair",
+     "colour": 2
+    },
+    {
+     "id": 33013,
+     "name": "Messy Bowl Hair",
+     "colour": 3
+    },
+    {
+     "id": 33014,
+     "name": "Messy Bowl Hair",
+     "colour": 4
+    },
+    {
+     "id": 33015,
+     "name": "Messy Bowl Hair",
+     "colour": 5
+    },
+    {
+     "id": 33016,
+     "name": "Messy Bowl Hair",
+     "colour": 6
+    },
+    {
+     "id": 33017,
+     "name": "Messy Bowl Hair",
+     "colour": 7
+    }
+   ]
+  },
+  {
+   "style": "Modern Samurai Hair",
+   "matchedAs": "Modern Samurai Hair",
+   "kind": "hair",
+   "gender": "male",
+   "region": "MCW",
+   "version": "1",
+   "key": 3302,
+   "classicId": 33020,
+   "released": false,
+   "colours": [
+    {
+     "id": 33020,
+     "name": "Modern Samurai Hair",
+     "colour": 0
+    },
+    {
+     "id": 33021,
+     "name": "Modern Samurai Hair",
+     "colour": 1
+    },
+    {
+     "id": 33022,
+     "name": "Modern Samurai Hair",
+     "colour": 2
+    },
+    {
+     "id": 33023,
+     "name": "Modern Samurai Hair",
+     "colour": 3
+    },
+    {
+     "id": 33024,
+     "name": "Modern Samurai Hair",
+     "colour": 4
+    },
+    {
+     "id": 33025,
+     "name": "Modern Samurai Hair",
+     "colour": 5
+    },
+    {
+     "id": 33026,
+     "name": "Modern Samurai Hair",
+     "colour": 6
+    },
+    {
+     "id": 33027,
+     "name": "Modern Samurai Hair",
+     "colour": 7
+    }
+   ]
+  },
+  {
+   "style": "Shaggy Star Hair",
+   "matchedAs": "Shaggy Star Hair",
+   "kind": "hair",
+   "gender": "male",
+   "region": "MCW",
+   "version": "1",
+   "key": 3303,
+   "classicId": 33030,
+   "released": false,
+   "colours": [
+    {
+     "id": 33030,
+     "name": "Shaggy Star Hair",
+     "colour": 0
+    },
+    {
+     "id": 33031,
+     "name": "Shaggy Star Hair",
+     "colour": 1
+    },
+    {
+     "id": 33032,
+     "name": "Shaggy Star Hair",
+     "colour": 2
+    },
+    {
+     "id": 33033,
+     "name": "Shaggy Star Hair",
+     "colour": 3
+    },
+    {
+     "id": 33034,
+     "name": "Shaggy Star Hair",
+     "colour": 4
+    },
+    {
+     "id": 33035,
+     "name": "Shaggy Star Hair",
+     "colour": 5
+    },
+    {
+     "id": 33036,
+     "name": "Shaggy Star Hair",
+     "colour": 6
+    },
+    {
+     "id": 33037,
+     "name": "Shaggy Star Hair",
+     "colour": 7
+    }
+   ]
+  },
+  {
+   "style": "Overgrown Hair",
+   "matchedAs": "Overgrown Hair",
+   "kind": "hair",
+   "gender": "male",
+   "region": "MCW",
+   "version": "1",
+   "key": 3304,
+   "classicId": 33040,
+   "released": false,
+   "colours": [
+    {
+     "id": 33040,
+     "name": "Overgrown Hair",
+     "colour": 0
+    },
+    {
+     "id": 33041,
+     "name": "Overgrown Hair",
+     "colour": 1
+    },
+    {
+     "id": 33042,
+     "name": "Overgrown Hair",
+     "colour": 2
+    },
+    {
+     "id": 33043,
+     "name": "Overgrown Hair",
+     "colour": 3
+    },
+    {
+     "id": 33044,
+     "name": "Overgrown Hair",
+     "colour": 4
+    },
+    {
+     "id": 33045,
+     "name": "Overgrown Hair",
+     "colour": 5
+    },
+    {
+     "id": 33046,
+     "name": "Overgrown Hair",
+     "colour": 6
+    },
+    {
+     "id": 33047,
+     "name": "Overgrown Hair",
+     "colour": 7
+    }
+   ]
+  },
+  {
+   "style": "Waxed Hair",
+   "matchedAs": "Waxed Hair",
+   "kind": "hair",
+   "gender": "male",
+   "region": "MCW",
+   "version": "1",
+   "key": 3305,
+   "classicId": 33050,
+   "released": false,
+   "colours": [
+    {
+     "id": 33050,
+     "name": "Waxed Hair",
+     "colour": 0
+    },
+    {
+     "id": 33051,
+     "name": "Waxed Hair",
+     "colour": 1
+    },
+    {
+     "id": 33052,
+     "name": "Waxed Hair",
+     "colour": 2
+    },
+    {
+     "id": 33053,
+     "name": "Waxed Hair",
+     "colour": 3
+    },
+    {
+     "id": 33054,
+     "name": "Waxed Hair",
+     "colour": 4
+    },
+    {
+     "id": 33055,
+     "name": "Waxed Hair",
+     "colour": 5
+    },
+    {
+     "id": 33056,
+     "name": "Waxed Hair",
+     "colour": 6
+    },
+    {
+     "id": 33057,
+     "name": "Waxed Hair",
+     "colour": 7
+    }
+   ]
+  },
+  {
+   "style": "Melon Hair",
+   "matchedAs": "Melon Hair",
+   "kind": "hair",
+   "gender": "male",
+   "region": "MCW",
+   "version": "1",
+   "key": 3306,
+   "classicId": 33060,
+   "released": false,
+   "colours": [
+    {
+     "id": 33060,
+     "name": "Melon Hair",
+     "colour": 0
+    },
+    {
+     "id": 33061,
+     "name": "Melon Hair",
+     "colour": 1
+    },
+    {
+     "id": 33062,
+     "name": "Melon Hair",
+     "colour": 2
+    },
+    {
+     "id": 33063,
+     "name": "Melon Hair",
+     "colour": 3
+    },
+    {
+     "id": 33064,
+     "name": "Melon Hair",
+     "colour": 4
+    },
+    {
+     "id": 33065,
+     "name": "Melon Hair",
+     "colour": 5
+    },
+    {
+     "id": 33066,
+     "name": "Melon Hair",
+     "colour": 6
+    },
+    {
+     "id": 33067,
+     "name": "Melon Hair",
+     "colour": 7
+    }
+   ]
+  },
+  {
+   "style": "Prince Ponytail",
+   "matchedAs": "Prince Ponytail",
+   "kind": "hair",
+   "gender": "male",
+   "region": "MCW",
+   "version": "1",
+   "key": 3307,
+   "classicId": 33070,
+   "released": false,
+   "colours": [
+    {
+     "id": 33070,
+     "name": "Prince Ponytail",
+     "colour": 0
+    },
+    {
+     "id": 33071,
+     "name": "Prince Ponytail",
+     "colour": 1
+    },
+    {
+     "id": 33072,
+     "name": "Prince Ponytail",
+     "colour": 2
+    },
+    {
+     "id": 33073,
+     "name": "Prince Ponytail",
+     "colour": 3
+    },
+    {
+     "id": 33074,
+     "name": "Prince Ponytail",
+     "colour": 4
+    },
+    {
+     "id": 33075,
+     "name": "Prince Ponytail",
+     "colour": 5
+    },
+    {
+     "id": 33076,
+     "name": "Prince Ponytail",
+     "colour": 6
+    },
+    {
+     "id": 33077,
+     "name": "Prince Ponytail",
+     "colour": 7
+    }
+   ]
+  },
+  {
+   "style": "Spiky Bangs Hair",
+   "matchedAs": "Spiky Bangs Hair",
+   "kind": "hair",
+   "gender": "male",
+   "region": "MCW",
+   "version": "1",
+   "key": 3308,
+   "classicId": 33080,
+   "released": false,
+   "colours": [
+    {
+     "id": 33080,
+     "name": "Spiky Bangs Hair",
+     "colour": 0
+    },
+    {
+     "id": 33081,
+     "name": "Spiky Bangs Hair",
+     "colour": 1
+    },
+    {
+     "id": 33082,
+     "name": "Spiky Bangs Hair",
+     "colour": 2
+    },
+    {
+     "id": 33083,
+     "name": "Spiky Bangs Hair",
+     "colour": 3
+    },
+    {
+     "id": 33084,
+     "name": "Spiky Bangs Hair",
+     "colour": 4
+    },
+    {
+     "id": 33085,
+     "name": "Spiky Bangs Hair",
+     "colour": 5
+    },
+    {
+     "id": 33086,
+     "name": "Spiky Bangs Hair",
+     "colour": 6
+    },
+    {
+     "id": 33087,
+     "name": "Spiky Bangs Hair",
+     "colour": 7
+    }
+   ]
+  },
+  {
+   "style": "Romantic Perm Hair",
+   "matchedAs": "Romantic Perm Hair",
+   "kind": "hair",
+   "gender": "male",
+   "region": "MCW",
+   "version": "1",
+   "key": 3309,
+   "classicId": 33090,
+   "released": false,
+   "colours": [
+    {
+     "id": 33090,
+     "name": "Romantic Perm Hair",
+     "colour": 0
+    },
+    {
+     "id": 33091,
+     "name": "Romantic Perm Hair",
+     "colour": 1
+    },
+    {
+     "id": 33092,
+     "name": "Romantic Perm Hair",
+     "colour": 2
+    },
+    {
+     "id": 33093,
+     "name": "Romantic Perm Hair",
+     "colour": 3
+    },
+    {
+     "id": 33094,
+     "name": "Romantic Perm Hair",
+     "colour": 4
+    },
+    {
+     "id": 33095,
+     "name": "Romantic Perm Hair",
+     "colour": 5
+    },
+    {
+     "id": 33096,
+     "name": "Romantic Perm Hair",
+     "colour": 6
+    },
+    {
+     "id": 33097,
+     "name": "Romantic Perm Hair",
+     "colour": 7
+    }
+   ]
+  },
+  {
+   "style": "Babish Hair",
+   "matchedAs": "Babish Hair",
+   "kind": "hair",
+   "gender": "male",
+   "region": "MCW",
+   "version": "1",
+   "key": 3310,
+   "classicId": 33100,
+   "released": false,
+   "colours": [
+    {
+     "id": 33100,
+     "name": "Babish Hair",
+     "colour": 0
+    },
+    {
+     "id": 33101,
+     "name": "Babish Hair",
+     "colour": 1
+    },
+    {
+     "id": 33102,
+     "name": "Babish Hair",
+     "colour": 2
+    },
+    {
+     "id": 33103,
+     "name": "Babish Hair",
+     "colour": 3
+    },
+    {
+     "id": 33104,
+     "name": "Babish Hair",
+     "colour": 4
+    },
+    {
+     "id": 33105,
+     "name": "Babish Hair",
+     "colour": 5
+    },
+    {
+     "id": 33106,
+     "name": "Babish Hair",
+     "colour": 6
+    },
+    {
+     "id": 33107,
+     "name": "Babish Hair",
+     "colour": 7
+    }
+   ]
+  },
+  {
+   "style": "Iris Hair",
+   "matchedAs": "Iris Hair",
+   "kind": "hair",
+   "gender": "female",
+   "region": "MCW",
+   "version": "1",
+   "key": 3400,
+   "classicId": 34000,
+   "released": false,
+   "colours": [
+    {
+     "id": 34000,
+     "name": "Iris Hair",
+     "colour": 0
+    },
+    {
+     "id": 34001,
+     "name": "Iris Hair",
+     "colour": 1
+    },
+    {
+     "id": 34002,
+     "name": "Iris Hair",
+     "colour": 2
+    },
+    {
+     "id": 34003,
+     "name": "Iris Hair",
+     "colour": 3
+    },
+    {
+     "id": 34004,
+     "name": "Iris Hair",
+     "colour": 4
+    },
+    {
+     "id": 34005,
+     "name": "Iris Hair",
+     "colour": 5
+    },
+    {
+     "id": 34006,
+     "name": "Iris Hair",
+     "colour": 6
+    },
+    {
+     "id": 34007,
+     "name": "Iris Hair",
+     "colour": 7
+    }
+   ]
+  },
+  {
+   "style": "Hime Hair",
+   "matchedAs": "Hime Hair",
+   "kind": "hair",
+   "gender": "female",
+   "region": "MCW",
+   "version": "1",
+   "key": 3401,
+   "classicId": 34010,
+   "released": false,
+   "colours": [
+    {
+     "id": 34010,
+     "name": "Hime Hair",
+     "colour": 0
+    },
+    {
+     "id": 34011,
+     "name": "Hime Hair",
+     "colour": 1
+    },
+    {
+     "id": 34012,
+     "name": "Hime Hair",
+     "colour": 2
+    },
+    {
+     "id": 34013,
+     "name": "Hime Hair",
+     "colour": 3
+    },
+    {
+     "id": 34014,
+     "name": "Hime Hair",
+     "colour": 4
+    },
+    {
+     "id": 34015,
+     "name": "Hime Hair",
+     "colour": 5
+    },
+    {
+     "id": 34016,
+     "name": "Hime Hair",
+     "colour": 6
+    },
+    {
+     "id": 34017,
+     "name": "Hime Hair",
+     "colour": 7
+    }
+   ]
+  },
+  {
+   "style": "Nymph Hair",
+   "matchedAs": "Nymph Hair",
+   "kind": "hair",
+   "gender": "female",
+   "region": "MCW",
+   "version": "1",
+   "key": 3402,
+   "classicId": 34020,
+   "released": false,
+   "colours": [
+    {
+     "id": 34020,
+     "name": "Nymph Hair",
+     "colour": 0
+    },
+    {
+     "id": 34021,
+     "name": "Nymph Hair",
+     "colour": 1
+    },
+    {
+     "id": 34022,
+     "name": "Nymph Hair",
+     "colour": 2
+    },
+    {
+     "id": 34023,
+     "name": "Nymph Hair",
+     "colour": 3
+    },
+    {
+     "id": 34024,
+     "name": "Nymph Hair",
+     "colour": 4
+    },
+    {
+     "id": 34025,
+     "name": "Nymph Hair",
+     "colour": 5
+    },
+    {
+     "id": 34026,
+     "name": "Nymph Hair",
+     "colour": 6
+    },
+    {
+     "id": 34027,
+     "name": "Nymph Hair",
+     "colour": 7
+    }
+   ]
+  },
+  {
+   "style": "Long with Bangs",
+   "matchedAs": "Long with Bangs",
+   "kind": "hair",
+   "gender": "female",
+   "region": "MCW",
+   "version": "1",
+   "key": 3403,
+   "classicId": 34030,
+   "released": false,
+   "colours": [
+    {
+     "id": 34030,
+     "name": "Long with Bangs",
+     "colour": 0
+    },
+    {
+     "id": 34031,
+     "name": "Long with Bangs",
+     "colour": 1
+    },
+    {
+     "id": 34032,
+     "name": "Long with Bangs",
+     "colour": 2
+    },
+    {
+     "id": 34033,
+     "name": "Long with Bangs",
+     "colour": 3
+    },
+    {
+     "id": 34034,
+     "name": "Long with Bangs",
+     "colour": 4
+    },
+    {
+     "id": 34035,
+     "name": "Long with Bangs",
+     "colour": 5
+    },
+    {
+     "id": 34036,
+     "name": "Long with Bangs",
+     "colour": 6
+    },
+    {
+     "id": 34037,
+     "name": "Long with Bangs",
+     "colour": 7
+    }
+   ]
+  },
+  {
+   "style": "Curl-In Bob Cut",
+   "matchedAs": "Curl-In Bob Cut",
+   "kind": "hair",
+   "gender": "female",
+   "region": "MCW",
+   "version": "1",
+   "key": 3404,
+   "classicId": 34040,
+   "released": false,
+   "colours": [
+    {
+     "id": 34040,
+     "name": "Curl-In Bob Cut",
+     "colour": 0
+    },
+    {
+     "id": 34041,
+     "name": "Curl-In Bob Cut",
+     "colour": 1
+    },
+    {
+     "id": 34042,
+     "name": "Curl-In Bob Cut",
+     "colour": 2
+    },
+    {
+     "id": 34043,
+     "name": "Curl-In Bob Cut",
+     "colour": 3
+    },
+    {
+     "id": 34044,
+     "name": "Curl-In Bob Cut",
+     "colour": 4
+    },
+    {
+     "id": 34045,
+     "name": "Curl-In Bob Cut",
+     "colour": 5
+    },
+    {
+     "id": 34046,
+     "name": "Curl-In Bob Cut",
+     "colour": 6
+    },
+    {
+     "id": 34047,
+     "name": "Curl-In Bob Cut",
+     "colour": 7
+    }
+   ]
+  },
+  {
+   "style": "Dorothy Hair",
+   "matchedAs": "Dorothy Hair",
+   "kind": "hair",
+   "gender": "female",
+   "region": "MCW",
+   "version": "1",
+   "key": 3405,
+   "classicId": 34050,
+   "released": false,
+   "colours": [
+    {
+     "id": 34050,
+     "name": "Dorothy Hair",
+     "colour": 0
+    },
+    {
+     "id": 34051,
+     "name": "Dorothy Hair",
+     "colour": 1
+    },
+    {
+     "id": 34052,
+     "name": "Dorothy Hair",
+     "colour": 2
+    },
+    {
+     "id": 34053,
+     "name": "Dorothy Hair",
+     "colour": 3
+    },
+    {
+     "id": 34054,
+     "name": "Dorothy Hair",
+     "colour": 4
+    },
+    {
+     "id": 34055,
+     "name": "Dorothy Hair",
+     "colour": 5
+    },
+    {
+     "id": 34056,
+     "name": "Dorothy Hair",
+     "colour": 6
+    },
+    {
+     "id": 34057,
+     "name": "Dorothy Hair",
+     "colour": 7
+    }
+   ]
+  },
+  {
+   "style": "Flower Bun",
+   "matchedAs": "Flower Bun",
+   "kind": "hair",
+   "gender": "female",
+   "region": "MCW",
+   "version": "1",
+   "key": 3406,
+   "classicId": 34060,
+   "released": false,
+   "colours": [
+    {
+     "id": 34060,
+     "name": "Flower Bun",
+     "colour": 0
+    },
+    {
+     "id": 34061,
+     "name": "Flower Bun",
+     "colour": 1
+    },
+    {
+     "id": 34062,
+     "name": "Flower Bun",
+     "colour": 2
+    },
+    {
+     "id": 34063,
+     "name": "Flower Bun",
+     "colour": 3
+    },
+    {
+     "id": 34064,
+     "name": "Flower Bun",
+     "colour": 4
+    },
+    {
+     "id": 34065,
+     "name": "Flower Bun",
+     "colour": 5
+    },
+    {
+     "id": 34066,
+     "name": "Flower Bun",
+     "colour": 6
+    },
+    {
+     "id": 34067,
+     "name": "Flower Bun",
+     "colour": 7
+    }
+   ]
+  },
+  {
+   "style": "Sugar Bubble Hair",
+   "matchedAs": "Sugar Bubble Hair",
+   "kind": "hair",
+   "gender": "female",
+   "region": "MCW",
+   "version": "1",
+   "key": 3407,
+   "classicId": 34070,
+   "released": false,
+   "colours": [
+    {
+     "id": 34070,
+     "name": "Sugar Bubble Hair",
+     "colour": 0
+    },
+    {
+     "id": 34071,
+     "name": "Sugar Bubble Hair",
+     "colour": 1
+    },
+    {
+     "id": 34072,
+     "name": "Sugar Bubble Hair",
+     "colour": 2
+    },
+    {
+     "id": 34073,
+     "name": "Sugar Bubble Hair",
+     "colour": 3
+    },
+    {
+     "id": 34074,
+     "name": "Sugar Bubble Hair",
+     "colour": 4
+    },
+    {
+     "id": 34075,
+     "name": "Sugar Bubble Hair",
+     "colour": 5
+    },
+    {
+     "id": 34076,
+     "name": "Sugar Bubble Hair",
+     "colour": 6
+    },
+    {
+     "id": 34077,
+     "name": "Sugar Bubble Hair",
+     "colour": 7
+    }
+   ]
+  },
+  {
+   "style": "Shaolin Hair",
+   "matchedAs": "Shaolin Hair",
+   "kind": "hair",
+   "gender": "female",
+   "region": "MCW",
+   "version": "1",
+   "key": 3408,
+   "classicId": 34080,
+   "released": false,
+   "colours": [
+    {
+     "id": 34080,
+     "name": "Shaolin Hair",
+     "colour": 0
+    },
+    {
+     "id": 34081,
+     "name": "Shaolin Hair",
+     "colour": 1
+    },
+    {
+     "id": 34082,
+     "name": "Shaolin Hair",
+     "colour": 2
+    },
+    {
+     "id": 34083,
+     "name": "Shaolin Hair",
+     "colour": 3
+    },
+    {
+     "id": 34084,
+     "name": "Shaolin Hair",
+     "colour": 4
+    },
+    {
+     "id": 34085,
+     "name": "Shaolin Hair",
+     "colour": 5
+    },
+    {
+     "id": 34086,
+     "name": "Shaolin Hair",
+     "colour": 6
+    },
+    {
+     "id": 34087,
+     "name": "Shaolin Hair",
+     "colour": 7
+    }
+   ]
+  },
+  {
+   "style": "Dip Dye Hair",
+   "matchedAs": "Dip Dye Hair",
+   "kind": "hair",
+   "gender": "female",
+   "region": "MCW",
+   "version": "1",
+   "key": 3409,
+   "classicId": 34090,
+   "released": false,
+   "colours": [
+    {
+     "id": 34090,
+     "name": "Dip Dye Hair",
+     "colour": 0
+    },
+    {
+     "id": 34091,
+     "name": "Dip Dye Hair",
+     "colour": 1
+    },
+    {
+     "id": 34092,
+     "name": "Dip Dye Hair",
+     "colour": 2
+    },
+    {
+     "id": 34093,
+     "name": "Dip Dye Hair",
+     "colour": 3
+    },
+    {
+     "id": 34094,
+     "name": "Dip Dye Hair",
+     "colour": 4
+    },
+    {
+     "id": 34095,
+     "name": "Dip Dye Hair",
+     "colour": 5
+    },
+    {
+     "id": 34096,
+     "name": "Dip Dye Hair",
+     "colour": 6
+    },
+    {
+     "id": 34097,
+     "name": "Dip Dye Hair",
+     "colour": 7
+    }
+   ]
+  },
+  {
+   "style": "Teary-Eyed Face",
+   "matchedAs": "Teary-Eyed Face",
+   "kind": "face",
+   "gender": "male",
+   "region": "MCW",
+   "version": "1",
+   "key": 20041,
+   "classicId": 20041,
+   "released": false,
+   "colours": [
+    {
+     "id": 20041,
+     "name": "Teary-Eyed Face",
+     "colour": 0
+    },
+    {
+     "id": 20141,
+     "name": "Teary-Eyed Face",
+     "colour": 1
+    },
+    {
+     "id": 20241,
+     "name": "Teary-Eyed Face",
+     "colour": 2
+    },
+    {
+     "id": 20341,
+     "name": "Teary-Eyed Face",
+     "colour": 3
+    },
+    {
+     "id": 20441,
+     "name": "Teary-Eyed Face",
+     "colour": 4
+    },
+    {
+     "id": 20541,
+     "name": "Teary-Eyed Face",
+     "colour": 5
+    },
+    {
+     "id": 20641,
+     "name": "Teary-Eyed Face",
+     "colour": 6
+    },
+    {
+     "id": 20741,
+     "name": "Teary-Eyed Face",
+     "colour": 7
+    },
+    {
+     "id": 20841,
+     "name": "Teary-Eyed Face",
+     "colour": 8
+    }
+   ]
+  },
+  {
+   "style": "Patissier Face",
+   "matchedAs": "Patissier Face",
+   "kind": "face",
+   "gender": "male",
+   "region": "MCW",
+   "version": "1",
+   "key": 20042,
+   "classicId": 20042,
+   "released": false,
+   "colours": [
+    {
+     "id": 20042,
+     "name": "Patissier Face",
+     "colour": 0
+    },
+    {
+     "id": 20142,
+     "name": "Patissier Face",
+     "colour": 1
+    },
+    {
+     "id": 20242,
+     "name": "Patissier Face",
+     "colour": 2
+    },
+    {
+     "id": 20342,
+     "name": "Patissier Face",
+     "colour": 3
+    },
+    {
+     "id": 20442,
+     "name": "Patissier Face",
+     "colour": 4
+    },
+    {
+     "id": 20542,
+     "name": "Patissier Face",
+     "colour": 5
+    },
+    {
+     "id": 20642,
+     "name": "Patissier Face",
+     "colour": 6
+    },
+    {
+     "id": 20742,
+     "name": "Patissier Face",
+     "colour": 7
+    },
+    {
+     "id": 20842,
+     "name": "Patissier Face",
+     "colour": 8
+    }
+   ]
+  },
+  {
+   "style": "Refreshing Face",
+   "matchedAs": "Refreshing Face",
+   "kind": "face",
+   "gender": "male",
+   "region": "MCW",
+   "version": "1",
+   "key": 20043,
+   "classicId": 20043,
+   "released": false,
+   "colours": [
+    {
+     "id": 20043,
+     "name": "Refreshing Face",
+     "colour": 0
+    },
+    {
+     "id": 20143,
+     "name": "Refreshing Face",
+     "colour": 1
+    },
+    {
+     "id": 20243,
+     "name": "Refreshing Face",
+     "colour": 2
+    },
+    {
+     "id": 20343,
+     "name": "Refreshing Face",
+     "colour": 3
+    },
+    {
+     "id": 20443,
+     "name": "Refreshing Face",
+     "colour": 4
+    },
+    {
+     "id": 20543,
+     "name": "Refreshing Face",
+     "colour": 5
+    },
+    {
+     "id": 20643,
+     "name": "Refreshing Face",
+     "colour": 6
+    },
+    {
+     "id": 20743,
+     "name": "Refreshing Face",
+     "colour": 7
+    },
+    {
+     "id": 20843,
+     "name": "Refreshing Face",
+     "colour": 8
+    }
+   ]
+  },
+  {
+   "style": "Starling Face",
+   "matchedAs": "Starling Face",
+   "kind": "face",
+   "gender": "male",
+   "region": "MCW",
+   "version": "1",
+   "key": 20044,
+   "classicId": 20044,
+   "released": false,
+   "colours": [
+    {
+     "id": 20044,
+     "name": "Starling Face",
+     "colour": 0
+    },
+    {
+     "id": 20144,
+     "name": "Starling Face",
+     "colour": 1
+    },
+    {
+     "id": 20244,
+     "name": "Starling Face",
+     "colour": 2
+    },
+    {
+     "id": 20344,
+     "name": "Starling Face",
+     "colour": 3
+    },
+    {
+     "id": 20444,
+     "name": "Starling Face",
+     "colour": 4
+    },
+    {
+     "id": 20544,
+     "name": "Starling Face",
+     "colour": 5
+    },
+    {
+     "id": 20644,
+     "name": "Starling Face",
+     "colour": 6
+    },
+    {
+     "id": 20744,
+     "name": "Starling Face",
+     "colour": 7
+    },
+    {
+     "id": 20844,
+     "name": "Starling Face",
+     "colour": 8
+    }
+   ]
+  },
+  {
+   "style": "Gentle Face",
+   "matchedAs": "Gentle Face",
+   "kind": "face",
+   "gender": "male",
+   "region": "MCW",
+   "version": "1",
+   "key": 20045,
+   "classicId": 20045,
+   "released": false,
+   "colours": [
+    {
+     "id": 20045,
+     "name": "Gentle Face",
+     "colour": 0
+    },
+    {
+     "id": 20145,
+     "name": "Gentle Face",
+     "colour": 1
+    },
+    {
+     "id": 20245,
+     "name": "Gentle Face",
+     "colour": 2
+    },
+    {
+     "id": 20345,
+     "name": "Gentle Face",
+     "colour": 3
+    },
+    {
+     "id": 20445,
+     "name": "Gentle Face",
+     "colour": 4
+    },
+    {
+     "id": 20545,
+     "name": "Gentle Face",
+     "colour": 5
+    },
+    {
+     "id": 20645,
+     "name": "Gentle Face",
+     "colour": 6
+    },
+    {
+     "id": 20745,
+     "name": "Gentle Face",
+     "colour": 7
+    },
+    {
+     "id": 20845,
+     "name": "Gentle Face",
+     "colour": 8
+    }
+   ]
+  },
+  {
+   "style": "Bulbous-Eyed Face",
+   "matchedAs": "Bulbous-Eyed Face",
+   "kind": "face",
+   "gender": "male",
+   "region": "MCW",
+   "version": "1",
+   "key": 20046,
+   "classicId": 20046,
+   "released": false,
+   "colours": [
+    {
+     "id": 20046,
+     "name": "Bulbous-Eyed Face",
+     "colour": 0
+    },
+    {
+     "id": 20146,
+     "name": "Bulbous-Eyed Face",
+     "colour": 1
+    },
+    {
+     "id": 20246,
+     "name": "Bulbous-Eyed Face",
+     "colour": 2
+    },
+    {
+     "id": 20346,
+     "name": "Bulbous-Eyed Face",
+     "colour": 3
+    },
+    {
+     "id": 20446,
+     "name": "Bulbous-Eyed Face",
+     "colour": 4
+    },
+    {
+     "id": 20546,
+     "name": "Bulbous-Eyed Face",
+     "colour": 5
+    },
+    {
+     "id": 20646,
+     "name": "Bulbous-Eyed Face",
+     "colour": 6
+    },
+    {
+     "id": 20746,
+     "name": "Bulbous-Eyed Face",
+     "colour": 7
+    },
+    {
+     "id": 20846,
+     "name": "Bulbous-Eyed Face",
+     "colour": 8
+    }
+   ]
+  },
+  {
+   "style": "Starlight Eyes Face",
+   "matchedAs": "Starlight Eyes Face",
+   "kind": "face",
+   "gender": "male",
+   "region": "MCW",
+   "version": "1",
+   "key": 20047,
+   "classicId": 20047,
+   "released": false,
+   "colours": [
+    {
+     "id": 20047,
+     "name": "Starlight Eyes Face",
+     "colour": 0
+    },
+    {
+     "id": 20147,
+     "name": "Starlight Eyes Face",
+     "colour": 1
+    },
+    {
+     "id": 20247,
+     "name": "Starlight Eyes Face",
+     "colour": 2
+    },
+    {
+     "id": 20347,
+     "name": "Starlight Eyes Face",
+     "colour": 3
+    },
+    {
+     "id": 20447,
+     "name": "Starlight Eyes Face",
+     "colour": 4
+    },
+    {
+     "id": 20547,
+     "name": "Starlight Eyes Face",
+     "colour": 5
+    },
+    {
+     "id": 20647,
+     "name": "Starlight Eyes Face",
+     "colour": 6
+    },
+    {
+     "id": 20747,
+     "name": "Starlight Eyes Face",
+     "colour": 7
+    },
+    {
+     "id": 20847,
+     "name": "Starlight Eyes",
+     "colour": 8
+    }
+   ]
+  },
+  {
+   "style": "Tess Face",
+   "matchedAs": "Tess Face",
+   "kind": "face",
+   "gender": "male",
+   "region": "MCW",
+   "version": "1",
+   "key": 20048,
+   "classicId": 20048,
+   "released": false,
+   "colours": [
+    {
+     "id": 20048,
+     "name": "Tess Face",
+     "colour": 0
+    },
+    {
+     "id": 20148,
+     "name": "Tess Face",
+     "colour": 1
+    },
+    {
+     "id": 20248,
+     "name": "Tess Face",
+     "colour": 2
+    },
+    {
+     "id": 20348,
+     "name": "Tess Face",
+     "colour": 3
+    },
+    {
+     "id": 20448,
+     "name": "Tess Face",
+     "colour": 4
+    },
+    {
+     "id": 20548,
+     "name": "Tess Face",
+     "colour": 5
+    },
+    {
+     "id": 20648,
+     "name": "Tess Face",
+     "colour": 6
+    },
+    {
+     "id": 20748,
+     "name": "Tess Face",
+     "colour": 7
+    },
+    {
+     "id": 20848,
+     "name": "Tess Face",
+     "colour": 8
+    }
+   ]
+  },
+  {
+   "style": "Innocent Face",
+   "matchedAs": "Innocent Face",
+   "kind": "face",
+   "gender": "male",
+   "region": "MCW",
+   "version": "1",
+   "key": 20049,
+   "classicId": 20049,
+   "released": false,
+   "colours": [
+    {
+     "id": 20049,
+     "name": "Innocent Face",
+     "colour": 0
+    },
+    {
+     "id": 20149,
+     "name": "Innocent Face",
+     "colour": 1
+    },
+    {
+     "id": 20249,
+     "name": "Innocent Face",
+     "colour": 2
+    },
+    {
+     "id": 20349,
+     "name": "Innocent Face",
+     "colour": 3
+    },
+    {
+     "id": 20449,
+     "name": "Innocent Face",
+     "colour": 4
+    },
+    {
+     "id": 20549,
+     "name": "Innocent Face",
+     "colour": 5
+    },
+    {
+     "id": 20649,
+     "name": "Innocent Face",
+     "colour": 6
+    },
+    {
+     "id": 20749,
+     "name": "Innocent Face",
+     "colour": 7
+    },
+    {
+     "id": 20849,
+     "name": "Innocent Face",
+     "colour": 8
+    }
+   ]
+  },
+  {
+   "style": "Hoi Poi Face",
+   "matchedAs": "Hoi Poi Face",
+   "kind": "face",
+   "gender": "male",
+   "region": "MCW",
+   "version": "1",
+   "key": 20050,
+   "classicId": 20050,
+   "released": false,
+   "colours": [
+    {
+     "id": 20050,
+     "name": "Hoi Poi Face",
+     "colour": 0
+    },
+    {
+     "id": 20150,
+     "name": "Hoi Poi Face",
+     "colour": 1
+    },
+    {
+     "id": 20250,
+     "name": "Hoi Poi Face",
+     "colour": 2
+    },
+    {
+     "id": 20350,
+     "name": "Hoi Poi Face",
+     "colour": 3
+    },
+    {
+     "id": 20450,
+     "name": "Hoi Poi Face",
+     "colour": 4
+    },
+    {
+     "id": 20550,
+     "name": "Hoi Poi Face",
+     "colour": 5
+    },
+    {
+     "id": 20650,
+     "name": "Hoi Poi Face",
+     "colour": 6
+    },
+    {
+     "id": 20750,
+     "name": "Hoi Poi Face",
+     "colour": 7
+    },
+    {
+     "id": 20850,
+     "name": "Hoi Poi Face",
+     "colour": 8
+    }
+   ]
+  },
+  {
+   "style": "Dewy-Eyed Face",
+   "matchedAs": "Dewy-Eyed Face",
+   "kind": "face",
+   "gender": "male",
+   "region": "MCW",
+   "version": "1",
+   "key": 20051,
+   "classicId": 20051,
+   "released": false,
+   "colours": [
+    {
+     "id": 20051,
+     "name": "Dewy-Eyed Face",
+     "colour": 0
+    },
+    {
+     "id": 20151,
+     "name": "Dewy-Eyed Face",
+     "colour": 1
+    },
+    {
+     "id": 20251,
+     "name": "Dewy-Eyed Face",
+     "colour": 2
+    },
+    {
+     "id": 20351,
+     "name": "Dewy-Eyed Face",
+     "colour": 3
+    },
+    {
+     "id": 20451,
+     "name": "Dewy-Eyed Face",
+     "colour": 4
+    },
+    {
+     "id": 20551,
+     "name": "Dewy-Eyed Face",
+     "colour": 5
+    },
+    {
+     "id": 20651,
+     "name": "Dewy-Eyed Face",
+     "colour": 6
+    },
+    {
+     "id": 20751,
+     "name": "Dewy-Eyed Face",
+     "colour": 7
+    },
+    {
+     "id": 20851,
+     "name": "Dewy-Eyed Face",
+     "colour": 8
+    }
+   ]
+  },
+  {
+   "style": "Neatly Kempt Face",
+   "matchedAs": "Neatly Kempt Face",
+   "kind": "face",
+   "gender": "male",
+   "region": "MCW",
+   "version": "1",
+   "key": 20052,
+   "classicId": 20052,
+   "released": false,
+   "colours": [
+    {
+     "id": 20052,
+     "name": "Neatly Kempt Face",
+     "colour": 0
+    },
+    {
+     "id": 20152,
+     "name": "Neatly Kempt Face",
+     "colour": 1
+    },
+    {
+     "id": 20252,
+     "name": "Neatly Kempt Face",
+     "colour": 2
+    },
+    {
+     "id": 20352,
+     "name": "Neatly Kempt Face",
+     "colour": 3
+    },
+    {
+     "id": 20452,
+     "name": "Neatly Kempt Face",
+     "colour": 4
+    },
+    {
+     "id": 20552,
+     "name": "Neatly Kempt Face",
+     "colour": 5
+    },
+    {
+     "id": 20652,
+     "name": "Neatly Kempt Face",
+     "colour": 6
+    },
+    {
+     "id": 20752,
+     "name": "Neatly Kempt Face",
+     "colour": 7
+    },
+    {
+     "id": 20852,
+     "name": "Neatly Kempt Face",
+     "colour": 8
+    }
+   ]
+  },
+  {
+   "style": "Cattertons Face",
+   "matchedAs": "Cattertons Face",
+   "kind": "face",
+   "gender": "male",
+   "region": "MCW",
+   "version": "1",
+   "key": 20053,
+   "classicId": 20053,
+   "released": false,
+   "colours": [
+    {
+     "id": 20053,
+     "name": "Cattertons Face",
+     "colour": 0
+    },
+    {
+     "id": 20153,
+     "name": "Cattertons Face",
+     "colour": 1
+    },
+    {
+     "id": 20253,
+     "name": "Cattertons Face",
+     "colour": 2
+    },
+    {
+     "id": 20353,
+     "name": "Cattertons Face",
+     "colour": 3
+    },
+    {
+     "id": 20453,
+     "name": "Cattertons Face",
+     "colour": 4
+    },
+    {
+     "id": 20553,
+     "name": "Cattertons Face",
+     "colour": 5
+    },
+    {
+     "id": 20653,
+     "name": "Cattertons Face",
+     "colour": 6
+    },
+    {
+     "id": 20753,
+     "name": "Cattertons Face",
+     "colour": 7
+    },
+    {
+     "id": 20853,
+     "name": "Cattertons Face",
+     "colour": 8
+    }
+   ]
+  },
+  {
+   "style": "Crow Face",
+   "matchedAs": "Crow Face",
+   "kind": "face",
+   "gender": "male",
+   "region": "MCW",
+   "version": "1",
+   "key": 20054,
+   "classicId": 20054,
+   "released": false,
+   "colours": [
+    {
+     "id": 20054,
+     "name": "Crow Face",
+     "colour": 0
+    },
+    {
+     "id": 20154,
+     "name": "Crow Face",
+     "colour": 1
+    },
+    {
+     "id": 20254,
+     "name": "Crow Face",
+     "colour": 2
+    },
+    {
+     "id": 20354,
+     "name": "Crow Face",
+     "colour": 3
+    },
+    {
+     "id": 20454,
+     "name": "Crow Face",
+     "colour": 4
+    },
+    {
+     "id": 20554,
+     "name": "Crow Face",
+     "colour": 5
+    },
+    {
+     "id": 20654,
+     "name": "Crow Face",
+     "colour": 6
+    },
+    {
+     "id": 20754,
+     "name": "Crow Face",
+     "colour": 7
+    },
+    {
+     "id": 20854,
+     "name": "Crow Face",
+     "colour": 8
+    }
+   ]
+  },
+  {
+   "style": "Fearful Glance",
+   "matchedAs": "Fearful Glance",
+   "kind": "face",
+   "gender": "male",
+   "region": "MCW",
+   "version": "1",
+   "key": 20055,
+   "classicId": 20055,
+   "released": false,
+   "colours": [
+    {
+     "id": 20055,
+     "name": "Fearful Glance",
+     "colour": 0
+    },
+    {
+     "id": 20155,
+     "name": "Fearful Glance",
+     "colour": 1
+    },
+    {
+     "id": 20255,
+     "name": "Fearful Glance",
+     "colour": 2
+    },
+    {
+     "id": 20355,
+     "name": "Fearful Glance",
+     "colour": 3
+    },
+    {
+     "id": 20455,
+     "name": "Fearful Glance",
+     "colour": 4
+    },
+    {
+     "id": 20555,
+     "name": "Fearful Glance",
+     "colour": 5
+    },
+    {
+     "id": 20655,
+     "name": "Fearful Glance",
+     "colour": 6
+    },
+    {
+     "id": 20755,
+     "name": "Fearful Glance",
+     "colour": 7
+    },
+    {
+     "id": 20855,
+     "name": "Fearful Glance",
+     "colour": 8
+    }
+   ]
+  },
+  {
+   "style": "Eyes-On-You Face",
+   "matchedAs": "Eyes-On-You Face",
+   "kind": "face",
+   "gender": "male",
+   "region": "MCW",
+   "version": "1",
+   "key": 20056,
+   "classicId": 20056,
+   "released": false,
+   "colours": [
+    {
+     "id": 20056,
+     "name": "Eyes-On-You Face",
+     "colour": 0
+    },
+    {
+     "id": 20156,
+     "name": "Eyes-On-You Face",
+     "colour": 1
+    },
+    {
+     "id": 20256,
+     "name": "Eyes-On-You Face",
+     "colour": 2
+    },
+    {
+     "id": 20356,
+     "name": "Eyes-On-You Face",
+     "colour": 3
+    },
+    {
+     "id": 20456,
+     "name": "Eyes-On-You Face",
+     "colour": 4
+    },
+    {
+     "id": 20556,
+     "name": "Eyes-On-You Face",
+     "colour": 5
+    },
+    {
+     "id": 20656,
+     "name": "Eyes-On-You Face",
+     "colour": 6
+    },
+    {
+     "id": 20756,
+     "name": "Eyes-On-You Face",
+     "colour": 7
+    },
+    {
+     "id": 20856,
+     "name": "Eyes-On-You Face",
+     "colour": 8
+    }
+   ]
+  },
+  {
+   "style": "Arrogant Face",
+   "matchedAs": "Arrogant Face",
+   "kind": "face",
+   "gender": "male",
+   "region": "MCW",
+   "version": "1",
+   "key": 20057,
+   "classicId": 20057,
+   "released": false,
+   "colours": [
+    {
+     "id": 20057,
+     "name": "Arrogant Face",
+     "colour": 0
+    },
+    {
+     "id": 20157,
+     "name": "Arrogant Face",
+     "colour": 1
+    },
+    {
+     "id": 20257,
+     "name": "Arrogant Face",
+     "colour": 2
+    },
+    {
+     "id": 20357,
+     "name": "Arrogant Face",
+     "colour": 3
+    },
+    {
+     "id": 20457,
+     "name": "Arrogant Face",
+     "colour": 4
+    },
+    {
+     "id": 20557,
+     "name": "Arrogant Face",
+     "colour": 5
+    },
+    {
+     "id": 20657,
+     "name": "Arrogant Face",
+     "colour": 6
+    },
+    {
+     "id": 20757,
+     "name": "Arrogant Face",
+     "colour": 7
+    },
+    {
+     "id": 20857,
+     "name": "Arrogant Face",
+     "colour": 8
+    }
+   ]
+  },
+  {
+   "style": "Glittering Face",
+   "matchedAs": "Glittering Face",
+   "kind": "face",
+   "gender": "male",
+   "region": "MCW",
+   "version": "1",
+   "key": 20058,
+   "classicId": 20058,
+   "released": false,
+   "colours": [
+    {
+     "id": 20058,
+     "name": "Glittering Face",
+     "colour": 0
+    },
+    {
+     "id": 20158,
+     "name": "Glittering Face",
+     "colour": 1
+    },
+    {
+     "id": 20258,
+     "name": "Glittering Face",
+     "colour": 2
+    },
+    {
+     "id": 20358,
+     "name": "Glittering Face",
+     "colour": 3
+    },
+    {
+     "id": 20458,
+     "name": "Glittering Face",
+     "colour": 4
+    },
+    {
+     "id": 20558,
+     "name": "Glittering Face",
+     "colour": 5
+    },
+    {
+     "id": 20658,
+     "name": "Glittering Face",
+     "colour": 6
+    },
+    {
+     "id": 20758,
+     "name": "Glittering Face",
+     "colour": 7
+    },
+    {
+     "id": 20858,
+     "name": "Glittering Face",
+     "colour": 8
+    }
+   ]
+  },
+  {
+   "style": "Sharp Eyes",
+   "matchedAs": "Sharp Eyes",
+   "kind": "face",
+   "gender": "male",
+   "region": "MCW",
+   "version": "1",
+   "key": 20059,
+   "classicId": 20059,
+   "released": false,
+   "colours": [
+    {
+     "id": 20059,
+     "name": "Sharp Eyes",
+     "colour": 0
+    },
+    {
+     "id": 20159,
+     "name": "Sharp Eyes",
+     "colour": 1
+    },
+    {
+     "id": 20259,
+     "name": "Sharp Eyes",
+     "colour": 2
+    },
+    {
+     "id": 20359,
+     "name": "Sharp Eyes",
+     "colour": 3
+    },
+    {
+     "id": 20459,
+     "name": "Sharp Eyes",
+     "colour": 4
+    },
+    {
+     "id": 20559,
+     "name": "Sharp Eyes",
+     "colour": 5
+    },
+    {
+     "id": 20659,
+     "name": "Sharp Eyes",
+     "colour": 6
+    },
+    {
+     "id": 20759,
+     "name": "Sharp Eyes",
+     "colour": 7
+    },
+    {
+     "id": 20859,
+     "name": "Sharp Eyes",
+     "colour": 8
+    }
+   ]
+  },
+  {
+   "style": "Foxy Eyes Face",
+   "matchedAs": "Foxy Eyes Face",
+   "kind": "face",
+   "gender": "male",
+   "region": "MCW",
+   "version": "1",
+   "key": 20060,
+   "classicId": 20060,
+   "released": false,
+   "colours": [
+    {
+     "id": 20060,
+     "name": "Foxy Eyes Face",
+     "colour": 0
+    },
+    {
+     "id": 20160,
+     "name": "Foxy Eyes Face",
+     "colour": 1
+    },
+    {
+     "id": 20260,
+     "name": "Foxy Eyes Face",
+     "colour": 2
+    },
+    {
+     "id": 20360,
+     "name": "Foxy Eyes Face",
+     "colour": 3
+    },
+    {
+     "id": 20460,
+     "name": "Foxy Eyes Face",
+     "colour": 4
+    },
+    {
+     "id": 20560,
+     "name": "Foxy Eyes Face",
+     "colour": 5
+    },
+    {
+     "id": 20660,
+     "name": "Foxy Eyes Face",
+     "colour": 6
+    },
+    {
+     "id": 20760,
+     "name": "Foxy Eyes Face",
+     "colour": 7
+    },
+    {
+     "id": 20860,
+     "name": "Foxy Eyes Face",
+     "colour": 8
+    }
+   ]
+  },
+  {
+   "style": "Glancing Face",
+   "matchedAs": "Glancing Face",
+   "kind": "face",
+   "gender": "male",
+   "region": "MCW",
+   "version": "1",
+   "key": 20061,
+   "classicId": 20061,
+   "released": false,
+   "colours": [
+    {
+     "id": 20061,
+     "name": "Glancing Face",
+     "colour": 0
+    },
+    {
+     "id": 20161,
+     "name": "Glancing Face",
+     "colour": 1
+    },
+    {
+     "id": 20261,
+     "name": "Glancing Face",
+     "colour": 2
+    },
+    {
+     "id": 20361,
+     "name": "Glancing Face",
+     "colour": 3
+    },
+    {
+     "id": 20461,
+     "name": "Glancing Face",
+     "colour": 4
+    },
+    {
+     "id": 20561,
+     "name": "Glancing Face",
+     "colour": 5
+    },
+    {
+     "id": 20661,
+     "name": "Glancing Face",
+     "colour": 6
+    },
+    {
+     "id": 20761,
+     "name": "Glancing Face",
+     "colour": 7
+    },
+    {
+     "id": 20861,
+     "name": "Glancing Face",
+     "colour": 8
+    }
+   ]
+  },
+  {
+   "style": "Crescent Eye Face",
+   "matchedAs": "Crescent Eye Face",
+   "kind": "face",
+   "gender": "male",
+   "region": "MCW",
+   "version": "1",
+   "key": 20062,
+   "classicId": 20062,
+   "released": false,
+   "colours": [
+    {
+     "id": 20062,
+     "name": "Crescent Eye Face",
+     "colour": 0
+    },
+    {
+     "id": 20162,
+     "name": "Crescent Eye Face",
+     "colour": 1
+    },
+    {
+     "id": 20262,
+     "name": "Crescent Eye Face",
+     "colour": 2
+    },
+    {
+     "id": 20362,
+     "name": "Crescent Eye Face",
+     "colour": 3
+    },
+    {
+     "id": 20462,
+     "name": "Crescent Eye Face",
+     "colour": 4
+    },
+    {
+     "id": 20562,
+     "name": "Crescent Eye Face",
+     "colour": 5
+    },
+    {
+     "id": 20662,
+     "name": "Crescent Eye Face",
+     "colour": 6
+    },
+    {
+     "id": 20762,
+     "name": "Crescent Eye Face",
+     "colour": 7
+    },
+    {
+     "id": 20862,
+     "name": "Crescent Eye Face",
+     "colour": 8
+    }
+   ]
+  },
+  {
+   "style": "MC Face",
+   "matchedAs": "MC Face",
+   "kind": "face",
+   "gender": "male",
+   "region": "MCW",
+   "version": "1",
+   "key": 20063,
+   "classicId": 20063,
+   "released": false,
+   "colours": [
+    {
+     "id": 20063,
+     "name": "MC Face",
+     "colour": 0
+    },
+    {
+     "id": 20163,
+     "name": "MC Face",
+     "colour": 1
+    },
+    {
+     "id": 20263,
+     "name": "MC Face",
+     "colour": 2
+    },
+    {
+     "id": 20363,
+     "name": "MC Face",
+     "colour": 3
+    },
+    {
+     "id": 20463,
+     "name": "MC Face",
+     "colour": 4
+    },
+    {
+     "id": 20563,
+     "name": "MC Face",
+     "colour": 5
+    },
+    {
+     "id": 20663,
+     "name": "MC Face",
+     "colour": 6
+    },
+    {
+     "id": 20763,
+     "name": "MC Face",
+     "colour": 7
+    },
+    {
+     "id": 20863,
+     "name": "MC Face",
+     "colour": 8
+    }
+   ]
+  },
+  {
+   "style": "Teacher's Pet Look",
+   "matchedAs": "Teacher's Pet Look",
+   "kind": "face",
+   "gender": "male",
+   "region": "MCW",
+   "version": "1",
+   "key": 20064,
+   "classicId": 20064,
+   "released": false,
+   "colours": [
+    {
+     "id": 20064,
+     "name": "Teacher's Pet Look",
+     "colour": 0
+    },
+    {
+     "id": 20164,
+     "name": "Teacher's Pet Look",
+     "colour": 1
+    },
+    {
+     "id": 20264,
+     "name": "Teacher's Pet Look",
+     "colour": 2
+    },
+    {
+     "id": 20364,
+     "name": "Teacher's Pet Look",
+     "colour": 3
+    },
+    {
+     "id": 20464,
+     "name": "Teacher's Pet Look",
+     "colour": 4
+    },
+    {
+     "id": 20564,
+     "name": "Teacher's Pet Look",
+     "colour": 5
+    },
+    {
+     "id": 20664,
+     "name": "Teacher's Pet Look",
+     "colour": 6
+    },
+    {
+     "id": 20764,
+     "name": "Teacher's Pet Look",
+     "colour": 7
+    },
+    {
+     "id": 20864,
+     "name": "Teacher's Pet Look",
+     "colour": 8
+    }
+   ]
+  },
+  {
+   "style": "Teary-Eyed Face",
+   "matchedAs": "Teary-Eyed Face",
+   "kind": "face",
+   "gender": "female",
+   "region": "MCW",
+   "version": "1",
+   "key": 21041,
+   "classicId": 21041,
+   "released": false,
+   "colours": [
+    {
+     "id": 21041,
+     "name": "Teary-Eyed Face",
+     "colour": 0
+    },
+    {
+     "id": 21141,
+     "name": "Teary-Eyed Face",
+     "colour": 1
+    },
+    {
+     "id": 21241,
+     "name": "Teary-Eyed Face",
+     "colour": 2
+    },
+    {
+     "id": 21341,
+     "name": "Teary-Eyed Face",
+     "colour": 3
+    },
+    {
+     "id": 21441,
+     "name": "Teary-Eyed Face",
+     "colour": 4
+    },
+    {
+     "id": 21541,
+     "name": "Teary-Eyed Face",
+     "colour": 5
+    },
+    {
+     "id": 21641,
+     "name": "Teary-Eyed Face",
+     "colour": 6
+    },
+    {
+     "id": 21741,
+     "name": "Teary-Eyed Face",
+     "colour": 7
+    },
+    {
+     "id": 21841,
+     "name": "Teary-Eyed Face",
+     "colour": 8
+    }
+   ]
+  },
+  {
+   "style": "Elegant Lady Face",
+   "matchedAs": "Elegant Lady Face",
+   "kind": "face",
+   "gender": "female",
+   "region": "MCW",
+   "version": "1",
+   "key": 21042,
+   "classicId": 21042,
+   "released": false,
+   "colours": [
+    {
+     "id": 21042,
+     "name": "Elegant Lady Face",
+     "colour": 0
+    },
+    {
+     "id": 21142,
+     "name": "Elegant Lady Face",
+     "colour": 1
+    },
+    {
+     "id": 21242,
+     "name": "Elegant Lady Face",
+     "colour": 2
+    },
+    {
+     "id": 21342,
+     "name": "Elegant Lady Face",
+     "colour": 3
+    },
+    {
+     "id": 21442,
+     "name": "Elegant Lady Face",
+     "colour": 4
+    },
+    {
+     "id": 21542,
+     "name": "Elegant Lady Face",
+     "colour": 5
+    },
+    {
+     "id": 21642,
+     "name": "Elegant Lady Face",
+     "colour": 6
+    },
+    {
+     "id": 21742,
+     "name": "Elegant Lady Face",
+     "colour": 7
+    },
+    {
+     "id": 21842,
+     "name": "Elegant Lady Face",
+     "colour": 8
+    }
+   ]
+  },
+  {
+   "style": "Patissiere Face",
+   "matchedAs": "Patissiere Face",
+   "kind": "face",
+   "gender": "female",
+   "region": "MCW",
+   "version": "1",
+   "key": 21043,
+   "classicId": 21043,
+   "released": false,
+   "colours": [
+    {
+     "id": 21043,
+     "name": "Patissiere Face",
+     "colour": 0
+    },
+    {
+     "id": 21143,
+     "name": "Patissiere Face",
+     "colour": 1
+    },
+    {
+     "id": 21243,
+     "name": "Patissiere Face",
+     "colour": 2
+    },
+    {
+     "id": 21343,
+     "name": "Patissiere Face",
+     "colour": 3
+    },
+    {
+     "id": 21443,
+     "name": "Patissiere Face",
+     "colour": 4
+    },
+    {
+     "id": 21543,
+     "name": "Patissiere Face",
+     "colour": 5
+    },
+    {
+     "id": 21643,
+     "name": "Patissiere Face",
+     "colour": 6
+    },
+    {
+     "id": 21743,
+     "name": "Patissiere Face",
+     "colour": 7
+    },
+    {
+     "id": 21843,
+     "name": "Patissiere Face",
+     "colour": 8
+    }
+   ]
+  },
+  {
+   "style": "Insolent Face",
+   "matchedAs": "Insolent Face",
+   "kind": "face",
+   "gender": "female",
+   "region": "MCW",
+   "version": "1",
+   "key": 21044,
+   "classicId": 21044,
+   "released": false,
+   "colours": [
+    {
+     "id": 21044,
+     "name": "Insolent Face",
+     "colour": 0
+    },
+    {
+     "id": 21144,
+     "name": "Insolent Face",
+     "colour": 1
+    },
+    {
+     "id": 21244,
+     "name": "Insolent Face",
+     "colour": 2
+    },
+    {
+     "id": 21344,
+     "name": "Insolent Face",
+     "colour": 3
+    },
+    {
+     "id": 21444,
+     "name": "Insolent Face",
+     "colour": 4
+    },
+    {
+     "id": 21544,
+     "name": "Insolent Face",
+     "colour": 5
+    },
+    {
+     "id": 21644,
+     "name": "Insolent Face",
+     "colour": 6
+    },
+    {
+     "id": 21744,
+     "name": "Insolent Face",
+     "colour": 7
+    },
+    {
+     "id": 21844,
+     "name": "Insolent Face",
+     "colour": 8
+    }
+   ]
+  },
+  {
+   "style": "Starling Face",
+   "matchedAs": "Starling Face",
+   "kind": "face",
+   "gender": "female",
+   "region": "MCW",
+   "version": "1",
+   "key": 21045,
+   "classicId": 21045,
+   "released": false,
+   "colours": [
+    {
+     "id": 21045,
+     "name": "Starling Face",
+     "colour": 0
+    },
+    {
+     "id": 21145,
+     "name": "Starling Face",
+     "colour": 1
+    },
+    {
+     "id": 21245,
+     "name": "Starling Face",
+     "colour": 2
+    },
+    {
+     "id": 21345,
+     "name": "Starling Face",
+     "colour": 3
+    },
+    {
+     "id": 21445,
+     "name": "Starling Face",
+     "colour": 4
+    },
+    {
+     "id": 21545,
+     "name": "Starling Face",
+     "colour": 5
+    },
+    {
+     "id": 21645,
+     "name": "Starling Face",
+     "colour": 6
+    },
+    {
+     "id": 21745,
+     "name": "Starling Face",
+     "colour": 7
+    },
+    {
+     "id": 21845,
+     "name": "Starling Face",
+     "colour": 8
+    }
+   ]
+  },
+  {
+   "style": "Wounded Look",
+   "matchedAs": "Wounded Look",
+   "kind": "face",
+   "gender": "female",
+   "region": "MCW",
+   "version": "1",
+   "key": 21046,
+   "classicId": 21046,
+   "released": false,
+   "colours": [
+    {
+     "id": 21046,
+     "name": "Wounded Look",
+     "colour": 0
+    },
+    {
+     "id": 21146,
+     "name": "Wounded Look",
+     "colour": 1
+    },
+    {
+     "id": 21246,
+     "name": "Wounded Look",
+     "colour": 2
+    },
+    {
+     "id": 21346,
+     "name": "Wounded Look",
+     "colour": 3
+    },
+    {
+     "id": 21446,
+     "name": "Wounded Look",
+     "colour": 4
+    },
+    {
+     "id": 21546,
+     "name": "Wounded Look",
+     "colour": 5
+    },
+    {
+     "id": 21646,
+     "name": "Wounded Look",
+     "colour": 6
+    },
+    {
+     "id": 21746,
+     "name": "Wounded Look",
+     "colour": 7
+    },
+    {
+     "id": 21846,
+     "name": "Wounded Look",
+     "colour": 8
+    }
+   ]
+  },
+  {
+   "style": "Cutie Pie Face",
+   "matchedAs": "Cutie Pie Face",
+   "kind": "face",
+   "gender": "female",
+   "region": "MCW",
+   "version": "1",
+   "key": 21047,
+   "classicId": 21047,
+   "released": false,
+   "colours": [
+    {
+     "id": 21047,
+     "name": "Cutie Pie Face",
+     "colour": 0
+    },
+    {
+     "id": 21147,
+     "name": "Cutie Pie Face",
+     "colour": 1
+    },
+    {
+     "id": 21247,
+     "name": "Cutie Pie Face",
+     "colour": 2
+    },
+    {
+     "id": 21347,
+     "name": "Cutie Pie Face",
+     "colour": 3
+    },
+    {
+     "id": 21447,
+     "name": "Cutie Pie Face",
+     "colour": 4
+    },
+    {
+     "id": 21547,
+     "name": "Cutie Pie Face",
+     "colour": 5
+    },
+    {
+     "id": 21647,
+     "name": "Cutie Pie Face",
+     "colour": 6
+    },
+    {
+     "id": 21747,
+     "name": "Cutie Pie Face",
+     "colour": 7
+    },
+    {
+     "id": 21847,
+     "name": "Cutie Pie Face",
+     "colour": 8
+    }
+   ]
+  },
+  {
+   "style": "Perfectly Pure Face",
+   "matchedAs": "Perfectly Pure Face",
+   "kind": "face",
+   "gender": "female",
+   "region": "MCW",
+   "version": "1",
+   "key": 21048,
+   "classicId": 21048,
+   "released": false,
+   "colours": [
+    {
+     "id": 21048,
+     "name": "Perfectly Pure Face",
+     "colour": 0
+    },
+    {
+     "id": 21148,
+     "name": "Perfectly Pure Face",
+     "colour": 1
+    },
+    {
+     "id": 21248,
+     "name": "Perfectly Pure Face",
+     "colour": 2
+    },
+    {
+     "id": 21348,
+     "name": "Perfectly Pure Face",
+     "colour": 3
+    },
+    {
+     "id": 21448,
+     "name": "Perfectly Pure Face",
+     "colour": 4
+    },
+    {
+     "id": 21548,
+     "name": "Perfectly Pure Face",
+     "colour": 5
+    },
+    {
+     "id": 21648,
+     "name": "Perfectly Pure Face",
+     "colour": 6
+    },
+    {
+     "id": 21748,
+     "name": "Perfectly Pure Face",
+     "colour": 7
+    },
+    {
+     "id": 21848,
+     "name": "Perfectly Pure Face",
+     "colour": 8
+    }
+   ]
+  },
+  {
+   "style": "Sulky Face",
+   "matchedAs": "Sulky Face",
+   "kind": "face",
+   "gender": "female",
+   "region": "MCW",
+   "version": "1",
+   "key": 21049,
+   "classicId": 21049,
+   "released": false,
+   "colours": [
+    {
+     "id": 21049,
+     "name": "Sulky Face",
+     "colour": 0
+    },
+    {
+     "id": 21149,
+     "name": "Sulky Face",
+     "colour": 1
+    },
+    {
+     "id": 21249,
+     "name": "Sulky Face",
+     "colour": 2
+    },
+    {
+     "id": 21349,
+     "name": "Sulky Face",
+     "colour": 3
+    },
+    {
+     "id": 21449,
+     "name": "Sulky Face",
+     "colour": 4
+    },
+    {
+     "id": 21549,
+     "name": "Sulky Face",
+     "colour": 5
+    },
+    {
+     "id": 21649,
+     "name": "Sulky Face",
+     "colour": 6
+    },
+    {
+     "id": 21749,
+     "name": "Sulky Face",
+     "colour": 7
+    },
+    {
+     "id": 21849,
+     "name": "Sulky Face",
+     "colour": 8
+    }
+   ]
+  },
+  {
+   "style": "Aria Face",
+   "matchedAs": "Aria Face",
+   "kind": "face",
+   "gender": "female",
+   "region": "MCW",
+   "version": "1",
+   "key": 21050,
+   "classicId": 21050,
+   "released": false,
+   "colours": [
+    {
+     "id": 21050,
+     "name": "Aria Face",
+     "colour": 0
+    },
+    {
+     "id": 21150,
+     "name": "Aria Face",
+     "colour": 1
+    },
+    {
+     "id": 21250,
+     "name": "Aria Face",
+     "colour": 2
+    },
+    {
+     "id": 21350,
+     "name": "Aria Face",
+     "colour": 3
+    },
+    {
+     "id": 21450,
+     "name": "Aria Face",
+     "colour": 4
+    },
+    {
+     "id": 21550,
+     "name": "Aria Face",
+     "colour": 5
+    },
+    {
+     "id": 21650,
+     "name": "Aria Face",
+     "colour": 6
+    },
+    {
+     "id": 21750,
+     "name": "Aria Face",
+     "colour": 7
+    },
+    {
+     "id": 21850,
+     "name": "Aria Face",
+     "colour": 8
+    }
+   ]
+  },
+  {
+   "style": "Dewy-Eyed Face",
+   "matchedAs": "Dewy-Eyed Face",
+   "kind": "face",
+   "gender": "female",
+   "region": "MCW",
+   "version": "1",
+   "key": 21051,
+   "classicId": 21051,
+   "released": false,
+   "colours": [
+    {
+     "id": 21051,
+     "name": "Dewy-Eyed Face",
+     "colour": 0
+    },
+    {
+     "id": 21151,
+     "name": "Dewy-Eyed Face",
+     "colour": 1
+    },
+    {
+     "id": 21251,
+     "name": "Dewy-Eyed Face",
+     "colour": 2
+    },
+    {
+     "id": 21351,
+     "name": "Dewy-Eyed Face",
+     "colour": 3
+    },
+    {
+     "id": 21451,
+     "name": "Dewy-Eyed Face",
+     "colour": 4
+    },
+    {
+     "id": 21551,
+     "name": "Dewy-Eyed Face",
+     "colour": 5
+    },
+    {
+     "id": 21651,
+     "name": "Dewy-Eyed Face",
+     "colour": 6
+    },
+    {
+     "id": 21751,
+     "name": "Dewy-Eyed Face",
+     "colour": 7
+    },
+    {
+     "id": 21851,
+     "name": "Dewy-Eyed Face",
+     "colour": 8
+    }
+   ]
+  },
+  {
+   "style": "Piercing Gaze",
+   "matchedAs": "Piercing Gaze",
+   "kind": "face",
+   "gender": "female",
+   "region": "MCW",
+   "version": "1",
+   "key": 21052,
+   "classicId": 21052,
+   "released": false,
+   "colours": [
+    {
+     "id": 21052,
+     "name": "Piercing Gaze",
+     "colour": 0
+    },
+    {
+     "id": 21152,
+     "name": "Piercing Gaze",
+     "colour": 1
+    },
+    {
+     "id": 21252,
+     "name": "Piercing Gaze",
+     "colour": 2
+    },
+    {
+     "id": 21352,
+     "name": "Piercing Gaze",
+     "colour": 3
+    },
+    {
+     "id": 21452,
+     "name": "Piercing Gaze",
+     "colour": 4
+    },
+    {
+     "id": 21552,
+     "name": "Piercing Gaze",
+     "colour": 5
+    },
+    {
+     "id": 21652,
+     "name": "Piercing Gaze",
+     "colour": 6
+    },
+    {
+     "id": 21752,
+     "name": "Piercing Gaze",
+     "colour": 7
+    },
+    {
+     "id": 21852,
+     "name": "Piercing Gaze",
+     "colour": 8
+    }
+   ]
+  },
+  {
+   "style": "Elegant Face",
+   "matchedAs": "Elegant Face",
+   "kind": "face",
+   "gender": "female",
+   "region": "MCW",
+   "version": "1",
+   "key": 21053,
+   "classicId": 21053,
+   "released": false,
+   "colours": [
+    {
+     "id": 21053,
+     "name": "Elegant Face",
+     "colour": 0
+    },
+    {
+     "id": 21153,
+     "name": "Elegant Face",
+     "colour": 1
+    },
+    {
+     "id": 21253,
+     "name": "Elegant Face",
+     "colour": 2
+    },
+    {
+     "id": 21353,
+     "name": "Elegant Face",
+     "colour": 3
+    },
+    {
+     "id": 21453,
+     "name": "Elegant Face",
+     "colour": 4
+    },
+    {
+     "id": 21553,
+     "name": "Elegant Face",
+     "colour": 5
+    },
+    {
+     "id": 21653,
+     "name": "Elegant Face",
+     "colour": 6
+    },
+    {
+     "id": 21753,
+     "name": "Elegant Face",
+     "colour": 7
+    },
+    {
+     "id": 21853,
+     "name": "Elegant Face",
+     "colour": 8
+    }
+   ]
+  },
+  {
+   "style": "Crow Face",
+   "matchedAs": "Crow Face",
+   "kind": "face",
+   "gender": "female",
+   "region": "MCW",
+   "version": "1",
+   "key": 21054,
+   "classicId": 21054,
+   "released": false,
+   "colours": [
+    {
+     "id": 21054,
+     "name": "Crow Face",
+     "colour": 0
+    },
+    {
+     "id": 21154,
+     "name": "Crow Face",
+     "colour": 1
+    },
+    {
+     "id": 21254,
+     "name": "Crow Face",
+     "colour": 2
+    },
+    {
+     "id": 21354,
+     "name": "Crow Face",
+     "colour": 3
+    },
+    {
+     "id": 21454,
+     "name": "Crow Face",
+     "colour": 4
+    },
+    {
+     "id": 21554,
+     "name": "Crow Face",
+     "colour": 5
+    },
+    {
+     "id": 21654,
+     "name": "Crow Face",
+     "colour": 6
+    },
+    {
+     "id": 21754,
+     "name": "Crow Face",
+     "colour": 7
+    },
+    {
+     "id": 21854,
+     "name": "Crow Face",
+     "colour": 8
+    }
+   ]
+  },
+  {
+   "style": "Blushed Face",
+   "matchedAs": "Blushed Face",
+   "kind": "face",
+   "gender": "female",
+   "region": "MCW",
+   "version": "1",
+   "key": 21055,
+   "classicId": 21055,
+   "released": false,
+   "colours": [
+    {
+     "id": 21055,
+     "name": "Blushed Face",
+     "colour": 0
+    },
+    {
+     "id": 21155,
+     "name": "Blushed Face",
+     "colour": 1
+    },
+    {
+     "id": 21255,
+     "name": "Blushed Face",
+     "colour": 2
+    },
+    {
+     "id": 21355,
+     "name": "Blushed Face",
+     "colour": 3
+    },
+    {
+     "id": 21455,
+     "name": "Blushed Face",
+     "colour": 4
+    },
+    {
+     "id": 21555,
+     "name": "Blushed Face",
+     "colour": 5
+    },
+    {
+     "id": 21655,
+     "name": "Blushed Face",
+     "colour": 6
+    },
+    {
+     "id": 21755,
+     "name": "Blushed Face",
+     "colour": 7
+    },
+    {
+     "id": 21855,
+     "name": "Blushed Face",
+     "colour": 8
+    }
+   ]
+  },
+  {
+   "style": "Poker Face",
+   "matchedAs": "Poker Face",
+   "kind": "face",
+   "gender": "female",
+   "region": "MCW",
+   "version": "1",
+   "key": 21056,
+   "classicId": 21056,
+   "released": false,
+   "colours": [
+    {
+     "id": 21056,
+     "name": "Poker Face",
+     "colour": 0
+    },
+    {
+     "id": 21156,
+     "name": "Poker Face",
+     "colour": 1
+    },
+    {
+     "id": 21256,
+     "name": "Poker Face",
+     "colour": 2
+    },
+    {
+     "id": 21356,
+     "name": "Poker Face",
+     "colour": 3
+    },
+    {
+     "id": 21456,
+     "name": "Poker Face",
+     "colour": 4
+    },
+    {
+     "id": 21556,
+     "name": "Poker Face",
+     "colour": 5
+    },
+    {
+     "id": 21656,
+     "name": "Poker Face",
+     "colour": 6
+    },
+    {
+     "id": 21756,
+     "name": "Poker Face",
+     "colour": 7
+    },
+    {
+     "id": 21856,
+     "name": "Poker Face",
+     "colour": 8
+    }
+   ]
+  },
+  {
+   "style": "Kitty Cat",
+   "matchedAs": "Kitty Cat",
+   "kind": "face",
+   "gender": "female",
+   "region": "MCW",
+   "version": "1",
+   "key": 21057,
+   "classicId": 21057,
+   "released": false,
+   "colours": [
+    {
+     "id": 21057,
+     "name": "Kitty Cat",
+     "colour": 0
+    },
+    {
+     "id": 21157,
+     "name": "Kitty Cat",
+     "colour": 1
+    },
+    {
+     "id": 21257,
+     "name": "Kitty Cat",
+     "colour": 2
+    },
+    {
+     "id": 21357,
+     "name": "Kitty Cat",
+     "colour": 3
+    },
+    {
+     "id": 21457,
+     "name": "Kitty Cat",
+     "colour": 4
+    },
+    {
+     "id": 21557,
+     "name": "Kitty Cat",
+     "colour": 5
+    },
+    {
+     "id": 21657,
+     "name": "Kitty Cat",
+     "colour": 6
+    },
+    {
+     "id": 21757,
+     "name": "Kitty Cat",
+     "colour": 7
+    },
+    {
+     "id": 21857,
+     "name": "Kitty Cat",
+     "colour": 8
+    }
+   ]
+  },
+  {
+   "style": "Saucy Face",
+   "matchedAs": "Saucy Face",
+   "kind": "face",
+   "gender": "female",
+   "region": "MCW",
+   "version": "1",
+   "key": 21058,
+   "classicId": 21058,
+   "released": false,
+   "colours": [
+    {
+     "id": 21058,
+     "name": "Saucy Face",
+     "colour": 0
+    },
+    {
+     "id": 21158,
+     "name": "Saucy Face",
+     "colour": 1
+    },
+    {
+     "id": 21258,
+     "name": "Saucy Face",
+     "colour": 2
+    },
+    {
+     "id": 21358,
+     "name": "Saucy Face",
+     "colour": 3
+    },
+    {
+     "id": 21458,
+     "name": "Saucy Face",
+     "colour": 4
+    },
+    {
+     "id": 21558,
+     "name": "Saucy Face",
+     "colour": 5
+    },
+    {
+     "id": 21658,
+     "name": "Saucy Face",
+     "colour": 6
+    },
+    {
+     "id": 21758,
+     "name": "Saucy Face",
+     "colour": 7
+    },
+    {
+     "id": 21858,
+     "name": "Saucy Face",
+     "colour": 8
+    }
+   ]
+  },
+  {
+   "style": "Puppy-Eyed Face",
+   "matchedAs": "Puppy-Eyed Face",
+   "kind": "face",
+   "gender": "female",
+   "region": "MCW",
+   "version": "1",
+   "key": 21059,
+   "classicId": 21059,
+   "released": false,
+   "colours": [
+    {
+     "id": 21059,
+     "name": "Puppy-Eyed Face",
+     "colour": 0
+    },
+    {
+     "id": 21159,
+     "name": "Puppy-Eyed Face",
+     "colour": 1
+    },
+    {
+     "id": 21259,
+     "name": "Puppy-Eyed Face",
+     "colour": 2
+    },
+    {
+     "id": 21359,
+     "name": "Puppy-Eyed Face",
+     "colour": 3
+    },
+    {
+     "id": 21459,
+     "name": "Puppy-Eyed Face",
+     "colour": 4
+    },
+    {
+     "id": 21559,
+     "name": "Puppy-Eyed Face",
+     "colour": 5
+    },
+    {
+     "id": 21659,
+     "name": "Puppy-Eyed Face",
+     "colour": 6
+    },
+    {
+     "id": 21759,
+     "name": "Puppy-Eyed Face",
+     "colour": 7
+    },
+    {
+     "id": 21859,
+     "name": "Puppy-Eyed Face",
+     "colour": 8
+    }
+   ]
+  },
+  {
+   "style": "Glassy-Eyed Face",
+   "matchedAs": "Glassy-Eyed Face",
+   "kind": "face",
+   "gender": "female",
+   "region": "MCW",
+   "version": "1",
+   "key": 21060,
+   "classicId": 21060,
+   "released": false,
+   "colours": [
+    {
+     "id": 21060,
+     "name": "Glassy-Eyed Face",
+     "colour": 0
+    },
+    {
+     "id": 21160,
+     "name": "Glassy-Eyed Face",
+     "colour": 1
+    },
+    {
+     "id": 21260,
+     "name": "Glassy-Eyed Face",
+     "colour": 2
+    },
+    {
+     "id": 21360,
+     "name": "Glassy-Eyed Face",
+     "colour": 3
+    },
+    {
+     "id": 21460,
+     "name": "Glassy-Eyed Face",
+     "colour": 4
+    },
+    {
+     "id": 21560,
+     "name": "Glassy-Eyed Face",
+     "colour": 5
+    },
+    {
+     "id": 21660,
+     "name": "Glassy-Eyed Face",
+     "colour": 6
+    },
+    {
+     "id": 21760,
+     "name": "Glassy-Eyed Face",
+     "colour": 7
+    },
+    {
+     "id": 21860,
+     "name": "Glassy-Eyed Face",
+     "colour": 8
+    }
+   ]
+  },
+  {
+   "style": "Spica Face",
+   "matchedAs": "Spica Face",
+   "kind": "face",
+   "gender": "female",
+   "region": "MCW",
+   "version": "1",
+   "key": 21061,
+   "classicId": 21061,
+   "released": false,
+   "colours": [
+    {
+     "id": 21061,
+     "name": "Spica Face",
+     "colour": 0
+    },
+    {
+     "id": 21161,
+     "name": "Spica Face",
+     "colour": 1
+    },
+    {
+     "id": 21261,
+     "name": "Spica Face",
+     "colour": 2
+    },
+    {
+     "id": 21361,
+     "name": "Spica Face",
+     "colour": 3
+    },
+    {
+     "id": 21461,
+     "name": "Spica Face",
+     "colour": 4
+    },
+    {
+     "id": 21561,
+     "name": "Spica Face",
+     "colour": 5
+    },
+    {
+     "id": 21661,
+     "name": "Spica Face",
+     "colour": 6
+    },
+    {
+     "id": 21761,
+     "name": "Spica Face",
+     "colour": 7
+    },
+    {
+     "id": 21861,
+     "name": "Spica Face",
+     "colour": 8
+    }
+   ]
+  },
+  {
+   "style": "Eyeline Face",
+   "matchedAs": "Eyeline Face",
+   "kind": "face",
+   "gender": "female",
+   "region": "MCW",
+   "version": "1",
+   "key": 21062,
+   "classicId": 21062,
+   "released": false,
+   "colours": [
+    {
+     "id": 21062,
+     "name": "Eyeline Face",
+     "colour": 0
+    },
+    {
+     "id": 21162,
+     "name": "Eyeline Face",
+     "colour": 1
+    },
+    {
+     "id": 21262,
+     "name": "Eyeline Face",
+     "colour": 2
+    },
+    {
+     "id": 21362,
+     "name": "Eyeline Face",
+     "colour": 3
+    },
+    {
+     "id": 21462,
+     "name": "Eyeline Face",
+     "colour": 4
+    },
+    {
+     "id": 21562,
+     "name": "Eyeline Face",
+     "colour": 5
+    },
+    {
+     "id": 21662,
+     "name": "Eyeline Face",
+     "colour": 6
+    },
+    {
+     "id": 21762,
+     "name": "Eyeline Face",
+     "colour": 7
+    },
+    {
+     "id": 21862,
+     "name": "Eyeline Face",
+     "colour": 8
+    }
+   ]
+  },
+  {
+   "style": "Mopey Face",
+   "matchedAs": "Mopey Face",
+   "kind": "face",
+   "gender": "female",
+   "region": "MCW",
+   "version": "1",
+   "key": 21063,
+   "classicId": 21063,
+   "released": false,
+   "colours": [
+    {
+     "id": 21063,
+     "name": "Mopey Face",
+     "colour": 0
+    },
+    {
+     "id": 21163,
+     "name": "Mopey Face",
+     "colour": 1
+    },
+    {
+     "id": 21263,
+     "name": "Mopey Face",
+     "colour": 2
+    },
+    {
+     "id": 21363,
+     "name": "Mopey Face",
+     "colour": 3
+    },
+    {
+     "id": 21463,
+     "name": "Mopey Face",
+     "colour": 4
+    },
+    {
+     "id": 21563,
+     "name": "Mopey Face",
+     "colour": 5
+    },
+    {
+     "id": 21663,
+     "name": "Mopey Face",
+     "colour": 6
+    },
+    {
+     "id": 21763,
+     "name": "Mopey Face",
+     "colour": 7
+    },
+    {
+     "id": 21863,
+     "name": "Mopey Face",
+     "colour": 8
+    }
+   ]
+  },
+  {
+   "style": "Cattertons Face",
+   "matchedAs": "Cattertons Face",
+   "kind": "face",
+   "gender": "female",
+   "region": "MCW",
+   "version": "1",
+   "key": 21064,
+   "classicId": 21064,
+   "released": false,
+   "colours": [
+    {
+     "id": 21064,
+     "name": "Cattertons Face",
+     "colour": 0
+    },
+    {
+     "id": 21164,
+     "name": "Cattertons Face",
+     "colour": 1
+    },
+    {
+     "id": 21264,
+     "name": "Cattertons Face",
+     "colour": 2
+    },
+    {
+     "id": 21364,
+     "name": "Cattertons Face",
+     "colour": 3
+    },
+    {
+     "id": 21464,
+     "name": "Cattertons Face",
+     "colour": 4
+    },
+    {
+     "id": 21564,
+     "name": "Cattertons Face",
+     "colour": 5
+    },
+    {
+     "id": 21664,
+     "name": "Cattertons Face",
+     "colour": 6
+    },
+    {
+     "id": 21764,
+     "name": "Cattertons Face",
+     "colour": 7
+    },
+    {
+     "id": 21864,
+     "name": "Cattertons Face",
+     "colour": 8
+    }
+   ]
   }
  ]
 }

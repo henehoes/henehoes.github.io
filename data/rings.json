@@ -477,7 +477,13 @@
    "file": "sprites/ring/1112259.png",
    "w": 89,
    "h": 61,
-   "design": 123
+   "design": 22,
+   "text": {
+    "value": "Maple",
+    "colour": "#5139e4",
+    "x": 44,
+    "y": 31
+   }
   },
   {
    "name": "Oink Word Bubble Ring",
@@ -646,8 +652,14 @@
    "file": "sprites/ring/1112277.png",
    "w": 112,
    "h": 86,
-   "design": 151,
-   "released": false
+   "design": 30,
+   "released": false,
+   "text": {
+    "value": "Maple",
+    "colour": "#ffffff",
+    "x": 57,
+    "y": 31
+   }
   },
   {
    "name": "Sheep Word Bubble Ring",
@@ -2247,7 +2259,7 @@
    "file": "sprites/ring/1112144.png",
    "w": 88,
    "h": 25,
-   "design": 122,
+   "design": 12,
    "tag": {
     "dir": "sprites/ring/tag/1112144",
     "source": "cut from the sample picture",
@@ -2838,7 +2850,7 @@
    "file": "sprites/ring/1112161.png",
    "w": 143,
    "h": 30,
-   "design": 151,
+   "design": 19,
    "released": false,
    "tag": {
     "dir": "sprites/ring/tag/1112161",

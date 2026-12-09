@@ -83,6 +83,11 @@
    "weaponClass": 30
   },
   {
+   "id": 1702025,
+   "name": "Donut",
+   "weaponClass": 47
+  },
+  {
    "id": 1702027,
    "name": "Well-Loved Frozen Tuna",
    "weaponClass": 30
@@ -100,6 +105,16 @@
   {
    "id": 1702037,
    "name": "Hero's Spear",
+   "weaponClass": 30
+  },
+  {
+   "id": 1702038,
+   "name": "Dark Snowboard",
+   "weaponClass": 30
+  },
+  {
+   "id": 1702039,
+   "name": "Maple Snowboard",
    "weaponClass": 30
   },
   {

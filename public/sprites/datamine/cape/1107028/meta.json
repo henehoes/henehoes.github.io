@@ -1,0 +1,33 @@
+{
+ "id": 1107028,
+ "name": "Icy Sweet Penguin",
+ "source": "game files",
+ "kind": "wearable",
+ "vslots": [
+  "Sr"
+ ],
+ "islots": [
+  "Sr"
+ ],
+ "parts": [
+  {
+   "key": "effect",
+   "w": 29,
+   "h": 40,
+   "origin": {
+    "x": -32,
+    "y": 40,
+    "isEmpty": false
+   },
+   "maps": {
+    "navel": {
+     "x": 0,
+     "y": 0,
+     "isEmpty": false
+    }
+   },
+   "position": "backTamingMobMid",
+   "fx": true
+  }
+ ]
+}

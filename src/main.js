@@ -7,6 +7,7 @@ import '@fontsource/silkscreen/400.css';
 import '@fontsource/nunito/400.css';
 import '@fontsource/nunito/700.css';
 import { adjustColour, composite } from './compose.js';
+import { LEGACY_IDS } from './legacy-ids.js';
 import { drawNameTag, drawPlainTag, loadFont } from './ring.js';
 import * as housing from './housing.js';
 import { fetchRank, lookFromRank } from './classicrank.js';
@@ -145,12 +146,13 @@ function unpack(d) {
     if (catalog.skins.some(x => x.tone === d.skin)) s.skin = d.skin;
     if (d.sex === 'male' || d.sex === 'female') s.sex = d.sex;
     for (const kind of ['face', 'hair']) {
-      const i = catalog[kind].findIndex(x => x.key === d[kind]?.key);
+      const key = kind === 'hair' && d.hair?.key < 10000 ? d.hair.key * 10 : d[kind]?.key; // hair keys were the game id / 10 before 2026-12-09
+      const i = catalog[kind].findIndex(x => x.key === key);
       if (i >= 0) s[kind] = { style: i, colour: catalog[kind][i].variants.some(v => v.colour === d[kind].colour) ? d[kind].colour : catalog[kind][i].variants[0].colour };
     }
     for (const k of WEAR_ORDER) {
       if (DISABLED_SLOTS.has(k)) continue; // a ring saved before they were switched off is not brought back
-      const w = d.wear?.[k];
+      const w0 = d.wear?.[k], w = w0 && { ...w0, item: LEGACY_IDS[w0.item] ?? w0.item }; // a look saved with an old id keeps its clothes
       if (w && (w.item == null || catalog.wearables[k]?.items.some(i => i.id === w.item && (i.released !== false || datamineOn())))) s.wear[k] = { item: w.item, two: !!w.two, h: clamp(Math.round(+w.h || 0), 0, 359), c: clamp(Math.round(+w.c || 0), -99, 99), b: clamp(Math.round(+w.b || 0), -99, 99) };
     }
     // The pet and its equipment, when they are still in the catalogue.

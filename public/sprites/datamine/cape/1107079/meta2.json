@@ -1,0 +1,22 @@
+{
+ "parts": [
+  {
+   "key": "cape",
+   "w": 48,
+   "h": 101,
+   "origin": {
+    "x": -19,
+    "y": 88,
+    "isEmpty": false
+   },
+   "maps": {
+    "navel": {
+     "x": 9,
+     "y": 10,
+     "isEmpty": false
+    }
+   },
+   "position": "capeBelowBody"
+  }
+ ]
+}

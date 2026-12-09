@@ -94,6 +94,8 @@ const classicIdOf = w => {
   const group = Math.floor(w.id / 10000);
   return ids.find(i => Math.floor(i / 10000) === group) ?? ids[0];
 };
+// The primary id is the game's own (owner's rule, 2026-12-09): the Classic id when there is one. The sprite folder keeps the id the pictures were saved under.
+const gameIdOf = w => w.classicId ?? classicIdOf(w) ?? w.id;
 for (const w of wearables) {
   const dir = `sprites/wearable/${w.id}`;
   const slot = slotOf(w.id);
@@ -102,7 +104,7 @@ for (const w of wearables) {
   const meta = read(`public/${dir}/meta.json`);
   const parts = partsOf(meta, dir);
   if (!parts.length) { warnings.noParts.push(`${w.name} (${slot[2]})`); addWearablePlaceholder(slot[1], w.name, `Found (id ${w.id}) but it has no sprite in the standing pose`); continue; }
-  (catalog.wearables[slot[1]] ??= { label: slot[2], items: [] }).items.push({ id: w.id, name: w.name, ...(w.collab && { collab: w.collab }), ...(rules.holds?.includes(w.id) && { holds: true }), ...(w.assumed && { check: w.assumed }), vslots: meta.vslots ?? [], ...(existsSync(`public/${dir}/icon.png`) && { icon: `${dir}/icon.png` }), ...(rules.stand2Only?.includes(w.id) && { pose: 'stand2' }), ...((w.classicId ?? classicIdOf(w)) && { classicId: w.classicId ?? classicIdOf(w) }), parts, ...(parts2Of(dir, w.name) && { parts2: parts2Of(dir, w.name) }) });
+  (catalog.wearables[slot[1]] ??= { label: slot[2], items: [] }).items.push({ id: gameIdOf(w), name: w.name, ...(w.collab && { collab: w.collab }), ...(rules.holds?.includes(w.id) && { holds: true }), ...(w.assumed && { check: w.assumed }), vslots: meta.vslots ?? [], ...(existsSync(`public/${dir}/icon.png`) && { icon: `${dir}/icon.png` }), ...(rules.stand2Only?.includes(w.id) && { pose: 'stand2' }), ...((w.classicId ?? classicIdOf(w)) && { classicId: w.classicId ?? classicIdOf(w) }), parts, ...(parts2Of(dir, w.name) && { parts2: parts2Of(dir, w.name) }) });
 }
 
 // Name tag and chat bubble rings draw no avatar sprite: each is a finished sample picture shown under the feet or over the head (data/rings.json).
@@ -128,7 +130,7 @@ for (const s of styles) {
     const parts = partsOf(read(`public/${dir}/meta.json`), dir);
     if (parts.length) variants.push({ id: c.id, colour: c.colour, label, parts, ...(parts2Of(dir, label) && { parts2: parts2Of(dir, label) }) });
   }
-  if (variants.length) catalog[s.kind].push({ style: s.style, gender: s.gender, key: s.key, ...(s.classicId && { classicId: s.classicId }), released: s.released !== false, ...(minedIn('s', s.classicId) && { mined: minedIn('s', s.classicId) }), ...(minedIn('s', s.classicId) === newestMined && s.released === false && { tag: 'DATAMINE · NEW' }), ...(s.collab && { collab: 'Frieren' }), ...(s.note && { check: s.note }), variants });
+  if (variants.length) catalog[s.kind].push({ style: s.style, gender: s.gender, key: s.classicId ?? s.key, ...(s.classicId && { classicId: s.classicId }), released: s.released !== false, ...(minedIn('s', s.classicId) && { mined: minedIn('s', s.classicId) }), ...(minedIn('s', s.classicId) === newestMined && s.released === false && { tag: 'DATAMINE · NEW' }), ...(s.collab && { collab: 'Frieren' }), ...(s.note && { check: s.note }), variants });
 }
 
 for (const u of report.styleUnresolved) placeholders[u.kind].push({ name: u.style, gender: u.gender, reason: 'Name not found in the item database' });
