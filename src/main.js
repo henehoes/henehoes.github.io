@@ -187,7 +187,7 @@ function readWorking() { try { return JSON.parse(localStorage.getItem(WORK_KEY))
 
 let gender = 'all'; // which styles the Face and Hair tabs list: 'all' (the default), 'male' or 'female'
 let state = fresh();
-let activeTab = 'past'; // the page opens on the Released tab (its newest box: see latestBox)
+let activeTab = 'past'; // the page opens on the Released tab (on the box coming next, else its newest box: see openBox)
 let mode = 'character'; // which book is open: 'character' (the dress-up catalogue) or 'housing' (src/housing.js)
 const lastTab = { character: 'past', housing: 'homes' }; // the tab each book was on when it was left
 let source = 'released'; // Face/Hair lists: 'released' (in the game now), 'rotation' (what the Mystery Style Coupon gives right now) or 'datamine' (everything found in the game files, released or not)
@@ -557,7 +557,7 @@ function renderTabs() {
     t.title = label;
     if (active) t.append(el('span', { className: 'tick', title: 'Equipped' }));
     if (needsFix.has(key)) t.append(el('span', { className: 'fix', title: 'Has placeholders to fix', textContent: '!' }));
-    t.onclick = () => { activeTab = key; if (key === 'past') { pastBox = latestBox().id; pastDatamine = false; pillsOpen.clear(); } search = ''; note(''); renderTabs(); renderFilters(); renderContent(); };
+    t.onclick = () => { activeTab = key; if (key === 'past') { pastBox = openBox().id; pastDatamine = false; pillsOpen.clear(); } search = ''; note(''); renderTabs(); renderFilters(); renderContent(); };
     tabs.append(t);
   };
   add('search', 'Search', false, 'lookup');
@@ -1228,13 +1228,15 @@ function boxCards(box) {
   }
   return { groups, styles };
 }
-let pastBox = null; // the box shown below the pills; set to the latest box whenever the Released tab is opened
+let pastBox = null; // the box shown below the pills; set to the box coming next (else the latest) whenever the Released tab is opened
 let pastDatamine = false; // pro build: the Releases tab's Datamine category is open (the items each game version added) instead of a box
 let datamineVersion = null; // the version open in the Datamine category (catalog.versions, newest first; the newest opens first)
 const versionDate = (iso, month = 'long') => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month, year: 'numeric', timeZone: 'UTC' }); // '18 November 2026'
 const pillLabel = b => b.pill && b.dates ? `${b.dates} · ${b.pill}` : (b.dates ?? b.pill); // date first, then the name where there is one
 const allBoxes = () => catalog.boxes.flatMap(g => g.boxes);
-const latestBox = () => allBoxes().find(b => b.latest) ?? releaseOrder(catalog.boxes[0].boxes)[0]; // the Released tab always opens on the newest box
+const latestBox = () => allBoxes().find(b => b.latest) ?? releaseOrder(catalog.boxes[0].boxes)[0]; // the newest box
+// The Released tab opens on the box coming next (the soonest start), or on the newest box when none is coming (owner, 2026-12-09: open on the upcoming one).
+const openBox = () => allBoxes().filter(isUpcoming).sort((a, b) => startMs(a) - startMs(b))[0] ?? latestBox();
 const groupOf = box => catalog.boxes.find(g => g.boxes.some(x => x.id === box.id));
 // Release pills (crates, styles, game versions) grow with every release, so they run newest first: what is coming, then what is on sale, then the past
 // (each by start, latest first). Fixed lists (weapon types, tabs) keep their own order and do not use any of this.
@@ -1325,7 +1327,7 @@ function renderPast(c) {
   // A tab per category (Mystery Fashion Crates, Mystery Styles, Aurora Stamp Shop); the selected category's boxes are pills, newest first (releaseOrder),
   // and the selected box's title and items are drawn below. Picking a category opens its newest box (the first pill).
   const all = allBoxes();
-  if (!all.some(b => b.id === pastBox)) pastBox = latestBox().id;
+  if (!all.some(b => b.id === pastBox)) pastBox = openBox().id;
   const current = groupOf(all.find(b => b.id === pastBox));
   const tabs = el('div', { className: 'past-tabs', role: 'tablist' });
   for (const g of catalog.boxes) {

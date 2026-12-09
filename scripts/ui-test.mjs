@@ -41,7 +41,10 @@ const settle = () => new Promise(r => setTimeout(r, 700));
 
 const start = await pixels();
 check('preview draws something', start.n > 500, `(${start.n} px)`);
-check('on load the Released tab is open, on Mystery Fashion and its newest box (Dec 2 – Dec 16)', (await page.$eval('.tab[aria-selected="true"]', e => e.title)).startsWith('Releases') && (await page.$eval('#content .past-tab[aria-selected="true"]', e => e.textContent)) === 'Mystery Fashion' && (await page.$eval('#content .pill[aria-pressed="true"]', e => e.textContent)) === 'Dec 2 – Dec 16');
+// The Released tab opens on the box coming next (the soonest start), or on the newest box when none is coming (owner, 2026-12-09)
+const loadBoxes = JSON.parse(readFileSync('public/catalog.json', 'utf8')).boxes.flatMap(g => g.boxes.map(b => ({ ...b, group: g.tab })));
+const loadOpen = loadBoxes.filter(b => b.start && Date.parse(b.start) > Date.now()).sort((a, b) => Date.parse(a.start) - Date.parse(b.start))[0] ?? loadBoxes.find(b => b.latest);
+check('on load the Released tab is open, on the box coming next (the Dec 9 Mystery Styles box until it starts, then the newest box)', (await page.$eval('.tab[aria-selected="true"]', e => e.title)).startsWith('Releases') && (await page.$eval('#content .past-tab[aria-selected="true"]', e => e.textContent)) === loadOpen.group && (await page.$eval('#content .pill[aria-pressed="true"]', e => e.textContent)).startsWith(loadOpen.dates), loadOpen.id);
 check('the Look Book and Releases close the rail, below Pet; the Upcoming tab follows them in the pro build only; the ♥ About tab is hidden unless the address ends ?about; none carries a checkmark', await page.$$eval('.tab', (ts, dm) => { const t = ts.map(x => x.title), up = dm ? 1 : 0; const n = t.length - up; return (!dm || t[n].startsWith('Possible items')) && t.filter(x => x.startsWith('Possible items')).length === up && t[n - 1].startsWith('Releases') && t[n - 2].startsWith('Look Book') && t[n - 3] === 'Pet' && t[n - 4] === 'Chat Ring' && !t.includes('About & FAQ') && ![n - 2, n - 1, n].some(i => ts[i]?.querySelector('.tick')); }, DM));
 
 // Nothing is worn at the start: no face and no hair
@@ -664,12 +667,16 @@ await page.screenshot({ path: 'tmp/ui-final.png' });
   // Past tab: every past crate and box, grouped; the Halloween crate holds its 50 items with their listed rates
   await clickTab('Releases: crates and boxes, and what each held'); await settle();
   const groups = await page.$$eval('#content .past-tab', g => g.map(x => x.textContent));
-  check('Released tab: category tabs Mystery Fashion, Mystery Styles and Aurora, Mystery Fashion (the newest box) selected', JSON.stringify(groups) === JSON.stringify(['Mystery Fashion', 'Mystery Styles', 'Aurora', ...(DM ? ['Datamine'] : [])]) && (await page.$eval('#content .past-tab[aria-selected="true"]', e => e.textContent)) === 'Mystery Fashion', groups.join(' | '));
+  // The Released tab opens on the box coming next (the soonest start), or the newest box when none is coming (owner, 2026-12-09): worked out here from the catalogue and the clock
+  const CATBOXES = JSON.parse(readFileSync('public/catalog.json', 'utf8')).boxes.flatMap(g => g.boxes.map(b => ({ ...b, group: g.tab })));
+  const comingNext = CATBOXES.filter(b => b.start && Date.parse(b.start) > Date.now()).sort((a, b) => Date.parse(a.start) - Date.parse(b.start))[0] ?? CATBOXES.find(b => b.latest);
+  const openedOn = await page.evaluate(() => ({ tab: document.querySelector('#content .past-tab[aria-selected="true"]')?.textContent, pill: document.querySelector('#content .pill[aria-pressed="true"]')?.textContent }));
+  check('Released tab: category tabs Mystery Fashion, Mystery Styles and Aurora; it opened on the box coming next (the Dec 9 Mystery Styles until it starts), else the newest box', JSON.stringify(groups) === JSON.stringify(['Mystery Fashion', 'Mystery Styles', 'Aurora', ...(DM ? ['Datamine'] : [])]) && openedOn.tab === comingNext.group && openedOn.pill.startsWith(comingNext.dates), JSON.stringify([openedOn, comingNext.id]));
   const pillsOf = () => page.$$eval('#content .pill', p => p.map(x => x.textContent));
   const pickTab = async l => { await page.evaluate(l => [...document.querySelectorAll('#content .past-tab')].find(t => t.textContent === l).click(), l); await settle(); };
   await pickTab('Mystery Fashion'); const pills = [await pillsOf()]; await pickTab('Mystery Styles'); pills.push(await pillsOf()); const stylesOpen = await page.$eval('#content .pill[aria-pressed="true"]', e => e.textContent);
   await pickTab('Aurora'); pills.push(await pillsOf()); await pickTab('Mystery Fashion');
-  check('Released tab: each category shows only its own pills, date first, newest first (on sale before the past)', JSON.stringify(pills) === JSON.stringify([['Dec 2 – Dec 16', 'Nov 25 – Dec 2 · Black Friday', 'Nov 18 – Dec 2', 'Nov 4 – Nov 18', 'Oct 28 – Nov 4 · Halloween', 'Oct 21 – Nov 4', "Oct 6 – Oct 28 · Founder's"], ['Nov 25 – Dec 9', 'Nov 11 – Nov 25', 'Oct 28 – Nov 11', 'Oct 6 – Oct 28'], ['Season 1']]) && stylesOpen === 'Nov 25 – Dec 9', JSON.stringify(pills));
+  check('Released tab: each category shows only its own pills, date first, newest first (on sale before the past)', JSON.stringify(pills) === JSON.stringify([['Dec 2 – Dec 16', 'Nov 25 – Dec 2 · Black Friday', 'Nov 18 – Dec 2', 'Nov 4 – Nov 18', 'Oct 28 – Nov 4 · Halloween', 'Oct 21 – Nov 4', "Oct 6 – Oct 28 · Founder's"], ['Dec 9 – Dec 23', 'Nov 25 – Dec 9', 'Nov 11 – Nov 25', 'Oct 28 – Nov 11', 'Oct 6 – Oct 28'], ['Season 1']]) && stylesOpen === 'Dec 9 – Dec 23', JSON.stringify(pills));
   check('Past tab: the Dec 2 crate (the newest) is selected at first and its pieces are drawn below all the categories with their listed rates (all 50 items)', (await page.$$eval('#content .pill[aria-pressed="true"]', p => p.map(x => x.textContent))).join() === 'Dec 2 – Dec 16' && (await page.$$('#content .past-title ~ .grid .card')).length === 50 && (await page.$$eval('#content .past-title ~ .grid .card', c => c.filter(x => /\d%$/.test(x.title)).length)) === 50);
   // Release pills show two rows at most: the rest hides behind "View N more" (measured, so it follows the window width); fixed lists are not touched
   const pillRows = () => page.evaluate(() => {
@@ -682,7 +689,7 @@ await page.screenshot({ path: 'tmp/ui-final.png' });
   const wideRows = await pillRows();
   check('Released tab (ultrawide window): all 7 crate pills fit in two rows, so there is no "View more" pill', wideRows.total === 7 && wideRows.shown === 7 && wideRows.rows <= 2 && wideRows.more === null, JSON.stringify(wideRows));
   await pickTab('Mystery Styles'); const stylesWide = await pillRows(); await pickTab('Mystery Fashion');
-  check('Released tab (ultrawide window): Mystery Styles shows its 4 pills with no "View more" pill', stylesWide.shown === 4 && stylesWide.more === null, JSON.stringify(stylesWide));
+  check('Released tab (ultrawide window): Mystery Styles shows its 5 pills with no "View more" pill', stylesWide.shown === 5 && stylesWide.more === null, JSON.stringify(stylesWide));
   await page.setViewport({ width: 390, height: 844 }); await settle();
   const narrow = await pillRows();
   check('Released tab (phone width): the crate pills are cut to two rows, the last slot a "View N more" pill that counts the hidden ones; the newest is first and selected, and the page does not scroll sideways', narrow.total === 7 && narrow.rows <= 2 && narrow.more === `View ${7 - narrow.shown} more` && narrow.shown < 7 && narrow.expanded === 'false' && narrow.first === 'Dec 2 – Dec 16' && narrow.firstShown && narrow.selectedShown && !narrow.inGroup && narrow.wraps, JSON.stringify(narrow));
@@ -696,7 +703,7 @@ await page.screenshot({ path: 'tmp/ui-final.png' });
   const closed = await pillRows();
   check('Released tab (phone width): "Show fewer" closes it again, and the selected (oldest) pill never hides', closed.rows <= 2 && closed.shown < 7 && closed.selectedShown && /^View \d+ more$/.test(closed.more ?? ''), JSON.stringify(closed));
   await pickTab('Mystery Styles'); const stylesNarrow = await pillRows(); await pickTab('Aurora'); const auroraNarrow = await pillRows();
-  check('Released tab (phone width): Mystery Styles is cut to two rows like the crates, and Aurora (one pill) never gets a "View more" pill', stylesNarrow.total === 4 && stylesNarrow.rows <= 2 && stylesNarrow.more === `View ${4 - stylesNarrow.shown} more` && stylesNarrow.first === 'Nov 25 – Dec 9' && auroraNarrow.shown === 1 && auroraNarrow.more === null, JSON.stringify([stylesNarrow, auroraNarrow]));
+  check('Released tab (phone width): Mystery Styles is cut to two rows like the crates, and Aurora (one pill) never gets a "View more" pill', stylesNarrow.total === 5 && stylesNarrow.rows <= 2 && stylesNarrow.more === `View ${5 - stylesNarrow.shown} more` && stylesNarrow.first === 'Dec 9 – Dec 23' && auroraNarrow.shown === 1 && auroraNarrow.more === null, JSON.stringify([stylesNarrow, auroraNarrow]));
   await pickTab('Mystery Fashion'); await page.$eval('#content .pill-more', b => b.click()); await settle(); await pickTab('Mystery Styles'); await pickTab('Mystery Fashion');
   const reopened = await pillRows();
   check('Released tab (phone width): opening a category starts on two rows again, newest crate first', reopened.more !== null && reopened.expanded === 'false' && reopened.first === 'Dec 2 – Dec 16' && reopened.selectedShown, JSON.stringify(reopened));
@@ -704,16 +711,16 @@ await page.screenshot({ path: 'tmp/ui-final.png' });
   const back = await pillRows();
   check('Released tab: widening the window again takes the "View more" pill away by itself', back.shown === 7 && back.more === null, JSON.stringify(back));
   await page.setViewport({ width: 1200, height: 1000 }); await settle();
-  const catOf = { "Oct 6 – Oct 28 · Founder's": 'Mystery Fashion', 'Oct 21 – Nov 4': 'Mystery Fashion', 'Oct 6 – Oct 28': 'Mystery Styles', 'Oct 28 – Nov 11': 'Mystery Styles', 'Nov 11 – Nov 25': 'Mystery Styles', 'Season 1': 'Aurora', 'Oct 28 – Nov 4 · Halloween': 'Mystery Fashion', 'Nov 4 – Nov 18': 'Mystery Fashion', 'Nov 18 – Dec 2': 'Mystery Fashion', 'Nov 25 – Dec 2 · Black Friday': 'Mystery Fashion', 'Dec 2 – Dec 16': 'Mystery Fashion', 'Nov 25 – Dec 9': 'Mystery Styles' };
+  const catOf = { "Oct 6 – Oct 28 · Founder's": 'Mystery Fashion', 'Oct 21 – Nov 4': 'Mystery Fashion', 'Oct 6 – Oct 28': 'Mystery Styles', 'Oct 28 – Nov 11': 'Mystery Styles', 'Nov 11 – Nov 25': 'Mystery Styles', 'Season 1': 'Aurora', 'Oct 28 – Nov 4 · Halloween': 'Mystery Fashion', 'Nov 4 – Nov 18': 'Mystery Fashion', 'Nov 18 – Dec 2': 'Mystery Fashion', 'Nov 25 – Dec 2 · Black Friday': 'Mystery Fashion', 'Dec 2 – Dec 16': 'Mystery Fashion', 'Nov 25 – Dec 9': 'Mystery Styles', 'Dec 9 – Dec 23': 'Mystery Styles' };
   const pickPill = async label => { await pickTab(catOf[label]); await page.evaluate(l => [...document.querySelectorAll('#content .pill')].find(p => p.textContent === l).click(), label); await settle(); };
   await pickPill('Oct 28 – Nov 4 · Halloween');
   check('Past tab: the Halloween crate holds its 50 items with their listed rates', (await page.$$('#content .past-title ~ .grid .card')).length === 50 && (await page.$$eval('#content .past-title ~ .grid .card', c => c.filter(x => /\d%$/.test(x.title)).length)) === 50);
   await pickPill('Nov 4 – Nov 18');
   check('Past tab: the Nov 4 crate holds its 50 items, with no rates (the page printed none)', (await page.$$('#content .past-title ~ .grid .card')).length === 50 && (await page.$$('#content .past-title ~ .grid .rate-badge')).length === 0 && (await page.$$eval('#content .past-title ~ .grid .card', c => c.filter(x => /\d%$/.test(x.title)).length)) === 0);
   const shown = () => page.$$('#content .past-title ~ .grid .card').then(c => c.length);
-  const expected = { "Oct 6 – Oct 28 · Founder's": 50, 'Oct 21 – Nov 4': 50, 'Oct 6 – Oct 28': 24, 'Oct 28 – Nov 11': 24, 'Nov 11 – Nov 25': 24, 'Nov 25 – Dec 9': 24, 'Nov 18 – Dec 2': 50, 'Nov 25 – Dec 2 · Black Friday': 50, 'Dec 2 – Dec 16': 50, 'Season 1': 26 };
+  const expected = { "Oct 6 – Oct 28 · Founder's": 50, 'Oct 21 – Nov 4': 50, 'Oct 6 – Oct 28': 24, 'Oct 28 – Nov 11': 24, 'Nov 11 – Nov 25': 24, 'Nov 25 – Dec 9': 24, 'Dec 9 – Dec 23': 24, 'Nov 18 – Dec 2': 50, 'Nov 25 – Dec 2 · Black Friday': 50, 'Dec 2 – Dec 16': 50, 'Season 1': 26 };
   const got = {}; for (const [label] of Object.entries(expected)) { await pickPill(label); got[label] = await shown(); }
-  check('Past tab: each box shows the items from the saved Nexon pages (Founder\'s 50, Oct 21 crate 50, Nov 18, Black Friday and Dec 2 crates 50 each, Mystery Styles 24, 24, 24 and 24, Aurora 26)', JSON.stringify(got) === JSON.stringify(expected), JSON.stringify(got));
+  check('Past tab: each box shows the items from the saved Nexon pages (Founder\'s 50, Oct 21 crate 50, Nov 18, Black Friday and Dec 2 crates 50 each, Mystery Styles 24, 24, 24, 24 and 24, Aurora 26)', JSON.stringify(got) === JSON.stringify(expected), JSON.stringify(got));
   await pickPill('Season 1');
   check('Past tab: the Aurora box carries no note line', (await page.$('#content .past-title ~ .hint')) === null);
   await pickPill('Oct 28 – Nov 11');
@@ -746,7 +753,7 @@ await page.screenshot({ path: 'tmp/ui-final.png' });
   const releasedCount = await page.$$eval('#content .grid .card', c => c.length);
   let v = await view('Hair', 'Mystery Rotation');
   const rotSections = () => page.$$eval('#content .group-title', hs => hs.map(h => ({ t: h.textContent, cls: h.className.replace('group-title rotation-box', '').trim() })));
-  check('Hair: Mystery Rotation is the whole history, newest first: the Nov 25 and Nov 11 boxes (Upcoming), the Oct 28 box (On rotation), then the Oct 6 one, 12 hairs each', JSON.stringify(await rotSections()) === JSON.stringify([{ t: 'Nov 25 – Dec 9 · Upcoming', cls: 'upcoming' }, { t: 'Nov 11 – Nov 25 · Upcoming', cls: 'upcoming' }, { t: 'Oct 28 – Nov 11 · On rotation', cls: 'live' }, { t: 'Oct 6 – Oct 28 · Ended', cls: '' }]) && v.cards === 48, JSON.stringify([v, await rotSections()]));
+  check('Hair: Mystery Rotation is the whole history, newest first: the Dec 9, Nov 25 and Nov 11 boxes (Upcoming), the Oct 28 box (On rotation), then the Oct 6 one, 12 hairs each', JSON.stringify(await rotSections()) === JSON.stringify([{ t: 'Dec 9 – Dec 23 · Upcoming', cls: 'upcoming' }, { t: 'Nov 25 – Dec 9 · Upcoming', cls: 'upcoming' }, { t: 'Nov 11 – Nov 25 · Upcoming', cls: 'upcoming' }, { t: 'Oct 28 – Nov 11 · On rotation', cls: 'live' }, { t: 'Oct 6 – Oct 28 · Ended', cls: '' }]) && v.cards === 60, JSON.stringify([v, await rotSections()]));
   check('Hair: the line gives the end (Nov 11) on a 12-hour clock, and days left', /^Ends .*11.*(AM|PM) [A-Z]*[+-−]?[\w:]*\s*·\s*[78] days left$/.test(v.line) && !/(^|\s)(1[3-9]|2\d):\d\d/.test(v.line), v.line);
   await clock('2026-11-11T05:00:00Z');
   const line2 = (await view('Hair', 'Mystery Rotation')).line;
@@ -755,16 +762,16 @@ await page.screenshot({ path: 'tmp/ui-final.png' });
   await clock('2026-11-03T20:00:00Z');
   v = await view('Hair', 'Mystery Rotation');
   const up = await page.evaluate(() => ({ lines: [...document.querySelectorAll('#content .rotation-line')].map(l => ({ t: l.textContent, up: l.classList.contains('upcoming'), after: l.previousElementSibling?.textContent })) }));
-  check('Hair: each current or upcoming rotation has its line beneath its own heading: Starts (yellow) under each Upcoming one, Ends (green) under On rotation', up.lines.length === 3 && up.lines[0].up && /^Starts .* · in \d+ days?$/.test(up.lines[0].t) && up.lines[0].after === 'Nov 25 – Dec 9 · Upcoming' && up.lines[1].up && up.lines[1].after === 'Nov 11 – Nov 25 · Upcoming' && !up.lines[2].up && /^Ends /.test(up.lines[2].t) && up.lines[2].after === 'Oct 28 – Nov 11 · On rotation', JSON.stringify(up));
+  check('Hair: each current or upcoming rotation has its line beneath its own heading: Starts (yellow) under each Upcoming one, Ends (green) under On rotation', up.lines.length === 4 && up.lines[0].up && /^Starts .* · in \d+ days?$/.test(up.lines[0].t) && up.lines[0].after === 'Dec 9 – Dec 23 · Upcoming' && up.lines[1].up && up.lines[1].after === 'Nov 25 – Dec 9 · Upcoming' && up.lines[2].up && up.lines[2].after === 'Nov 11 – Nov 25 · Upcoming' && !up.lines[3].up && /^Ends /.test(up.lines[3].t) && up.lines[3].after === 'Oct 28 – Nov 11 · On rotation', JSON.stringify(up));
   await clock('2026-11-11T05:00:00Z');
   v = await view('Hair', 'Mystery Rotation');
   const styleDots = async () => { await clickTab('Releases: crates and boxes, and what each held'); await settle(); await pickTab('Mystery Styles'); return page.$$eval('#content .pill', ps => ps.map(p => `${p.textContent}:${p.querySelector('.sale-dot').className.replace('sale-dot', '').trim() || 'off'}`).sort((a, b) => new Date(a.slice(0, 6) + ' 2026') - new Date(b.slice(0, 6) + ' 2026'))); }; // the pills run newest first, on sale before the past: sorted back by date
   const d1 = await styleDots();
-  check('Released tab: before Nov 11 8:00 AM UTC the new Mystery Styles pill has a yellow dot, the Oct 28 one green, the Oct 6 one grey', d1.join() === 'Oct 6 – Oct 28:off,Oct 28 – Nov 11:on,Nov 11 – Nov 25:upcoming,Nov 25 – Dec 9:upcoming', d1.join());
+  check('Released tab: before Nov 11 8:00 AM UTC the new Mystery Styles pill has a yellow dot, the Oct 28 one green, the Oct 6 one grey', d1.join() === 'Oct 6 – Oct 28:off,Oct 28 – Nov 11:on,Nov 11 – Nov 25:upcoming,Nov 25 – Dec 9:upcoming,Dec 9 – Dec 23:upcoming', d1.join());
   check('Released tab: the new Mystery Styles box says when it starts, in yellow', await page.evaluate(() => { [...document.querySelectorAll('#content .pill')].find(p => p.textContent === 'Nov 11 – Nov 25').click(); return null; }) === null && (await settle(), await page.$eval('#content .past-when', e => e.classList.contains('upcoming') && /^Starts \w{3} \d+ \w{3} · \d+:\d\d (AM|PM) \S+ · in \d+ hours?$/.test(e.textContent))));
   await clock('2026-11-11T08:00:00Z');
   const d2 = await styleDots();
-  check('Released tab: from Nov 11 8:00 AM UTC the new box is green and the Oct 28 one grey', d2.join() === 'Oct 6 – Oct 28:off,Oct 28 – Nov 11:off,Nov 11 – Nov 25:on,Nov 25 – Dec 9:upcoming', d2.join());
+  check('Released tab: from Nov 11 8:00 AM UTC the new box is green and the Oct 28 one grey', d2.join() === 'Oct 6 – Oct 28:off,Oct 28 – Nov 11:off,Nov 11 – Nov 25:on,Nov 25 – Dec 9:upcoming,Dec 9 – Dec 23:upcoming', d2.join());
   // The states change by themselves when the time arrives (no deploy, no reload): the page re-checks the clock when it wakes or is shown again
   const wake = async () => { await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange'))); await settle(); };
   await clock('2026-11-11T07:59:00Z');
@@ -772,10 +779,10 @@ await page.screenshot({ path: 'tmp/ui-final.png' });
   const rotBefore = await rotSections();
   await clock('2026-11-11T08:00:30Z'); await wake();
   const rotAfter = await rotSections();
-  check('Mystery Rotation changes by itself at the start time: the Nov 11 box goes from Upcoming to On rotation and the Oct 28 one to Ended', rotBefore[1].t === 'Nov 11 – Nov 25 · Upcoming' && rotAfter[1].t === 'Nov 11 – Nov 25 · On rotation' && rotAfter[2].t === 'Oct 28 – Nov 11 · Ended' && (await page.$$eval('#content .rotation-line', ls => ls.some(l => /^Ends /.test(l.textContent) && !l.classList.contains('upcoming')))), JSON.stringify([rotBefore, rotAfter]));
+  check('Mystery Rotation changes by itself at the start time: the Nov 11 box goes from Upcoming to On rotation and the Oct 28 one to Ended', rotBefore[2].t === 'Nov 11 – Nov 25 · Upcoming' && rotAfter[2].t === 'Nov 11 – Nov 25 · On rotation' && rotAfter[3].t === 'Oct 28 – Nov 11 · Ended' && (await page.$$eval('#content .rotation-line', ls => ls.some(l => /^Ends /.test(l.textContent) && !l.classList.contains('upcoming')))), JSON.stringify([rotBefore, rotAfter]));
   await clock('2026-11-25T07:59:00Z'); await wake();
   await clock('2026-11-25T08:00:30Z'); await wake();
-  check('Mystery Rotation changes by itself at the end time: the Nov 11 box goes to Ended', (await rotSections())[1].t === 'Nov 11 – Nov 25 · Ended' && (await rotSections())[0].t === 'Nov 25 – Dec 9 · On rotation');
+  check('Mystery Rotation changes by itself at the end time: the Nov 11 box goes to Ended', (await rotSections())[2].t === 'Nov 11 – Nov 25 · Ended' && (await rotSections())[1].t === 'Nov 25 – Dec 9 · On rotation');
   await clock('2026-11-11T07:59:00Z');
   await clickTab('Releases: crates and boxes, and what each held'); await settle(); await pickTab('Mystery Styles');
   const dotsByLabel = () => page.$$eval('#content .pill', ps => Object.fromEntries(ps.map(p => [p.textContent, p.querySelector('.sale-dot').className])));
@@ -783,14 +790,23 @@ await page.screenshot({ path: 'tmp/ui-final.png' });
   await clock('2026-11-11T08:00:30Z'); await wake();
   const dotAfter = await dotsByLabel();
   check('Released tab: the pill dots change by themselves at the start time (yellow to green, and the old box to grey)', dotBefore['Nov 11 – Nov 25'].includes('upcoming') && dotAfter['Nov 11 – Nov 25'].includes(' on') && !dotAfter['Nov 11 – Nov 25'].includes('upcoming') && !dotAfter['Oct 28 – Nov 11'].includes(' on'), JSON.stringify([dotBefore, dotAfter]));
-  await clock('2026-12-10T08:00:00Z'); // the Nov 25 box ends with Dec 9 (a whole UTC day), so nothing is on rotation after it
+  // The Nov 25 box ends at the start of maintenance on Dec 9, 11:00 PM GMT+8 = 15:00 UTC (14:59 UTC is its last minute); the Dec 9 box starts at the end of maintenance, expected 3:00 AM GMT+8 on Dec 10 = 19:00 UTC
+  await clock('2026-12-09T14:58:00Z'); await view('Hair', 'Mystery Rotation');
+  const rotLast = await rotSections();
+  await clock('2026-12-09T15:00:30Z'); await wake();
+  const rotGap = await rotSections();
+  check('Mystery Rotation: the Nov 25 box is on rotation until its last minute (14:59 UTC on Dec 9) and ended at 15:00 UTC, when the Dec 9 box is still upcoming', rotLast[1].t === 'Nov 25 – Dec 9 · On rotation' && rotGap[1].t === 'Nov 25 – Dec 9 · Ended' && rotGap[0].t === 'Dec 9 – Dec 23 · Upcoming', JSON.stringify([rotLast.slice(0, 2), rotGap.slice(0, 2)]));
+  await clock('2026-12-09T17:00:00Z'); // after the Nov 25 box and before the Dec 9 box: nothing is on rotation
   v = await view('Hair', 'Mystery Rotation');
-  check('Hair: with nothing on rotation it says so, and still lists the history (newest first, none marked live or upcoming)', v.cards === 48 && /No Mystery Style Coupon rotation/.test(v.line) && JSON.stringify((await rotSections()).map(s => s.cls)) === '["","","",""]' && (await rotSections())[0].t === 'Nov 25 – Dec 9 · Ended', JSON.stringify([v, await rotSections()]));
+  check('Hair: with nothing on rotation it says so, and still lists the history (the Dec 9 box upcoming, the rest ended)', v.cards === 60 && JSON.stringify((await rotSections()).map(s => s.cls)) === '["upcoming","","","",""]' && (await rotSections())[1].t === 'Nov 25 – Dec 9 · Ended', JSON.stringify([v, await rotSections()]));
+  await clock('2026-12-09T19:00:30Z'); await wake();
+  const rotLive = await rotSections();
+  check('Mystery Rotation: the Dec 9 box goes on rotation at 19:00 UTC on Dec 9 (3:00 AM GMT+8 on Dec 10), with the line saying when it ends (Dec 23)', rotLive[0].t === 'Dec 9 – Dec 23 · On rotation' && rotLive[0].cls === 'live' && /^Ends Wed 23 Dec · /.test((await view('Hair', 'Mystery Rotation')).line), JSON.stringify(rotLive.slice(0, 2)));
   await clock('2026-11-03T20:00:00Z');
   await showView('Released');
   check('Hair: Released is still the full list, with no section headings or labels', (await page.$$eval('#content .grid .card', c => c.length)) === releasedCount && (await page.$$eval('#content .group-title, #content .rotation-line', h => h.length)) === 0);
   v = await view('Face', 'Mystery Rotation');
-  check('Face: Mystery Rotation lists its history too (12 faces in each of the four boxes)', v.cards === 48 && /Ends/.test(v.line) && (await rotSections()).length === 4, JSON.stringify(v));
+  check('Face: Mystery Rotation lists its history too (12 faces in each of the five boxes)', v.cards === 60 && /Ends/.test(v.line) && (await rotSections()).length === 5, JSON.stringify(v));
   await showView('Released');
   // The Released tab (boxes) shows the same line, only for a box that has not ended
   await clickTab('Releases: crates and boxes, and what each held'); await settle(); await pickTab('Mystery Fashion');

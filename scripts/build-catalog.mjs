@@ -53,7 +53,10 @@ function partsOf(meta, dir, priority = ANCHOR_PRIORITY, pose2 = false) {
 // The two-handed pose of an item, if it was downloaded; otherwise the app falls back to the standing pose.
 const parts2Of = (dir, name) => existsSync(`public/${dir}/meta2.json`) ? partsOf({ ...read(`public/${dir}/meta2.json`), name }, dir, ANCHOR_PRIORITY, true) : undefined;
 
-const { wearables, styles } = read('data/items.json');
+const { wearables, styles: gameStyles } = read('data/items.json');
+// Stand-in styles (data/provisional-styles.json, scripts/add-provisional-styles.mjs): announced, not in the game files yet, art from the sprite API's GMS data. A style the game files have since added is dropped from it by hand.
+const provisional = existsSync('data/provisional-styles.json') ? read('data/provisional-styles.json').styles : [];
+const styles = [...gameStyles, ...provisional];
 const report = read('data/report.json');
 
 // Items that could not be drawn. Shown in the app as flagged placeholders so they get fixed by hand.
@@ -118,7 +121,7 @@ for (const s of styles) {
   if (rules.exclude?.some(x => x.kind === s.kind && x.gender === s.gender && x.style === s.style)) continue;
   const variants = [];
   for (const c of s.colours) {
-    const dir = spriteDirOf(s, c.id);
+    const dir = spriteDirOf(s, c.sprite ?? c.id); // a stand-in whose catalogue id had to differ from its sprite id (scripts/add-provisional-styles.mjs) has its pictures under the sprite id
     // The API names colour variants inconsistently (sometimes all the same), so use the game's standard colour order.
     const label = COLOUR_NAMES[s.kind][c.colour] ?? `Colour ${c.colour + 1}`;
     if (!existsSync(`public/${dir}/meta.json`)) continue; // no sprite data anywhere (see data/download-failed.json): that colour is left out

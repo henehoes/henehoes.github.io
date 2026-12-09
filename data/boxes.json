@@ -1,5 +1,5 @@
 {
- "_comment": "Past crates and boxes and what each held, for the Past tab. Hand-maintained: names (matched to catalogue items by name) and the listed drop rates, as supplied by the user. `items: []` with `pending: true` means the contents have not been added yet (a placeholder, not an empty box). A hair/face entry needs `kind` and `gender`. build-catalog.mjs resolves the names into catalog.boxes and warns about any it cannot find. `pill` is the short name shown on the box's pill (omit it for an unnamed box: the pill then shows just the dates); `name` is the full name shown above the contents. Sources (saved Nexon cash shop update pages, 29/10/2026 and 04/11/2026): Founder's crate, Aurora crate and the Oct 6 Mystery Styles from the Grand Launch page; Mystery Fashion Crate (Oct 21) and Halloween crate and the Oct 28 Mystery Styles from the Oct 28 page; Mystery Fashion Crate (Nov 4) from the Nov 4 page. An `end` with no time (the Nov 4 crate: \"Wednesday, November 18 (Start of Maintenance)\") counts as a whole UTC day: on sale to the end of that day, shown as a date and days left, never an hour. Only these boxes are listed: pets, packs, megaphones, 10-day equip covers, Signature coupons and other shop items are not. Rates are known for the Halloween crate and the Nov 11 Mystery Styles (both supplied by the user, the latter pasted from the announcement: all 16.67%, six of each hair and face per gender); the pages link to the rates but do not print them. The post corrected the female Oct 28 hair list: Cecelia Twist, not Rockstar Hair. `match` on an item is the catalogue name to look for when the box's name differs (the game's hair names carry a colour prefix: Black Wild Tangles Hair, Black Romantic Braid Hair). `latest: true` marks the newest box, which the Released tab always opens on. A group's `tab` is the short label on its tab (the Released tab shows tabs, not the long `title`). `start` and `end` (UTC, ISO) are the times the Nexon update pages print for each box: the pages print the last minute (7:59 AM), so the box is on rotation up to and including that minute. A start with no time (2026-10-06, 2026-10-21) is a date only: the pages say \"End of Maintenance\" and \"Start of Grand Launch\" without a time. The page uses them for the On rotation / Out of rotation labels. The Nov 11 Mystery Styles runs UTC Wednesday, November 11 8:00 AM to Wednesday, November 25 7:59 AM (as supplied by the user). The Nov 18 Mystery Fashion Crate (UTC Wednesday, November 18 End of Maintenance to Wednesday, December 2 7:59 AM; start is a date only, as for Oct 21; 49 of its 50 pieces are in the game files, Moon and Sun Cape is not yet) comes from the Nov 18 Cash Shop Update page. Its rates (50 items, summing to 100%) were supplied by the user, as the page only links to them; its items were moved out of the datamine list through data/released-datamine.json. It is now the `latest` box (the Released tab opens on it). The Black Friday Mystery Fashion Crate (UTC Wednesday, November 25 8:00 AM to Wednesday, December 2 7:59 AM) and the Nov 25 Mystery Styles (UTC November 25 8:00 AM to December 9, Start of Maintenance, so a whole-day end) are from the saved Nov 25 Cash Shop Update page (notes in reference/cash-shop/update-nov-25.md); the crate's rates were pasted by the user (50 items summing to 100%); the styles' rates are not printed on the page, so none are stored. The Black Friday crate is on sale alongside the Nov 18 crate until Dec 2 7:59 AM, as the page lists both.",
+ "_comment": "Past crates and boxes and what each held, for the Past tab. Hand-maintained: names (matched to catalogue items by name) and the listed drop rates, as supplied by the user. `items: []` with `pending: true` means the contents have not been added yet (a placeholder, not an empty box). A hair/face entry needs `kind` and `gender`. build-catalog.mjs resolves the names into catalog.boxes and warns about any it cannot find. `pill` is the short name shown on the box's pill (omit it for an unnamed box: the pill then shows just the dates); `name` is the full name shown above the contents. Sources (saved Nexon cash shop update pages, 29/10/2026 and 04/11/2026): Founder's crate, Aurora crate and the Oct 6 Mystery Styles from the Grand Launch page; Mystery Fashion Crate (Oct 21) and Halloween crate and the Oct 28 Mystery Styles from the Oct 28 page; Mystery Fashion Crate (Nov 4) from the Nov 4 page. An `end` with no time (the Nov 4 crate: \"Wednesday, November 18 (Start of Maintenance)\") counts as a whole UTC day: on sale to the end of that day, shown as a date and days left, never an hour. Only these boxes are listed: pets, packs, megaphones, 10-day equip covers, Signature coupons and other shop items are not. Rates are known for the Halloween crate and the Nov 11 Mystery Styles (both supplied by the user, the latter pasted from the announcement: all 16.67%, six of each hair and face per gender); the pages link to the rates but do not print them. The post corrected the female Oct 28 hair list: Cecelia Twist, not Rockstar Hair. `match` on an item is the catalogue name to look for when the box's name differs (the game's hair names carry a colour prefix: Black Wild Tangles Hair, Black Romantic Braid Hair). `latest: true` marks the newest box, which the Released tab always opens on. A group's `tab` is the short label on its tab (the Released tab shows tabs, not the long `title`). `start` and `end` (UTC, ISO) are the times the Nexon update pages print for each box: the pages print the last minute (7:59 AM), so the box is on rotation up to and including that minute. A start with no time (2026-10-06, 2026-10-21) is a date only: the pages say \"End of Maintenance\" and \"Start of Grand Launch\" without a time. The page uses them for the On rotation / Out of rotation labels. The Nov 11 Mystery Styles runs UTC Wednesday, November 11 8:00 AM to Wednesday, November 25 7:59 AM (as supplied by the user). The Nov 18 Mystery Fashion Crate (UTC Wednesday, November 18 End of Maintenance to Wednesday, December 2 7:59 AM; start is a date only, as for Oct 21; 49 of its 50 pieces are in the game files, Moon and Sun Cape is not yet) comes from the Nov 18 Cash Shop Update page. Its rates (50 items, summing to 100%) were supplied by the user, as the page only links to them; its items were moved out of the datamine list through data/released-datamine.json. It is now the `latest` box (the Released tab opens on it). The Black Friday Mystery Fashion Crate (UTC Wednesday, November 25 8:00 AM to Wednesday, December 2 7:59 AM) and the Nov 25 Mystery Styles (UTC November 25 8:00 AM to December 9, Start of Maintenance: the owner gave the maintenance start as 11:00 PM GMT+8 on 9 December on 2026-12-09, which is 15:00 UTC, so the box ends at 14:59 UTC like the other maintenance-start ends) are from the saved Nov 25 Cash Shop Update page (notes in reference/cash-shop/update-nov-25.md); the crate's rates were pasted by the user (50 items summing to 100%); the styles' rates are not printed on the page, so none are stored. The Black Friday crate is on sale alongside the Nov 18 crate until Dec 2 7:59 AM, as the page lists both. The Dec 9 Mystery Styles (box `mystery-styles-dec9`, added 2026-12-09) run from the end of maintenance on Dec 9, which the owner expects at 3:00 AM GMT+8 on 10 December (19:00 UTC on 9 December: `start` is that, an estimate: correct it when Nexon confirms) to Wednesday, December 23 7:59 AM UTC. Its 24 styles are listed with 16.67% each, from the owner's pasted announcement. They are NOT in the game files yet: their art is a stand-in from the sprite API (maplestory.io, GMS 270) kept in data/provisional-styles.json (scripts/add-provisional-styles.mjs), except Shaggy Wax, which the Classic data already had. Replace them with datamined styles when the datamine has them.",
  "groups": [
   {
    "id": "mystery-crates",
@@ -1750,7 +1750,7 @@
      "name": "Mystery Styles",
      "dates": "Nov 25 – Dec 9",
      "start": "2026-11-25T08:00Z",
-     "end": "2026-12-09",
+     "end": "2026-12-09T14:59Z",
      "items": [
       {
        "kind": "hair",
@@ -1871,6 +1871,159 @@
        "kind": "face",
        "gender": "female",
        "name": "Hypnotized Look"
+      }
+     ]
+    },
+    {
+     "id": "mystery-styles-dec9",
+     "name": "Mystery Styles",
+     "dates": "Dec 9 – Dec 23",
+     "start": "2026-12-09T19:00Z",
+     "end": "2026-12-23T07:59Z",
+     "items": [
+      {
+       "kind": "hair",
+       "gender": "male",
+       "name": "Melon Hair",
+       "rate": 16.67
+      },
+      {
+       "kind": "hair",
+       "gender": "male",
+       "name": "Shaggy Wax",
+       "rate": 16.67
+      },
+      {
+       "kind": "hair",
+       "gender": "male",
+       "name": "Unbalanced",
+       "rate": 16.67
+      },
+      {
+       "kind": "hair",
+       "gender": "male",
+       "name": "Shaggy Star Hair",
+       "rate": 16.67
+      },
+      {
+       "kind": "hair",
+       "gender": "male",
+       "name": "Overgrown Hair",
+       "rate": 16.67
+      },
+      {
+       "kind": "hair",
+       "gender": "male",
+       "name": "Windblown Wave Hair",
+       "rate": 16.67
+      },
+      {
+       "kind": "hair",
+       "gender": "female",
+       "name": "Nymph Hair",
+       "rate": 16.67
+      },
+      {
+       "kind": "hair",
+       "gender": "female",
+       "name": "Flower Bun",
+       "rate": 16.67
+      },
+      {
+       "kind": "hair",
+       "gender": "female",
+       "name": "Double Hoop Hair",
+       "rate": 16.67
+      },
+      {
+       "kind": "hair",
+       "gender": "female",
+       "name": "Lilin Hair",
+       "rate": 16.67
+      },
+      {
+       "kind": "hair",
+       "gender": "female",
+       "name": "Sylph Hair",
+       "rate": 16.67
+      },
+      {
+       "kind": "hair",
+       "gender": "female",
+       "name": "Moonlight Fairy Hair",
+       "rate": 16.67
+      },
+      {
+       "kind": "face",
+       "gender": "male",
+       "name": "Patissier Face",
+       "rate": 16.67
+      },
+      {
+       "kind": "face",
+       "gender": "male",
+       "name": "Refreshing Face",
+       "rate": 16.67
+      },
+      {
+       "kind": "face",
+       "gender": "male",
+       "name": "Gentle Face",
+       "rate": 16.67
+      },
+      {
+       "kind": "face",
+       "gender": "male",
+       "name": "Bulbous-Eyed Face",
+       "rate": 16.67
+      },
+      {
+       "kind": "face",
+       "gender": "male",
+       "name": "Neatly Kempt Face",
+       "rate": 16.67
+      },
+      {
+       "kind": "face",
+       "gender": "male",
+       "name": "Foxy Eyes Face",
+       "rate": 16.67
+      },
+      {
+       "kind": "face",
+       "gender": "female",
+       "name": "Patissiere Face",
+       "rate": 16.67
+      },
+      {
+       "kind": "face",
+       "gender": "female",
+       "name": "Elegant Lady Face",
+       "rate": 16.67
+      },
+      {
+       "kind": "face",
+       "gender": "female",
+       "name": "Insolent Face",
+       "rate": 16.67
+      },
+      {
+       "kind": "face",
+       "gender": "female",
+       "name": "Cutie Pie Face",
+       "rate": 16.67
+      },
+      {
+       "kind": "face",
+       "gender": "female",
+       "name": "Spica Face",
+       "rate": 16.67
+      },
+      {
+       "kind": "face",
+       "gender": "female",
+       "name": "Poker Face",
+       "rate": 16.67
       }
      ]
     }

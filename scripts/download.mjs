@@ -7,12 +7,13 @@ import { PNG } from 'pngjs';
 const limit = Number(process.argv[2] ?? Infinity);
 // Stored sprites: GMS ones in sprites/<kind>/<id>, other regions (MCW = Classic) in sprites/<region>/<kind>/<id>.
 const spriteDir = (region, kind, id) => !region || region === 'GMS' || kind === 'wearable' ? `sprites/${kind}/${id}` : `sprites/${region.toLowerCase()}/${kind}/${id}`;
-const { wearables, styles } = JSON.parse(readFileSync('data/items.json', 'utf8'));
+const { wearables, styles: gameStyles } = JSON.parse(readFileSync('data/items.json', 'utf8'));
+const styles = [...gameStyles, ...(existsSync('data/provisional-styles.json') ? JSON.parse(readFileSync('data/provisional-styles.json', 'utf8')).styles : [])]; // stand-ins for styles the game files do not have yet (scripts/add-provisional-styles.mjs)
 
 const jobs = [
   ...wearables.map(w => ({ kind: 'wearable', id: w.id, version: w.version, region: w.region, name: w.name })),
   // Every style is stored (released or datamine), so the app never needs the API while running.
-  ...styles.flatMap(s => s.colours.map(c => ({ kind: s.kind, id: c.id, version: s.version, region: s.region, name: c.name }))),
+  ...styles.flatMap(s => s.colours.map(c => ({ kind: s.kind, id: c.sprite ?? c.id, version: s.version, region: s.region, name: c.name }))), // c.sprite: a stand-in's id on the sprite API when its catalogue id differs
 ].slice(0, limit);
 
 // Also fetches the two-handed pose (stand2) into pose2/, used when a weapon that has no standing pose is worn.
