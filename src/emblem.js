@@ -1,11 +1,22 @@
-// The Guild emblem book: a frame (31 shapes) with an emblem on it (112 emblems in 5 categories), each in 16 colours, drawn 17 x 17 pixels like the game's own
-// guild emblem creator. Art: public/sprites/emblem/ (from espy.world's Guild Emblem Creator via scripts/download-emblems.mjs; to be replaced by our own
-// extraction from the game files). main.js calls into this file while the book is open; this file does not know about the character side.
+// The Guild emblem book: a frame (31 shapes) with a symbol on it (112 symbols in 5 categories), each in 16 colours, drawn 17 x 17 pixels like the game's own
+// guild emblem creator. Art: public/sprites/emblem/, the game's own pictures (scripts/extract-emblems.mjs). main.js calls into this file while the book is open; this file does not know about the character side.
 import { assetUrl } from './assets.js';
-const KEY = 'maple-layers:emblem-v1';
+const KEY = 'maple-layers:emblem-v2'; // v1 (until 2026-12-10) numbered frames and symbols as espy.world did, not as the game does: restore() converts it once
+const OLD_KEY = 'maple-layers:emblem-v1';
+// espy.world's number -> the game's number, found by comparing every picture (scripts/extract-emblems.mjs)
+const FROM_ESPY = {
+  frame: [0, 13, 1, 2, 14, 7, 8, 15, 16, 17, 18, 9, 4, 19, 6, 20, 21, 3, 5, 22, 23, 24, 25, 10, 11, 26, 27, 28, 12, 29, 30],
+  animal: [12, 0, 1, 13, 14, 15, 16, 2, 3, 4, 5, 6, 7, 17, 18, 19, 20, 8, 9, 10, 11],
+  plant: [0, 1, 2, 3, 6, 4, 5],
+  pattern: [0, 1, 16, 2, 3, 4, 17, 18, 5, 6, 7, 8, 19, 9, 10, 11, 12, 20, 21, 13, 14, 15],
+  etc: [0, 23, 1, 2, 24, 25, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 26, 20, 21],
+};
+// All of it is the game's own (UI/Guild.img/guildEmblem, scripts/extract-emblems.mjs) and numbered as the game lists it: frames 00-30 (ids 00001000+),
+// symbols per category from 00 (ids 00002000+ animal, 3000+ plant, 4000+ pattern, 5000+ letter, 9000+ etc).
 export const FRAMES = 31;
-export const EMBLEMS = { animal: 21, plant: 7, pattern: 22, letter: 36, etc: 26 }; // category -> how many; the game numbers them from 00
-export const COLOURS = ['black', 'white', 'peach', 'red', 'orange', 'yellow', 'light-green', 'dark-green', 'light-cyan', 'dark-cyan', 'light-blue', 'dark-blue', 'light-purple', 'dark-purple', 'olive', 'brown'];
+export const EMBLEMS = { animal: 21, plant: 7, pattern: 22, letter: 36, etc: 27 }; // category -> how many
+const HIDDEN = new Set(['etc22']); // a blank see-through square the game holds in one colour only: not offered
+export const COLOURS = ['orange', 'yellow', 'brown', 'dark-green', 'light-cyan', 'dark-blue', 'dark-purple', 'red', 'peach', 'olive', 'light-green', 'dark-cyan', 'light-blue', 'light-purple', 'white', 'black']; // the game's own order: the seven colours a player can pick, then the nine only random emblems give
 // The colour of a swatch, the main colour of the art in it (a frame and an emblem are not tinted the same, so each has its own).
 const SWATCH = {
   frame: { black: '#222222', white: '#eeeeee', peach: '#ddddaa', red: '#ff2222', orange: '#ee9944', yellow: '#eedd22', 'light-green': '#799955', 'dark-green': '#229966', 'light-cyan': '#22aacc', 'dark-cyan': '#449988', 'light-blue': '#5577aa', 'dark-blue': '#2244ff', 'light-purple': '#883388', 'dark-purple': '#7755aa', olive: '#445533', brown: '#996655' },
@@ -13,11 +24,11 @@ const SWATCH = {
 };
 // What the game only gives through Randomise and cannot be picked by hand there (it can here; it is only marked; the owner's lists, 2026-12-10; the owner counted from 1, so every number here is one less).
 // Frames are given as the ones that CAN be picked, colours too; emblems as the ones that cannot. Emblems are 'category' + number (e.g. 'animal03').
-const PICKABLE_FRAMES = [0, 2, 3, 5, 6, 11, 12, 14, 17, 18, 23, 24, 28]; // 30, the nearly empty frame (a see-through square), is randomise-only too (owner, 2026-12-10; it was on their first list)
+const PICKABLE_FRAMES = Array.from({ length: 13 }, (_, n) => n); // frames 00-12 (the owner's list, 2026-12-10, in espy.world's numbering, is exactly these in the game's); 30, the nearly empty frame (a see-through square), is randomise-only too
 const PICKABLE_COLOURS = ['orange', 'yellow', 'dark-green', 'light-cyan', 'dark-blue', 'dark-purple', 'brown'];
 export const RANDOM_ONLY = {
   frames: Array.from({ length: FRAMES }, (_, n) => n).filter(n => !PICKABLE_FRAMES.includes(n)),
-  emblems: ['animal00', ...[3, 4, 5, 6, 13, 14, 15, 16].map(n => `animal${String(n).padStart(2, '0')}`), 'plant04', 'pattern02', 'pattern06', 'pattern07', 'pattern12', 'etc01', 'etc04', 'etc05', 'etc23'],
+  emblems: [...Array.from({ length: 9 }, (_, i) => `animal${12 + i}`), 'plant06', 'pattern16', 'pattern17', 'pattern18', 'pattern19', 'pattern20', 'pattern21', 'etc23', 'etc24', 'etc25', 'etc26'], // the owner's list, translated from espy.world's numbering to the game's
   colours: COLOURS.filter(c => !PICKABLE_COLOURS.includes(c)),
 };
 
@@ -40,10 +51,15 @@ const browse = { frame: st.frame.colour, emblem: st.emblem.colour }; // the colo
 function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch {} }
 function restore() {
   try {
-    const s = JSON.parse(localStorage.getItem(KEY) ?? 'null'); if (!s) return false;
+    let s = JSON.parse(localStorage.getItem(KEY) ?? 'null');
+    if (!s) { // a look saved with espy.world's numbering
+      s = JSON.parse(localStorage.getItem(OLD_KEY) ?? 'null'); if (!s) return false;
+      if (Number.isInteger(s.frame?.n)) s.frame.n = FROM_ESPY.frame[s.frame.n] ?? -1;
+      if (Number.isInteger(s.emblem?.n) && FROM_ESPY[s.emblem.type]) s.emblem.n = FROM_ESPY[s.emblem.type][s.emblem.n] ?? -1;
+    }
     const f = s.frame, e = s.emblem;
     const okF = Number.isInteger(f?.n) && f.n >= 0 && f.n < FRAMES && COLOURS.includes(f.colour);
-    const okE = !!EMBLEMS[e?.type] && Number.isInteger(e.n) && e.n >= 0 && e.n < EMBLEMS[e.type] && COLOURS.includes(e.colour);
+    const okE = !!EMBLEMS[e?.type] && Number.isInteger(e.n) && e.n >= 0 && e.n < EMBLEMS[e.type] && !HIDDEN.has(emblemKey(e.type, e.n)) && COLOURS.includes(e.colour);
     if (!okF || !okE) return false;
     st.frame = { n: f.n, colour: f.colour }; st.emblem = { type: e.type, n: e.n, colour: e.colour };
     if (typeof s.name === 'string') st.name = s.name.slice(0, 12);
@@ -54,7 +70,7 @@ function restore() {
 // The first time the book opens: the choice saved on this device, or (the very first time) a random one, saved at once. After that the current choice is
 // always kept, so there is never a return to a default.
 let started = false;
-export function load(helpers) { h = helpers; if (started) return; started = true; if (!restore()) randomise(); }
+export function load(helpers) { h = helpers; if (started) return; started = true; if (!restore()) { randomise(); st.emblem = { type: 'etc', n: 1, colour: 'light-purple' }; st.name = 'henehoes'; save(); } } // first time: a random frame, the default symbol and name (owner, 2026-12-10)
 
 // ---------- what the book shows ----------
 export const tabs = () => [{ key: 'emblem', label: 'Symbol' }, { key: 'frame', label: 'Frame' }];
@@ -92,8 +108,10 @@ function colourBar(part) {
 
 export function renderContent(c, tab) {
   const part = tabOf(tab), toolbar = h.$('toolbar');
+  // the same notice box as the Upcoming tab's "speculative" note, above the colour selection
+  if (anyBlocked()) toolbar.append(h.el('div', { className: 'empty-note unconfirmed emb-note', role: 'note' }, h.el('span', { className: 'empty-badge', textContent: 'R', 'aria-hidden': 'true' }),
+    h.el('div', { className: 'note-main' }, h.el('p', { className: 'note-text' }, h.el('strong', { textContent: 'Colours, frames, and symbols labelled R ' }), 'are only attainable via randomly generated emblems.'))));
   toolbar.append(colourBar(part));
-  if (anyBlocked()) c.append(h.el('p', { className: 'hint emb-legend' }, h.el('i', { className: 'emb-key', 'aria-hidden': 'true' }, h.el('span', { className: 'emb-r', textContent: 'R' })), h.el('span', { textContent: 'Colours, frames, and symbols labelled R are only attainable via randomly generated emblems' })));
   if (part === 'frame') {
     c.append(h.el('h3', { className: 'group-title', textContent: `Frames · ${FRAMES}` }));
     const grid = h.el('div', { className: 'emb-grid' });
@@ -101,9 +119,9 @@ export function renderContent(c, tab) {
     return c.append(grid);
   }
   for (const [type, count] of Object.entries(EMBLEMS)) {
-    c.append(h.el('h3', { className: 'group-title', textContent: `${nameOf(type)} · ${count}` }));
+    c.append(h.el('h3', { className: 'group-title', textContent: `${nameOf(type)} · ${Array.from({ length: count }, (_, n) => n).filter(n => !HIDDEN.has(emblemKey(type, n))).length}` }));
     const grid = h.el('div', { className: 'emb-grid' });
-    for (let n = 0; n < count; n++) grid.append(tile({ src: emblemUrl(type, n, browse.emblem), label: `${nameOf(type)} ${nn(n)}`, chosen: st.emblem.type === type && st.emblem.n === n && st.emblem.colour === browse.emblem, blocked: emblemBlocked(type, n), onPick: () => { st.emblem = { type, n, colour: browse.emblem }; save(); h.refresh(); } }));
+    for (let n = 0; n < count; n++) if (!HIDDEN.has(emblemKey(type, n))) grid.append(tile({ src: emblemUrl(type, n, browse.emblem), label: `${nameOf(type)} ${nn(n)}`, chosen: st.emblem.type === type && st.emblem.n === n && st.emblem.colour === browse.emblem, blocked: emblemBlocked(type, n), onPick: () => { st.emblem = { type, n, colour: browse.emblem }; save(); h.refresh(); } }));
     c.append(grid);
   }
 }
@@ -113,7 +131,7 @@ const frameName = () => `Frame ${nn(st.frame.n)}`;
 const emblemName = () => `${nameOf(st.emblem.type)} ${nn(st.emblem.n)}`;
 // The R badge at a tile's top-right corner (R = Random): the same badge as on the colour swatches, on every tile that only Randomise gives
 // In the Selected panel (full) it reads RANDOM in full, the Character book's DATAMINE label; the small tiles of the catalogue carry just the R.
-const randomTag = (blocked, full = false) => !blocked ? null : full ? h.el('span', { className: 'badge unreleased-badge', textContent: 'RANDOM' }) : h.el('span', { className: 'emb-r', textContent: 'R', 'aria-hidden': 'true' });
+const randomTag = (blocked, full = false) => !blocked ? null : full ? h.el('span', { className: 'badge upcoming-badge', textContent: 'RANDOM' }) : h.el('span', { className: 'emb-r', textContent: 'R', 'aria-hidden': 'true' });
 export function renderPanel(c, tab) {
   const part = tabOf(tab);
   const input = h.el('input', { type: 'text', maxLength: 12, value: st.name, placeholder: 'Guild name' });
@@ -144,10 +162,9 @@ export function renderPanel(c, tab) {
 // ---------- randomise (the stage's button) ----------
 const pick = list => list[Math.floor(Math.random() * list.length)];
 export function randomise() { // anything, including what cannot be picked by hand
-  const pool = Object.entries(EMBLEMS).flatMap(([type, n]) => Array.from({ length: n }, (_, i) => ({ type, n: i })));
+  const pool = Object.entries(EMBLEMS).flatMap(([type, n]) => Array.from({ length: n }, (_, i) => ({ type, n: i })).filter(x => !HIDDEN.has(emblemKey(x.type, x.n))));
   st.frame = { n: Math.floor(Math.random() * FRAMES), colour: pick(COLOURS) };
-  st.emblem = { ...pick(pool), colour: pick(COLOURS) };
-  browse.frame = st.frame.colour; browse.emblem = st.emblem.colour;
+  st.emblem = { ...pick(pool), colour: pick(COLOURS) }; // the open tab and the colour being browsed stay as they are (like Randomise in the Character book)
   save();
 }
 

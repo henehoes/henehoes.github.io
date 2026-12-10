@@ -972,11 +972,49 @@ await page.screenshot({ path: 'tmp/ui-final.png' });
 }
 
 // ---- Housing book ----
+// Guild emblem book: every picture is the game's own (UI/Guild.img, scripts/extract-emblems.mjs), numbered as the game lists them; a look saved with espy.world's numbering (emblem-v1) is converted once
+{
+  await page.evaluate(() => { localStorage.removeItem('maple-layers:emblem-v2'); localStorage.setItem('maple-layers:emblem-v1', JSON.stringify({ frame: { n: 1, colour: 'red' }, emblem: { type: 'animal', n: 0, colour: 'black' }, name: '' })); }); // espy's frame 1 is the game's 13, its animal 0 the game's 12
+  await page.reload({ waitUntil: 'networkidle0' }); await settle();
+  await page.evaluate(() => [...document.querySelectorAll('.bk')].find(x => x.title === 'Guild Emblem book').click()); await settle(); await settle();
+  const sel = await page.$$eval('.emb-selected img', i => i.map(x => x.getAttribute('src')));
+  check('Guild emblem: a look saved with espy.world numbering opens as the game numbers it (frame 1 red -> bg13_red, animal 0 black -> animal12_black)', sel.some(x => /bg13_red\.png/.test(x)) && sel.some(x => /animal12_black\.png/.test(x)), JSON.stringify(sel));
+  const tabByTitle2 = t => page.evaluate(t => [...document.querySelectorAll('.tab')].find(x => x.title === t)?.click(), t);
+  const loaded = () => page.waitForFunction(() => [...document.querySelectorAll('#content .emb-grid .emb img')].every(i => i.complete), { timeout: 15000 }).catch(() => {}).then(() => page.$$eval('#content .emb-grid .emb img', i => ({ n: i.length, bad: i.filter(x => !(x.naturalWidth > 0)).length })));
+  await tabByTitle2('Symbol'); await settle();
+  const sy = await loaded(), syHeads = await page.$$eval('#content .group-title', h => h.map(x => x.textContent));
+  check('Guild emblem: the Symbol tab lists the game\'s 112 symbols (Animal 21, Plant 7, Pattern 22, Letter 36, Etc 26: the blank etc22 is not offered), every picture loads', sy.n === 112 && sy.bad === 0 && syHeads.join('|') === 'Animal · 21|Plant · 7|Pattern · 22|Letter · 36|Etc · 26', JSON.stringify([sy, syHeads]));
+  await tabByTitle2('Frame'); await settle();
+  const fr = await loaded();
+  check('Guild emblem: the Frame tab lists the game\'s 31 frames, every picture loads', fr.n === 31 && fr.bad === 0, JSON.stringify(fr));
+  // first time on a device: guild name henehoes, symbol etc01 in light purple (a random frame); the R legend sits above the colour selection as a plain R; patterns 16-21 are randomise-only; Randomise leaves the tab and the browsed colour alone
+  await page.evaluate(() => { localStorage.removeItem('maple-layers:emblem-v1'); localStorage.removeItem('maple-layers:emblem-v2'); });
+  await page.reload({ waitUntil: 'networkidle0' }); await settle();
+  await page.evaluate(() => [...document.querySelectorAll('.bk')].find(x => x.title === 'Guild Emblem book').click()); await settle(); await settle();
+  const first = await page.evaluate(() => ({ name: document.querySelector('.text-field input')?.value, srcs: [...document.querySelectorAll('.emb-selected img')].map(i => i.getAttribute('src')) }));
+  check('Guild emblem: the first time, the guild name is henehoes and the symbol is etc01 in light purple', first.name === 'henehoes' && first.srcs.some(x => /etc01_light-purple\.png/.test(x)), JSON.stringify(first));
+  await tabByTitle2('Symbol'); await settle();
+  const lay = await page.evaluate(() => { const t = document.getElementById('toolbar'), l = t.querySelector('.emb-note'), b = t.querySelector('.colour-bar'); return { above: !!l && !!b && !!(l.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING), upcomingBox: !!l?.classList.contains('empty-note') && l.classList.contains('unconfirmed'), text: l?.textContent, inContent: !!document.querySelector('#content .emb-note') }; });
+  check('Guild emblem: the "labelled R" notice is in the Upcoming tab\'s note box, above the colour selection', lay.above && lay.upcomingBox && !lay.inContent && /labelled R are only attainable via randomly generated emblems/.test(lay.text), JSON.stringify(lay));
+  const sizes = await page.evaluate(async () => { const imgs = [...document.querySelectorAll('#content .emb-grid .emb img')]; await Promise.all(imgs.map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; }))); return [...new Set(imgs.map(i => `${i.naturalWidth}x${i.naturalHeight}`))]; });
+  check('Guild emblem: every symbol picture is on the same 17 x 17 canvas as the frames (centred as the game draws it, never stretched)', sizes.join() === '17x17', sizes.join());
+  const violet = await page.evaluate(() => { const t = document.querySelector('#content .emb.random-only'), u = document.querySelector('.emb-note .empty-badge'); return t && u ? [getComputedStyle(t).backgroundColor, getComputedStyle(u).backgroundColor] : null; });
+  check('Guild emblem: randomise-only tiles use the Upcoming violet, not the Datamine blue', !!violet && !/^color\(srgb 0\.[0-9]+ 0\.[0-9]+ 0\.9/.test(violet[0]), JSON.stringify(violet));
+  const patR = await page.$$eval('#content .emb-grid', gs => { const g = gs[2]; return [...g.querySelectorAll('.emb')].map((b, i) => b.querySelector('.emb-r') ? i : -1).filter(i => i >= 0).join(); });
+  check('Guild emblem: Pattern symbols 16-21 are marked R (randomise-only), 0-15 are not', patR === '16,17,18,19,20,21', patR);
+  await page.evaluate(() => [...document.querySelectorAll('.swatch')][3].click()); await settle();
+  const before = await page.evaluate(() => ({ tab: document.querySelector('.tab[aria-selected="true"]')?.title, pressed: [...document.querySelectorAll('.swatch')].findIndex(b => b.getAttribute('aria-pressed') === 'true') }));
+  for (let i = 0; i < 3; i++) { await page.evaluate(() => document.querySelector('#stage-tools .tool[title^="Randomise"]')?.click()); await settle(); }
+  const after = await page.evaluate(() => ({ tab: document.querySelector('.tab[aria-selected="true"]')?.title, pressed: [...document.querySelectorAll('.swatch')].findIndex(b => b.getAttribute('aria-pressed') === 'true') }));
+  check('Guild emblem: Randomise keeps the open tab and the colour being browsed', before.tab === 'Symbol' && before.pressed === 3 && JSON.stringify(after) === JSON.stringify(before), JSON.stringify([before, after]));
+  await page.evaluate(() => [...document.querySelectorAll('.bk')].find(x => x.title === 'Character book').click()); await settle();
+  await page.evaluate(() => { localStorage.removeItem('maple-layers:emblem-v1'); localStorage.removeItem('maple-layers:emblem-v2'); });
+}
 {
   await page.evaluate(() => localStorage.removeItem('maple-layers:housing-v1'));
   const tabByTitle = title => page.evaluate(t => [...document.querySelectorAll('.tab, .bk')].find(x => x.title === t)?.click(), title);
   await tabByTitle('Housing book'); await settle(); await settle();
-  check('Housing book: the two books are tabs along the top, Housing selected', JSON.stringify(await page.$$eval('.bk', b => b.map(x => `${x.textContent}:${x.getAttribute('aria-selected')}`))) === JSON.stringify(['Character:false', 'Housing:true']));
+  check('Housing book: the three books (Character, Housing, Guild Emblem) are tabs along the top, Housing selected', JSON.stringify(await page.$$eval('.bk', b => b.map(x => `${x.textContent}:${x.getAttribute('aria-selected')}`))) === JSON.stringify(['Character:false', 'Housing:true', 'Guild Emblem:false']));
   check('Housing book: the rail offers Homes, Decor, Chests and Crafting stations', JSON.stringify(await page.$$eval('.tab', t => t.map(x => x.title))) === JSON.stringify(['Homes', 'Decor', 'Chests', 'Crafting stations']));
   check('Housing book: no pose buttons', (await page.$$('#pose-tools .tool')).length === 0);
   check('Housing book: two homes to choose from, the first selected', (await page.$$eval('.home-card', c => c.map(x => x.getAttribute('aria-pressed')))).join() === 'true,false');

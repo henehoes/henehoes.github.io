@@ -489,8 +489,8 @@ input { font: inherit; border-radius: 0; }
 .emb[aria-pressed="true"] { --c: var(--maple); background: oklch(82% .14 85 / .4); color: var(--maple-deep); }
 .emb:focus-visible, .swatch:focus-visible, .emb-selected:focus-visible { outline: 2px solid var(--maple-deep); outline-offset: 2px; }
 /* Only from Randomise: the Character book's DATAMINE colourway (blue card, blue RANDOM label at the top corner); the art itself is never faded */
-.emb-legend { display: flex; align-items: center; gap: 8px; }
-.emb-key { flex: none; position: relative; width: 14px; height: 14px; margin-right: 8px; --c: oklch(60% .1 255); background: oklch(90% .03 250 / .55); box-shadow: 0 -2px 0 0 var(--c), 0 2px 0 0 var(--c), -2px 0 0 0 var(--c), 2px 0 0 0 var(--c); margin: 0 4px; }
+.emb-note { margin: 0 3px 10px; }
+.emb-note .empty-badge { background: oklch(55% .2 305); font-size: 15px; }
 .emb-grid.colours .emb { width: 68px; }
 .emb-name { max-width: 100%; overflow-wrap: anywhere; text-align: center; font: 10px/1.15 var(--font-pixel); }
 .emb-selected-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; padding: 3px; }
@@ -509,15 +509,15 @@ input { font: inherit; border-radius: 0; }
 .colour .emb-selected[aria-pressed="true"] { --c: var(--bench-text); } /* the open tab: a darker border (both the emblem and the frame are selected) */
 .emb.random-only[aria-pressed="true"], .colour .emb.random-only[aria-pressed="true"] { --c: var(--maple); } /* a picked randomise-only tile still shows the selection border */
 
-.emb.random-only, .emb-selected.random-only { --c: oklch(60% .1 255); background: oklch(90% .03 250 / .55); } /* as .card.unreleased */
+.emb.random-only, .emb-selected.random-only { --c: oklch(60% .2 305); background: oklch(92% .04 305 / .6); } /* as .card.upcoming-card (the Upcoming violet, owner 2026-12-10) */
 .swatch.random-only { position: relative; }
-.emb-r, .swatch.random-only::after { position: absolute; top: -3px; right: -3px; z-index: 2; width: 13px; height: 13px; display: grid; place-items: center; background: oklch(52% .12 255); color: #fff; font: 9px var(--font-label); pointer-events: none; } /* R = Random: a corner badge like the white-eyes "!", but an R in the DATAMINE blue ("!" already means a warning) */
+.emb-r, .swatch.random-only::after { position: absolute; top: -3px; right: -3px; z-index: 2; width: 13px; height: 13px; display: grid; place-items: center; background: oklch(55% .2 305); color: #fff; font: 9px var(--font-label); pointer-events: none; } /* R = Random: a corner badge like the white-eyes "!", but an R in the Upcoming violet ("!" already means a warning) */
 .swatch.random-only::after { content: "R"; }
 .emb-selected { position: relative; }
-.colour .emb.random-only, .colour .emb-selected.random-only { --c: oklch(60% .1 255); background: oklch(90% .03 250 / .55); } /* exactly .card.unreleased, which is what a DATAMINE card looks like in this panel too */
+.colour .emb.random-only, .colour .emb-selected.random-only { --c: oklch(60% .2 305); background: oklch(92% .04 305 / .6); } /* exactly .card.unreleased, which is what a DATAMINE card looks like in this panel too */
 .colour .emb.random-only[aria-pressed="true"] { --c: var(--maple); }
 .colour .emb-selected.random-only[aria-pressed="true"] { --c: var(--bench-text); }
 .emb.random-only[aria-pressed="true"] { --c: var(--maple); }
 .emb-stack { position: relative; display: block; width: 51px; height: 51px; } .emb-stack img { position: absolute; left: 0; top: 0; }
 .colour .emb, .colour .emb-selected { padding-top: 15px; } /* headroom for the RANDOM label, so it never covers the art (every tile, so they stay level) */
-.colour .badge.unreleased-badge { pointer-events: none; }
+.colour .badge.unreleased-badge, .colour .badge.upcoming-badge { pointer-events: none; }
