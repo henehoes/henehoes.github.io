@@ -1,5 +1,6 @@
 import { assetUrl, loadCors } from './assets.js';
 import { passGate } from './gate.js';
+import '@fontsource/noto-sans-kr/latin-700.css'; // bold, for the guild name tag in the Guild emblem book
 import '@fontsource/noto-sans-kr/latin-500.css'; // the game's own text font (its client embeds Noto Sans KR Medium), for the text drawn on the Ink-and-Wash rings
 import '@fontsource/pixelify-sans/400.css';
 import '@fontsource/pixelify-sans/600.css';
@@ -10,6 +11,7 @@ import { adjustColour, composite } from './compose.js';
 import { LEGACY_IDS } from './legacy-ids.js';
 import { drawNameTag, drawPlainTag, loadFont } from './ring.js';
 import * as housing from './housing.js';
+import * as emblem from './emblem.js';
 import { fetchRank, lookFromRank } from './classicrank.js';
 
 // Vercel Web Analytics (page views only). Only in the production build: during development and tests it would load a debug script
@@ -190,8 +192,8 @@ function readWorking() { try { return JSON.parse(localStorage.getItem(WORK_KEY))
 let gender = 'all'; // which styles the Face and Hair tabs list: 'all' (the default), 'male' or 'female'
 let state = fresh();
 let activeTab = 'past'; // the page opens on the Released tab (on the box coming next, else its newest box: see openBox)
-let mode = 'character'; // which book is open: 'character' (the dress-up catalogue) or 'housing' (src/housing.js)
-const lastTab = { character: 'past', housing: 'homes' }; // the tab each book was on when it was left
+let mode = 'character'; // which book is open: 'character' (the dress-up catalogue), 'housing' (src/housing.js) or 'emblem' (the guild emblem creator, src/emblem.js)
+const lastTab = { character: 'past', housing: 'homes', emblem: 'emblem' }; // the tab each book was on when it was left
 let source = 'released'; // Face/Hair lists: 'released' (in the game now), 'rotation' (what the Mystery Style Coupon gives right now) or 'datamine' (everything found in the game files, released or not)
 const forGender = s => gender === 'all' || s.gender === 'both' || s.gender === gender; // 'both': collab styles listed for both genders
 const regular = slot => catalog.wearables[slot].items.filter(i => !i.upcoming && i.released !== false); // a slot's released items: possible upcoming and datamined ones are left out
@@ -441,6 +443,7 @@ let renderToken = 0, frameKey = '', frameBox = null; // frameBox: the frame work
 const PREVIEW_PAD = 256; // room around the preview's scene for a weapon effect, which is drawn whole even past the stage's edges
 async function renderPreview() {
   if (mode === 'housing') return housing.renderStage();
+  if (mode === 'emblem') return emblem.renderStage();
   poseButtons(); // the motions the worn weapon has
   keepWorking();
   const token = ++renderToken;
@@ -540,6 +543,18 @@ function renderTabs() {
   const scrolled = tabs.scrollLeft; // on a phone the tabs scroll sideways: rebuilding them must not send the strip back to the start
   const needsFix = new Set([...WEAR_ORDER.filter(s => catalog.wearables[s]?.placeholders?.length), ...['face', 'hair'].filter(k => catalog.placeholders[k].some(p => p.released !== false))]); // datamine placeholders are expected, so only released ones are flagged
   tabs.replaceChildren();
+  if (mode === 'emblem') {
+    for (const tb of emblem.tabs()) {
+      const b = el('button', { className: 'tab character', type: 'button', role: 'tab' }, el('span', { className: 'tab-name', textContent: tb.label }));
+      b.setAttribute('aria-selected', String(activeTab === tb.key)); b.title = tb.label;
+      b.onclick = () => goEmblemTab(tb.key);
+      tabs.append(b);
+    }
+    tabs.scrollLeft = scrolled;
+    $('chapter').textContent = emblem.chapterTitle(activeTab);
+    fitRail();
+    return;
+  }
   if (mode === 'housing') {
     for (const tb of housing.tabs()) {
       const b = el('button', { className: `tab ${tb.key === 'homes' ? 'character' : 'wearable'}`, type: 'button', role: 'tab' }, el('span', { className: 'tab-name', textContent: tb.label }));
@@ -586,6 +601,7 @@ function renderFilters() {
   const box = $('filters');
   box.replaceChildren();
   $('source').replaceChildren();
+  if (mode === 'emblem') return; // the emblems are few and unnamed: no search
   if (activeTab === 'past' || activeTab === 'upcoming' || activeTab === 'looks' || activeTab === 'about') return; // browsed by category, box or date, so no search bar
   const everything = activeTab === 'search';
   const input = el('input', { type: 'search', className: 'search-input', placeholder: everything ? 'Search everything…' : 'Search entries…', value: search, autocomplete: 'off', spellcheck: false });
@@ -866,12 +882,13 @@ function availability(target) {
 }
 function renderColour() {
   renderColourPanel();
-  const c = $('colour'), target = mode === 'housing' ? null : equipped().find(e => e.key === configTarget)?.key, avail = target && !/^pet/.test(target) && availability(target);
+  const c = $('colour'), target = mode !== 'character' ? null : equipped().find(e => e.key === configTarget)?.key, avail = target && !/^pet/.test(target) && availability(target);
   if (avail) c.append(panelSection('Availability', avail));
 }
 function renderColourPanel() {
   const c = $('colour');
   c.replaceChildren();
+  if (mode === 'emblem') return emblem.renderPanel(c, activeTab);
   if (mode === 'housing') return housing.renderPanel(c, () => { renderTabs(); renderColour(); housing.draw(); });
   const list = equipped();
   if (!list.some(e => e.key === configTarget)) configTarget = list[0]?.key ?? null;
@@ -932,6 +949,7 @@ function renderContent(keepScroll = false) {
   if (held) c.style.minHeight = held + 'px';
   c.replaceChildren();
   $('toolbar').replaceChildren();
+  if (mode === 'emblem') { emblem.renderContent(c, activeTab); c.scrollTop = keepScroll ? top : 0; c.style.minHeight = ''; return; }
   if (mode === 'housing') { housing.renderContent(c, activeTab, matches, () => afterChangeKeep(true)); c.scrollTop = keepScroll ? top : 0; c.style.minHeight = ''; return; }
   if (activeTab === 'search') renderSearch(c);
   else if (activeTab === 'looks') renderLooks(c);
@@ -1114,7 +1132,7 @@ function paintSaleDot(dot, state) {
 }
 function tickEnds() {
   clearTimeout(tickTimer); tickAt = Infinity; // set again below from what is on the page now, so an old wake-up can never block a new one
-  if (mode === 'housing') return;
+  if (mode !== 'character') return;
   let redraw = false;
   for (const line of document.querySelectorAll('.ends-line[data-ends], .ends-line[data-ended], .ends-line[data-starts]')) { // not the Availability line in the Equipped panel, which is drawn once
     const day = !!line.dataset.day, text = line.querySelector('span');
@@ -1705,7 +1723,7 @@ function poseSvg(rows) {
 function poseButtons() {
   const box = $('pose-tools');
   if (!box) return;
-  if (mode === 'housing') return box.replaceChildren();
+  if (mode !== 'character') return box.replaceChildren();
   const button = ([name, label]) => {
     const b = el('button', { className: 'tool pose', type: 'button', title: label });
     b.setAttribute('aria-label', label); b.dataset.pose = name; b.dataset.label = label;
@@ -1812,7 +1830,9 @@ function stageTools() {
     b.onclick = onClick;
     return b;
   };
-  $('stage-tools').replaceChildren(...(mode === 'housing' ? [
+  $('stage-tools').replaceChildren(...(mode === 'emblem' ? [
+    make('random', 'Randomise the symbol and frame, colours included', () => { emblem.randomise(); afterChangeKeep(true); })]
+  : mode === 'housing' ? [
     make('trash', 'Clear all furniture from this home', () => { housing.clearAll(); afterChangeKeep(true); })]
   : [
     make('import', 'Import a character from ClassicRank', toggleImport),
@@ -1825,7 +1845,7 @@ function stageTools() {
 
 // The two books, as tabs along the top of the page: dressing up a character, and decorating a home.
 function renderBooks() {
-  $('books').replaceChildren(...[['character', 'Character'], ['housing', 'Housing']].map(([m, label]) => {
+  $('books').replaceChildren(...[['character', 'Character'], ['housing', 'Housing'], ['emblem', 'Guild emblem']].map(([m, label]) => {
     const b = el('button', { className: 'bk', type: 'button', role: 'tab', textContent: label });
     b.setAttribute('aria-selected', String(mode === m)); b.title = `${label} book`;
     b.onclick = () => setMode(m);
@@ -1833,19 +1853,25 @@ function renderBooks() {
   }));
 }
 
-// Opens the Character or Housing book. The Housing data is fetched the first time.
+// The Guild emblem book's own tabs (Symbol, Frame): opening one redraws the list, the Selected panel and the title.
+function goEmblemTab(key) { activeTab = key; lastTab.emblem = key; search = ''; note(''); renderTabs(); renderFilters(); renderContent(); renderColour(); }
+
+// Opens the Character, Housing or Guild emblem book. The Housing data is fetched the first time.
 async function setMode(m) {
   if (m === mode) return;
   if (m === 'housing') {
     try { await housing.load({ el, $, iconBox, flash, refresh: () => { renderTabs(); renderContent(true); renderColour(); } }); }
     catch { flash('Could not load the housing data'); return; }
   }
+  if (m === 'emblem') emblem.load({ el, $, panelHeading, panelSection, flash, icon: name => ICONS[name], refresh: () => afterChangeKeep(true), goTab: goEmblemTab, backdrop: () => !!backdrop, drawBackdrop, centreX: CENTRE_X, footEdge: FOOT_EDGE });
   stopPose(); closeImport();
   lastTab[mode] = activeTab; mode = m; activeTab = lastTab[m]; search = ''; note('');
   document.querySelector('.app').classList.toggle('housing', m === 'housing');
   renderBooks();
-  $('preview').style.display = m === 'housing' ? 'none' : '';
+  $('preview').style.display = m === 'character' ? '' : 'none';
+  $('stage').classList.toggle('emblem', m === 'emblem'); // a shorter stage for the guild tag
   if (m === 'housing') housing.showStage(); else housing.hideStage();
+  if (m === 'emblem') emblem.renderStage(); else emblem.hideStage();
   stageTools();
   afterChangeKeep(false);
 }
