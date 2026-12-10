@@ -544,8 +544,8 @@ function renderTabs() {
   const needsFix = new Set([...WEAR_ORDER.filter(s => catalog.wearables[s]?.placeholders?.length), ...['face', 'hair'].filter(k => catalog.placeholders[k].some(p => p.released !== false))]); // datamine placeholders are expected, so only released ones are flagged
   tabs.replaceChildren();
   if (mode === 'emblem') {
-    for (const tb of emblem.tabs()) {
-      const b = el('button', { className: 'tab character', type: 'button', role: 'tab' }, el('span', { className: 'tab-name', textContent: tb.label }));
+    for (const [i, tb] of emblem.tabs().entries()) {
+      const b = el('button', { className: i === 0 ? 'tab wearable first' : 'tab wearable', type: 'button', role: 'tab' }, el('span', { className: 'tab-name', textContent: tb.label }));
       b.setAttribute('aria-selected', String(activeTab === tb.key)); b.title = tb.label;
       b.onclick = () => goEmblemTab(tb.key);
       tabs.append(b);
@@ -1845,7 +1845,7 @@ function stageTools() {
 
 // The two books, as tabs along the top of the page: dressing up a character, and decorating a home.
 function renderBooks() {
-  $('books').replaceChildren(...[['character', 'Character'], ['housing', 'Housing'], ['emblem', 'Guild emblem']].map(([m, label]) => {
+  $('books').replaceChildren(...[['character', 'Character'], ['housing', 'Housing'], ['emblem', 'Guild Emblem']].map(([m, label]) => {
     const b = el('button', { className: 'bk', type: 'button', role: 'tab', textContent: label });
     b.setAttribute('aria-selected', String(mode === m)); b.title = `${label} book`;
     b.onclick = () => setMode(m);
