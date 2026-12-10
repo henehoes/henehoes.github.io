@@ -926,9 +926,13 @@ function renderColourPanel() {
 function renderContent(keepScroll = false) {
   const c = $('content');
   const top = c.scrollTop;
+  // On a phone the whole page scrolls, not #content. The Released tab measures its pills while the list is half built, which shrinks the page and makes the
+  // browser throw the scroll position to the top; so the list keeps its old height until it is drawn again (owner, 2026-12-10).
+  const held = keepScroll ? c.offsetHeight : 0;
+  if (held) c.style.minHeight = held + 'px';
   c.replaceChildren();
   $('toolbar').replaceChildren();
-  if (mode === 'housing') { housing.renderContent(c, activeTab, matches, () => afterChangeKeep(true)); c.scrollTop = keepScroll ? top : 0; return; }
+  if (mode === 'housing') { housing.renderContent(c, activeTab, matches, () => afterChangeKeep(true)); c.scrollTop = keepScroll ? top : 0; c.style.minHeight = ''; return; }
   if (activeTab === 'search') renderSearch(c);
   else if (activeTab === 'looks') renderLooks(c);
   else if (activeTab === 'body') renderBody(c)
@@ -940,6 +944,7 @@ function renderContent(keepScroll = false) {
   else renderWearable(c, activeTab);
   if (activeTab !== 'search' && search && !c.querySelector('.card')) c.append(el('p', { className: 'empty', textContent: 'No entries match. Try another word.' }));
   c.scrollTop = keepScroll ? top : 0;
+  c.style.minHeight = '';
 }
 
 // Colour options above the Face/Hair catalogue: picking one redraws every card in that colour. It does not touch
@@ -1236,7 +1241,7 @@ let datamineVersion = null; // the version open in the Datamine category (catalo
 const versionDate = (iso, month = 'long') => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month, year: 'numeric', timeZone: 'UTC' }); // '18 November 2026'
 const pillLabel = b => b.pill && b.dates ? `${b.dates} · ${b.pill}` : (b.dates ?? b.pill); // date first, then the name where there is one
 const allBoxes = () => catalog.boxes.flatMap(g => g.boxes);
-const latestBox = () => allBoxes().find(b => b.latest) ?? releaseOrder(catalog.boxes[0].boxes)[0]; // the newest box
+const latestBox = () => allBoxes().filter(b => !isUpcoming(b)).sort((a, b) => startMs(b) - startMs(a))[0] ?? allBoxes().find(b => b.latest) ?? releaseOrder(catalog.boxes[0].boxes)[0]; // the newest box to have started, across crates and styles (owner, 2026-12-10)
 // The Released tab opens on the box coming next (the soonest start), or on the newest box when none is coming (owner, 2026-12-09: open on the upcoming one).
 const openBox = () => allBoxes().filter(isUpcoming).sort((a, b) => startMs(a) - startMs(b))[0] ?? latestBox();
 const groupOf = box => catalog.boxes.find(g => g.boxes.some(x => x.id === box.id));
