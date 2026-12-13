@@ -1,5 +1,5 @@
 {
- "_comment": "Items the game files marked dyeable that are in no box yet (the Upcoming tab, henehoes pro only), by the version whose update newly marked them. Every other unreleased item the game marks dyeable is v.1.0.0. v.2.1.0: newly marked dyeable by the Dec 9 2026 update (mostly Maplemas items; compared with the files before it). v.2.0.0: newly marked dyeable by the Nov 18 2026 update (compared with the files before it) and in no known box (data/boxes.json). A hint only, not a release schedule: Nexon no longer flags items ahead of launch. Remove an id once its item is in a box and released.",
+ "_comment": "Items the game files marked dyeable that are in no box yet (the Upcoming tab, henehoes pro only), by the version whose update newly marked them. Every other unreleased item the game marks dyeable is v.1.0.0. v.3.0.0: newly marked dyeable by the Dec 9 2026 update (mostly Maplemas items; compared with the files before it). v.2.0.0: newly marked dyeable by the Nov 18 2026 update (compared with the files before it) and in no known box (data/boxes.json). A hint only, not a release schedule: Nexon no longer flags items ahead of launch. Remove an id once its item is in a box and released. Snowflake Shield (1097001) was added on 2026-12-13 with the new Shield tab: the Shield folder was not scanned before, so its date is a guess (put with v.3.0.0, like its set mate Blizzard Stick 1702198).",
  "baseline": "v.1.0.0",
  "versions": {
   "v.2.0.0": [
@@ -9,7 +9,7 @@
    1077076,
    1087024
   ],
-  "v.2.1.0": [
+  "v.3.0.0": [
    1007034,
    1007057,
    1007067,
@@ -137,6 +137,7 @@
    1087048,
    1087051,
    1087083,
+   1097001,
    1107003,
    1107027,
    1107029,

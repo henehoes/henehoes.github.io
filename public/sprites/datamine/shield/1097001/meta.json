@@ -1,0 +1,32 @@
+{
+ "id": 1097001,
+ "name": "Snowflake Shield",
+ "source": "game files",
+ "kind": "wearable",
+ "vslots": [
+  "Si"
+ ],
+ "islots": [
+  "Si"
+ ],
+ "parts": [
+  {
+   "key": "shield",
+   "w": 40,
+   "h": 43,
+   "origin": {
+    "x": 9,
+    "y": 6,
+    "isEmpty": false
+   },
+   "maps": {
+    "navel": {
+     "x": 18,
+     "y": 11,
+     "isEmpty": false
+    }
+   },
+   "position": "shieldBelowBody"
+  }
+ ]
+}

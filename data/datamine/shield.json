@@ -1,0 +1,9 @@
+{
+ "_comment": "Cash shield items in the game files that are not in the catalogue (not released). Written by scripts/extract-datamine.mjs.",
+ "items": [
+  {
+   "id": 1097001,
+   "name": "Snowflake Shield"
+  }
+ ]
+}

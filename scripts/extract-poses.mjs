@@ -27,7 +27,7 @@ const MOTIONS = {
 };
 const ACTIONS = [...Object.values(MOTIONS).flatMap(m => [...m.acts, ...m.fallback ?? []]), 'stand2', 'ladder'];
 const SKIN_TONES = readCatalog().skins.map(s => s.tone); // every skin the app shows: a new one must be in lib-skins.mjs GAME_TONE, or this stops
-const FOLDERS = { 100: 'Cap', 101: 'Accessory', 102: 'Accessory', 103: 'Accessory', 104: 'Coat', 105: 'Longcoat', 106: 'Pants', 107: 'Shoes', 108: 'Glove', 110: 'Cape', 170: 'Weapon' };
+const FOLDERS = { 100: 'Cap', 101: 'Accessory', 102: 'Accessory', 103: 'Accessory', 104: 'Coat', 105: 'Longcoat', 106: 'Pants', 107: 'Shoes', 108: 'Glove', 109: 'Shield', 110: 'Cape', 170: 'Weapon' };
 const POINT_ORDER = ['brow', 'hand', 'handMove', 'navel', 'neck'];
 
 const read = f => JSON.parse(readFileSync(f, 'utf8'));

@@ -8,7 +8,7 @@ const check = (name, ok, detail = '') => { if (!ok) failed++; console.log(`${ok 
 
 const standard = JSON.parse(readFileSync('public/catalog.json', 'utf8')); // what the Vercel site has
 const full = readCatalog(); // what the test site has (datamine merged)
-const WEAR = ['cap', 'faceAcc', 'eyeAcc', 'earrings', 'longcoat', 'coat', 'pants', 'glove', 'shoes', 'cape', 'weapon', 'nameTag', 'chatBalloon'];
+const WEAR = ['cap', 'faceAcc', 'eyeAcc', 'earrings', 'longcoat', 'coat', 'pants', 'glove', 'shoes', 'cape', 'weapon', 'shield', 'nameTag', 'chatBalloon'];
 const blank = () => ({ text: { name: 'henehoe' }, sex: 'male', skin: 0, face: { style: null, colour: 0 }, hair: { style: null, colour: 0 }, pet: { id: null, equip: null }, wear: Object.fromEntries(WEAR.map(k => [k, { item: null, h: 0, c: 0, b: 0, two: false }])) });
 const usable = cat => i => i.released !== false || cat === full;
 const run = (data, cat = standard) => lookFromRank(data, cat, blank(), usable(cat));
@@ -59,7 +59,7 @@ if (undyeable) {
 
 // what cannot be matched
 r = run({ name: 'Sample', look: { skin: 2999, face: 1, hair: 2, gender: 0 }, cash: { shield: { id: 1092002, name: 'Pan Lid' }, hat: { id: 1, name: 'Nothing' } } });
-check('missing: an unknown skin, face, hair, shield and item are each listed, and the import does not stop', r.missing.join('|') === 'Skin 2999|Face 1|Hair 2|Pan Lid (shield)|Nothing', r.missing.join('|'));
+check('missing: an unknown skin, face, hair, shield and item are each listed, and the import does not stop', r.missing.join('|') === 'Skin 2999|Face 1|Hair 2|Pan Lid|Nothing', r.missing.join('|'));
 check('look: a character with no look data leaves a blank body (male, no face, no hair)', (r = run({ name: 'Sample', look: null, cash: {} })).state.face.style === null && r.state.hair.style === null && r.state.sex === 'male' && r.gender === 'all');
 const top = standard.wearables.coat.items[0], bottom = standard.wearables.pants.items[0], overall = standard.wearables.longcoat.items[0];
 r = run({ name: 'Sample', look: {}, cash: { top: { id: top.classicId }, bottom: { id: bottom.classicId }, overall: { id: overall.classicId } } });

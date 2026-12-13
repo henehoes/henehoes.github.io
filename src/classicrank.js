@@ -1,8 +1,8 @@
 // Import a character from ClassicRank: fetch it through our own function (api/classicrank.js, which holds the key) and turn it into a look.
 // `lookFromRank` is pure (the catalogue and a blank state go in, a state and a list of what could not be matched come out), so scripts/import-check.mjs tests it.
 
-// ClassicRank's Cash Shop slot names -> ours. It has a shield slot; the app has no shield, and ClassicRank does not carry name tag or chat rings.
-export const SLOT_OF = { hat: 'cap', face_acc: 'faceAcc', eye_acc: 'eyeAcc', earrings: 'earrings', top: 'coat', bottom: 'pants', overall: 'longcoat', shoes: 'shoes', gloves: 'glove', cape: 'cape', weapon: 'weapon' };
+// ClassicRank's Cash Shop slot names -> ours. The shield slot is the app's Shield tab; ClassicRank does not carry name tag or chat rings.
+export const SLOT_OF = { hat: 'cap', face_acc: 'faceAcc', eye_acc: 'eyeAcc', earrings: 'earrings', top: 'coat', bottom: 'pants', overall: 'longcoat', shoes: 'shoes', gloves: 'glove', cape: 'cape', weapon: 'weapon', shield: 'shield' };
 // ClassicRank sends the game's skin id, 2000 + N for the game's Character/0000200N.img. Our tones are numbered differently from the game's
 // (scripts/lib-skins.mjs GAME_TONE, compared pixel for pixel): the game's 5 is our 9 (Ghostly), 6 our 10 (Fair, shown as Pink), 7 our 12 (Alabaster), 8 our 11 (Clay, shown as Warm), 9 our 5 (Green).
 const SKIN_BASE = 2000, TONE_OF_GAME_SKIN = { 0: 0, 1: 1, 2: 2, 3: 3, 4: 4, 5: 9, 6: 10, 7: 12, 8: 11, 9: 5 };

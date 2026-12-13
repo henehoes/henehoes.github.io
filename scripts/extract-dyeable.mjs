@@ -9,7 +9,7 @@
 import { writeFileSync, readdirSync } from 'node:fs';
 import { openWz, image, at, str, num, DATA } from './lib-wz.mjs';
 
-const FOLDERS = ['Cap', 'Coat', 'Longcoat', 'Pants', 'Shoes', 'Glove', 'Cape', 'Weapon', 'Accessory'];
+const FOLDERS = ['Cap', 'Coat', 'Longcoat', 'Pants', 'Shoes', 'Glove', 'Cape', 'Weapon', 'Accessory', 'Shield'];
 const eqp = image('String', 'Eqp.img');
 const fix = n => n?.replace(/�/g, 'ü'); // the game's own strings have a damaged ü (see extract-wearables.mjs)
 const known = [], dyeable = [], items = [];

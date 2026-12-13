@@ -8,7 +8,7 @@ export function readCatalog() {
 }
 export function mergeDatamine(catalog, extra) {
   for (const [slot, items] of Object.entries(extra.wearables)) {
-    const g = (catalog.wearables[slot] ??= { label: slot, items: [] });
+    const g = (catalog.wearables[slot] ??= { label: extra.labels?.[slot] ?? slot, items: [] });
     g.items = [...g.items, ...items].sort((a, b) => a.id - b.id);
   }
   return catalog;

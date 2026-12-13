@@ -2,7 +2,7 @@
  "_comment": "What each game version (client update) added to the game files, newest first, for the Releases tab's Datamine category and the DATAMINE · NEW label (the label goes on the newest version's items only, while they are unreleased). `released` is the version's release date. `wearables`: Classic ids of clothing, weapons and rings; `pets`: pet and pet equipment ids; `styles`: Classic ids of faces and hairs. v.2.0.0 (the Nov 18 2026 update, scraped 19/11/2026): its 12 faces and hairs are the styles the files hold that the app had never listed, added at the owner's call (it cannot be told whether they are new in this patch; the male Intelligent Eyes, 20038, is included: only the female one, 21034, is released). Moon and Sun Cape (1107026) is listed although it is released now (Nov 18 crate): it shows without a label. After the next scrape: node scripts/save-baseline.mjs --diff, then add a version above this one.",
  "versions": [
   {
-   "name": "v.2.1.0",
+   "name": "v.3.0.0",
    "released": "2026-12-09",
    "wearables": [
     1107027,

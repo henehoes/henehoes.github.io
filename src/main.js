@@ -34,7 +34,7 @@ const SHOW_UPCOMING = false;
 const SHOW_DATAMINE_WEARABLES = import.meta.env.VITE_DATAMINE === '1';
 const datamineOn = () => SHOW_DATAMINE_WEARABLES; // datamined clothing in Search and in saved looks (the datamine views are open to everyone: the question lock was removed)
 const DISABLED_SLOTS = new Set(); // a slot named here is hidden everywhere (the code and data stay); empty now that the rings are rebuilt from the game files
-const WEAR_ORDER = ['cap', 'faceAcc', 'eyeAcc', 'earrings', 'longcoat', 'coat', 'pants', 'glove', 'shoes', 'cape', 'weapon', 'nameTag', 'chatBalloon'];
+const WEAR_ORDER = ['cap', 'faceAcc', 'eyeAcc', 'earrings', 'longcoat', 'coat', 'pants', 'glove', 'shoes', 'cape', 'weapon', 'shield', 'nameTag', 'chatBalloon'];
 
 // Sharpness: every sprite pixel is drawn as a whole number of DEVICE pixels, so on-screen pixels are all the same
 // size. On a 2x display that allows scales such as 1.5x or 2.5x in CSS pixels.
@@ -155,7 +155,7 @@ function unpack(d) {
     for (const k of WEAR_ORDER) {
       if (DISABLED_SLOTS.has(k)) continue; // a ring saved before they were switched off is not brought back
       const w0 = d.wear?.[k], w = w0 && { ...w0, item: LEGACY_IDS[w0.item] ?? w0.item }; // a look saved with an old id keeps its clothes
-      if (w && (w.item == null || catalog.wearables[k]?.items.some(i => i.id === w.item && (i.released !== false || datamineOn())))) s.wear[k] = { item: w.item, two: !!w.two, h: clamp(Math.round(+w.h || 0), 0, 359), c: clamp(Math.round(+w.c || 0), -99, 99), b: clamp(Math.round(+w.b || 0), -99, 99) };
+      if (w && (w.item == null || catalog.wearables[k]?.items.some(i => i.id === w.item && (i.released !== false || datamineOn())))) s.wear[k] = { item: w.item, fx: w.fx !== false, two: !!w.two, h: clamp(Math.round(+w.h || 0), 0, 359), c: clamp(Math.round(+w.c || 0), -99, 99), b: clamp(Math.round(+w.b || 0), -99, 99) };
     }
     // The pet and its equipment, when they are still in the catalogue.
     const pets = catalog.pets, pet = pets?.pets.find(p => p.id === d.pet?.id);
@@ -290,7 +290,7 @@ async function buildLayers(sel, view = null) {
     ...base.map((it, n) => ({ owner: `base${n}`, codes: it.vslots ?? [] }))];
   const add = (parts, h = 0, c = 0, b = 0, owner = 'body') => {
     const covered = new Set(covering.filter(e => e.owner !== owner).flatMap(e => e.codes));
-    for (const p of parts.filter(p => !covered.has(p.hiddenBy) && (!p.tones || (!sel.noShade && p.tones.includes(sel.skin))))) jobs.push(tinted(p.file, h, c, b).then(img => ({ img, x: OX + p.x, y: OY + p.y, z: p.z }))); // an item effect part (fx: Tania Cloak's wings) is dyed with the item, as in the game
+    for (const p of parts.filter(p => !(p.fx && sel.wear[owner]?.fx === false) && !covered.has(p.hiddenBy) && (!p.tones || (!sel.noShade && p.tones.includes(sel.skin))))) jobs.push(tinted(p.file, h, c, b).then(img => ({ img, x: OX + p.x, y: OY + p.y, z: p.z }))); // an item effect part (fx: Tania Cloak's wings) is dyed with the item, as in the game
   };
   // A weapon with no standing pose (Orange Toy Hammer) puts the whole body in the two-handed pose.
   const twoHanded = isTwoHanded(sel);
@@ -523,7 +523,7 @@ const note = text => { $('ph-note').textContent = text; };
 // The ♥ About tab is hidden while its wording is being finalised; open the site with ?about to preview it.
 const SHOW_ABOUT = new URLSearchParams(location.search).has('about');
 const TAB_NAMES = { about: '♥', looks: 'Look Book', search: 'All', faceAcc: 'Face Acc.', eyeAcc: 'Eye Deco', longcoat: 'Overall', nameTag: 'Name Ring', chatBalloon: 'Chat Ring', upcoming: 'Upcoming', past: 'Releases' };
-const CHAPTER_TITLES = { about: 'About henehoes ♥', pet: 'Pets', looks: 'Look Book', past: 'Released Crates & Styles', upcoming: 'Possible Upcoming Crates', search: 'Search Everything', body: 'Body', face: 'Faces', hair: 'Hairstyles', cap: 'Hats', faceAcc: 'Face Accessories', eyeAcc: 'Eye Decorations', earrings: 'Earrings', longcoat: 'Overalls', coat: 'Tops', pants: 'Bottoms', glove: 'Gloves', shoes: 'Shoes', cape: 'Capes', weapon: 'Weapons', nameTag: 'Name Rings', chatBalloon: 'Chat Rings' };
+const CHAPTER_TITLES = { about: 'About henehoes ♥', pet: 'Pets', looks: 'Look Book', past: 'Released Crates & Styles', upcoming: 'Possible Upcoming Crates', search: 'Search Everything', body: 'Body', face: 'Faces', hair: 'Hairstyles', cap: 'Hats', faceAcc: 'Face Accessories', eyeAcc: 'Eye Decorations', earrings: 'Earrings', longcoat: 'Overalls', coat: 'Tops', pants: 'Bottoms', glove: 'Gloves', shoes: 'Shoes', cape: 'Capes', weapon: 'Weapons', shield: 'Shields', nameTag: 'Name Rings', chatBalloon: 'Chat Rings' };
 
 // The category rail fits the book: when its tabs would run past the bottom (a short screen, or more tabs), they shrink together (their
 // height, gaps and text) until every one is visible, down to a floor. Tall screens keep the normal size. The sprites and cards are not touched.
@@ -885,6 +885,17 @@ function renderColour() {
   const c = $('colour'), target = mode !== 'character' ? null : equipped().find(e => e.key === configTarget)?.key, avail = target && !/^pet/.test(target) && availability(target);
   if (avail) c.append(panelSection('Availability', avail));
 }
+// The special-effects switch of a worn item: On shows its effect picture (the default), Off hides it. The effect is its own layer (`fx`), not the item's art.
+function effectSwitch(w) {
+  const row = el('div', { className: 'fx-row', role: 'radiogroup', 'aria-label': 'Special effects' });
+  for (const [on, text] of [[true, 'On'], [false, 'Off']]) {
+    const b = el('button', { className: 'small-btn', type: 'button', role: 'radio', textContent: text, title: on ? 'Show the special effect' : 'Hide the special effect' });
+    b.setAttribute('aria-pressed', String((w.fx !== false) === on)); b.setAttribute('aria-checked', String((w.fx !== false) === on));
+    b.onclick = () => { w.fx = on; renderColour(); renderPreview(); };
+    row.append(b);
+  }
+  return row;
+}
 function renderColourPanel() {
   const c = $('colour');
   c.replaceChildren();
@@ -916,11 +927,13 @@ function renderColourPanel() {
     const fx = worn?.effect, editable = configTarget === 'nameTag' && !!(fx?.tag || fx?.plain);
     return c.append(heading, ...(editable ? [textFields()] : []), el('p', { className: 'hint', textContent: editable ? 'This ring has no colour settings. Type the name it shows.' : 'This ring has no colour settings: it is shown as it looks in the game (its text cannot be changed).' }));
   }
+  // Items with a special effect (Silent Sea of Clouds, Tania Cloak: pictures that are not part of the item itself) get an On | Off switch for it.
+  const effects = worn?.parts?.some(p => p.fx) ? [section('Special effects', effectSwitch(w))] : [];
   // A weapon also says which weapon types it goes over (the game's own description).
   const types = worn?.worksWith?.[0] === 'weapon' ? ['any weapon'] : worn?.worksWith ?? [];
   const worksWith = isWeapon && types.length ? [section('Works with', el('div', { className: 'chips' }, ...types.map(t => el('span', { className: 'chip', textContent: t[0].toUpperCase() + t.slice(1) }))))] : [];
   // The game does not let you dye some items (no dye flag in its files): no sliders, just a note.
-  if (worn?.dyeable === false) { const hint = el('p', { className: 'hint', textContent: "This item can't be dyed in the game." }); return c.append(heading, hint, ...worksWith); }
+  if (worn?.dyeable === false) { const hint = el('p', { className: 'hint', textContent: "This item can't be dyed in the game." }); return c.append(heading, hint, ...effects, ...worksWith); }
   // The game's own numbers, all starting at 0 (the item's own colours): Tone 0 to 359, Chroma and Brightness -99 to +99.
   const signed = v => `${v > 0 ? '+' : ''}${v}`;
   const slider = (label, key, min, max) => sliderRow(label, min, max, 1, w[key], signed, v => { w[key] = v; syncDyed(); renderPreview(); });
@@ -936,7 +949,7 @@ function renderColourPanel() {
   };
   const buttons = el('div', { className: 'btn-row' }, random, reset);
   // The dye sits right under the item's name, unlabelled (a weapon then has its Works with section).
-  c.append(heading, sliders, buttons, ...worksWith);
+  c.append(heading, sliders, buttons, ...effects, ...worksWith);
 }
 
 // keepScroll: redraw in place (after a selection or colour change) instead of jumping back to the top of the list.
@@ -1551,6 +1564,7 @@ function textFields() {
 // Equipping an overall removes the top and bottom, and the reverse, as in the game.
 function select(slot, id) {
   state.wear[slot].item = state.wear[slot].item === id ? null : id; // clicking the worn item takes it off
+  state.wear[slot].fx = true; // a newly worn item has its special effect on
   if (state.wear[slot].item != null) configTarget = slot;
   if (slot === 'longcoat' && state.wear[slot].item != null) { state.wear.coat.item = null; state.wear.pants.item = null; }
   if ((slot === 'coat' || slot === 'pants') && state.wear[slot].item != null) state.wear.longcoat.item = null;
@@ -1810,7 +1824,7 @@ function toggleImport() {
 const isNaked = () => state.face.style == null && state.hair.style == null && !state.pet.id && WEAR_ORDER.every(k => state.wear[k].item == null);
 // Two stage buttons show a state. Import is pressed (as the pose buttons are) while its panel is open. Save is filled when the look on the stage is the
 // saved look it started from (the one last loaded from the Look Book or saved into it, still in the book, with nothing changed since).
-const lookKey = st => JSON.stringify([st.sex, st.skin, st.text.name, catalog.face[st.face.style]?.key ?? null, st.face.colour, catalog.hair[st.hair.style]?.key ?? null, st.hair.colour, st.pet.id, st.pet.equip, WEAR_ORDER.map(k => [st.wear[k].item, st.wear[k].h, st.wear[k].c, st.wear[k].b])]);
+const lookKey = st => JSON.stringify([st.sex, st.skin, st.text.name, catalog.face[st.face.style]?.key ?? null, st.face.colour, catalog.hair[st.hair.style]?.key ?? null, st.hair.colour, st.pet.id, st.pet.equip, WEAR_ORDER.map(k => [st.wear[k].item, st.wear[k].h, st.wear[k].c, st.wear[k].b, st.wear[k].fx === false])]);
 function lookIsSaved() {
   if (!baseline || !readLooks().some(l => l.id === baseline.id)) return false;
   const was = unpack(baseline.look)?.state;
@@ -1902,7 +1916,7 @@ async function init() {
   // Datamined clothing, weapons and rings are a file of their own, fetched only in a build that shows them (scripts/lib-catalog.mjs merges the same way)
   if (SHOW_DATAMINE_WEARABLES) {
     const extra = await fetch('/catalog-datamine.json').then(r => r.json()).catch(() => null);
-    for (const [slot, items] of Object.entries(extra?.wearables ?? {})) { const g = (catalog.wearables[slot] ??= { label: slot, items: [] }); g.items = [...g.items, ...items].sort((a, b) => a.id - b.id); }
+    for (const [slot, items] of Object.entries(extra?.wearables ?? {})) { const g = (catalog.wearables[slot] ??= { label: extra.labels?.[slot] ?? slot, items: [] }); g.items = [...g.items, ...items].sort((a, b) => a.id - b.id); }
   }
   stageTools();
   renderBooks();

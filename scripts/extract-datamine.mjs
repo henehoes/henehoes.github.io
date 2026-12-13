@@ -11,7 +11,7 @@ import { drawItem } from './lib-draw.mjs';
 // section -> the game folder its items are in and the first three digits of their ids (an item id is 7 digits: 100xxxx is a hat)
 export const SECTIONS = {
   cap: ['Cap', 100], faceAcc: ['Accessory', 101], eyeAcc: ['Accessory', 102], earrings: ['Accessory', 103], coat: ['Coat', 104],
-  longcoat: ['Longcoat', 105], pants: ['Pants', 106], shoes: ['Shoes', 107], glove: ['Glove', 108], cape: ['Cape', 110], weapon: ['Weapon', 170],
+  longcoat: ['Longcoat', 105], pants: ['Pants', 106], shoes: ['Shoes', 107], glove: ['Glove', 108], cape: ['Cape', 110], shield: ['Shield', 109], weapon: ['Weapon', 170],
 };
 const read = f => JSON.parse(readFileSync(f, 'utf8'));
 const catalogue = readCatalog();

@@ -10,7 +10,7 @@ const ANCHOR_PRIORITY = ['brow', 'hand', 'navel'];
 const SLOTS = [
   [100, 'cap', 'Hat'], [101, 'faceAcc', 'Face accessory'], [102, 'eyeAcc', 'Eye decoration'], [103, 'earrings', 'Earrings'],
   [104, 'coat', 'Top'], [105, 'longcoat', 'Overall'], [106, 'pants', 'Bottom'], [107, 'shoes', 'Shoes'],
-  [108, 'glove', 'Gloves'], [110, 'cape', 'Cape'], [137, 'weapon', 'Weapon'], [170, 'weapon', 'Weapon'],
+  [108, 'glove', 'Gloves'], [109, 'shield', 'Shield'], [110, 'cape', 'Cape'], [137, 'weapon', 'Weapon'], [170, 'weapon', 'Weapon'],
 ];
 const COLOUR_NAMES = {
   hair: ['Black', 'Red', 'Orange', 'Blonde', 'Green', 'Blue', 'Purple', 'Brown'],
@@ -162,7 +162,7 @@ for (const file of existsSync('data/datamine') ? readdirSync('data/datamine').fi
     const dir = `sprites/datamine/${section}/${d.id}`, meta = read(`public/${dir}/meta.json`), parts = partsOf(meta, dir);
     if (!parts.length) { warnings.noParts.push(`${d.name} (datamine ${section})`); continue; }
     const p2 = parts2Of(dir, d.name);
-    (catalog.wearables[section] ??= { label: section, items: [] }).items.push({ id: d.id, name: d.name, classicId: d.id, ...(!releasedDatamine.has(d.id) && !tagOf.has(d.id) && { released: false }), ...(tagOf.has(d.id) && { tag: tagOf.get(d.id) }), ...(minedIn('w', d.id) && { mined: minedIn('w', d.id) }), ...(minedIn('w', d.id) === newestMined && !releasedDatamine.has(d.id) && { tag: 'DATAMINE · NEW' }), vslots: meta.vslots ?? [], ...(existsSync(`public/${dir}/icon.png`) && { icon: `${dir}/icon.png` }), ...(d.weaponClass && { weaponClass: d.weaponClass }), ...(d.stand2Only && { pose: 'stand2' }), parts, ...(p2 && { parts2: p2 }) });
+    (catalog.wearables[section] ??= { label: slotLabel(section), items: [] }).items.push({ id: d.id, name: d.name, classicId: d.id, ...(!releasedDatamine.has(d.id) && !tagOf.has(d.id) && { released: false }), ...(tagOf.has(d.id) && { tag: tagOf.get(d.id) }), ...(minedIn('w', d.id) && { mined: minedIn('w', d.id) }), ...(minedIn('w', d.id) === newestMined && !releasedDatamine.has(d.id) && { tag: 'DATAMINE · NEW' }), vslots: meta.vslots ?? [], ...(existsSync(`public/${dir}/icon.png`) && { icon: `${dir}/icon.png` }), ...(d.weaponClass && { weaponClass: d.weaponClass }), ...(d.stand2Only && { pose: 'stand2' }), parts, ...(p2 && { parts2: p2 }) });
   }
 }
 // Dyeing: the game marks the items it lets you dye (data/game-dye.json, scripts/extract-dyeable.mjs). A catalogue item the game has and
@@ -259,11 +259,12 @@ for (const it of catalog.wearables.cap?.items ?? []) if (rules.fitHelmet?.includ
 // build (the GitHub Pages test site) shows them and loads it, so the Vercel site's visitors never download ~2,000 items they cannot see.
 // Faces and hairs stay in catalog.json (their datamine views are on everywhere). Scripts read both through scripts/lib-catalog.mjs.
 catalog.pets = read('data/game-pets.json'); for (const x of [...catalog.pets.pets, ...catalog.pets.equips]) if (minedIn('p', x.id)) { x.mined = minedIn('p', x.id); if (x.released === false && x.mined === newestMined) x.tag = 'DATAMINE · NEW'; } // pets and pet equipment (scripts/extract-pets.mjs); the unreleased ones are flagged and shown only under All · Datamine
-const datamine = { wearables: {} };
+const datamine = { labels: {}, wearables: {} }; // labels: a slot with no released item (Shield) has no label in catalog.json, so the datamine file carries it
 for (const [slot, g] of Object.entries(catalog.wearables)) {
   const out = g.items.filter(i => i.released === false);
   if (!out.length) continue;
-  datamine.wearables[slot] = out; g.items = g.items.filter(i => i.released !== false);
+  datamine.wearables[slot] = out; datamine.labels[slot] = g.label; g.items = g.items.filter(i => i.released !== false);
+  if (!g.items.length) delete catalog.wearables[slot]; // nothing released in it (Shield): no tab in a standard build
 }
 writeFileSync('public/catalog.json', JSON.stringify(catalog));
 writeFileSync('public/catalog-datamine.json', JSON.stringify(datamine));
