@@ -48,7 +48,7 @@ function draw(dst, s, x, y, flip) {
 // from row 190 down, so do not start the crop above that).
 const HOMES = [
   { key: 'yellow-mushroom-house', name: 'Yellow Mushroom House', mapId: '010001008', origin: [330, 190], crop: [74, 136, 1260, 670] }, // map picture 1408x942
-  { key: 'kerning-apartment', name: 'Kerning City Apartment', mapId: '010003008', origin: [300, 230], crop: [70, 329, 1260, 670] }, // map picture 1400x1061
+  { key: 'kerning-apartment', name: 'Kerning City Apartment', mapId: '010003008', origin: [300, 230], crop: [70, 295, 1260, 670] }, // map picture 1400x1061 (y 329 -> 295: 34 = 5% of 670, to show more of the upper part, 2026-12-13)
 ];
 const maps = openWz('Map/Map/Map0/Map0_000.wz').getWzDirectory();
 const homes = [];
