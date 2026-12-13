@@ -5,8 +5,7 @@
 //                                                                                             existing public/housing/catalog.json; nothing else is redrawn
 //
 // Homes: the Yellow Mushroom House (map 010001008) and the Kerning City apartment (map 010003008), rebuilt from the map's own
-// backgrounds, tiles and objects (no parallax, animation or NPCs), then cropped to the house itself (the `focus` rectangle below,
-// in map-picture coordinates), so the whole surrounding scene is never shown.
+// backgrounds, tiles and objects (no parallax, animation or NPCs), stored whole; the app crops it (`origin` and `crop` in HOMES below).
 // Furniture: Item/Install 0300 (decor: has its own "placed" art), 0302 (chests) and 0303 (crafting stations), where the placed
 // art is the NPC the item puts in the home. Chairs (0301, a sit effect), the 0399 reward items and the straw dummy (0304, its
 // picture is in an encrypted pack) cannot be placed, so they are left out.
@@ -40,9 +39,16 @@ function draw(dst, s, x, y, flip) {
 }
 
 // ---------- homes ----------
+// The stored picture is the WHOLE map (no crop), so a crop change never needs a new picture. Two rectangles, both in that picture's pixels:
+//   origin: where a saved piece's (0, 0) is. It is the top-left of the first crop that was ever published (Yellow 330,190; Kerning 300,230),
+//           because every saved layout is measured from there. NEVER change it: that is what keeps people's furniture where they put it.
+//   crop:   the part the app shows (x, y, width, height). Change this freely; it only moves the window, not the furniture. It can be edited
+//           straight in public/housing/catalog.json (and here, to keep the two in step) with no re-extraction.
+// Owner, 2026-12-13: both homes 1260x670. Yellow is centred; Kerning starts at y=329 (the home sits about 20% higher; its sky is drawn only
+// from row 190 down, so do not start the crop above that).
 const HOMES = [
-  { key: 'yellow-mushroom-house', name: 'Yellow Mushroom House', mapId: '010001008', focus: [330, 190, 760, 590] }, // focus: x, y, width, height of the house itself in the map picture; the stored picture is cropped to it
-  { key: 'kerning-apartment', name: 'Kerning City Apartment', mapId: '010003008', focus: [300, 230, 900, 700] },
+  { key: 'yellow-mushroom-house', name: 'Yellow Mushroom House', mapId: '010001008', origin: [330, 190], crop: [74, 136, 1260, 670] }, // map picture 1408x942
+  { key: 'kerning-apartment', name: 'Kerning City Apartment', mapId: '010003008', origin: [300, 230], crop: [70, 329, 1260, 670] }, // map picture 1400x1061
 ];
 const maps = openWz('Map/Map/Map0/Map0_000.wz').getWzDirectory();
 const homes = [];
@@ -75,15 +81,11 @@ for (const h of STATES_ONLY ? [] : HOMES) {
     }
   }
   front.forEach(j => j());
-  // crop to the house: `focus` is x, y, width, height in the full map picture (the Kerning sky starts below the top, so its
-  // crop sits inside the drawn part)
-  const [cx, cy] = h.focus, w = Math.min(h.focus[2], dst.w - cx), hh = Math.min(h.focus[3], dst.h - cy), out = new Uint8Array(w * hh * 4), x0 = cx, y0 = cy;
-  for (let y = 0; y < hh; y++) out.set(dst.data.subarray(((y + y0) * dst.w + x0) * 4, ((y + y0) * dst.w + x0 + w) * 4), y * w * 4);
-  // The published home pictures are this PNG converted to lossless WebP (about half the size, identical pixels), and public/housing/catalog.json
-  // points at the .webp. After a re-run, convert again (e.g. Pillow: Image.open(png).save(webp, lossless=True, method=6)) and fix the paths.
-  writeFileSync(`${OUT}/homes/${h.key}.png`, toPng(w, hh, out));
-  homes.push({ id: h.key, name: h.name, mapId: h.mapId, file: `housing/homes/${h.key}.png`, width: w, height: hh });
-  console.log(h.name, `${w}x${hh}`);
+  // The whole map picture is stored; the app crops it (see HOMES above). Convert it to lossless WebP afterwards (cwebp -lossless -z 6) and fix
+  // the path in public/housing/catalog.json to .webp.
+  writeFileSync(`${OUT}/homes/${h.key}.png`, toPng(dst.w, dst.h, dst.data));
+  homes.push({ id: h.key, name: h.name, mapId: h.mapId, file: `housing/homes/${h.key}.png`, width: dst.w, height: dst.h, origin: { x: h.origin[0], y: h.origin[1] }, crop: { x: h.crop[0], y: h.crop[1], w: h.crop[2], h: h.crop[3] } });
+  console.log(h.name, `picture ${dst.w}x${dst.h}, crop ${h.crop.join(',')}`);
 }
 
 // ---------- furniture ----------

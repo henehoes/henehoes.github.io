@@ -13,10 +13,10 @@
   {
    "key": "weapon",
    "w": 62,
-   "h": 52,
+   "h": 34,
    "origin": {
     "x": 46,
-    "y": 10,
+    "y": 7,
     "isEmpty": false
    },
    "maps": {
@@ -28,5 +28,6 @@
    },
    "position": "weapon"
   }
- ]
+ ],
+ "squash": 0.65
 }

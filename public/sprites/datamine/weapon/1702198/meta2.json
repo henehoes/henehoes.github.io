@@ -3,10 +3,10 @@
   {
    "key": "weapon",
    "w": 62,
-   "h": 52,
+   "h": 34,
    "origin": {
     "x": 22,
-    "y": 37,
+    "y": 24,
     "isEmpty": false
    },
    "maps": {

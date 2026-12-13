@@ -1,18 +1,22 @@
-// The Housing book: pick a home, then place furniture in it (at most LIMITS per home: 20 decor pieces, plus 1 chest and 1 crafting station, each counted on its own). Furniture can be dragged anywhere in the
+// The Housing book: pick a home, then place furniture in it (at most LIMITS per home: 48 decor pieces, plus 1 chest and 1 crafting station (50 in all), each counted on its own). Furniture can be dragged anywhere in the
 // home; the selected piece carries a mirror button (top left) and a remove button (top right) right on it, and, if the piece has other
 // states (a ceiling light that can be lit), a state button between them (the `states` list in the catalogue). Data:
 // public/housing/catalog.json (made by scripts/extract-housing.mjs). main.js calls into this file while the Housing book is open;
 // this file does not know about the character side.
 import { assetUrl, loadCors } from './assets.js';
 const KEY = 'maple-layers:housing-v2'; // v2: the home pictures are cropped to the house, so v1 positions would be off
-// What one home holds, per group of furniture: chests and crafting stations count toward their own limit, not the 20 decor pieces.
-export const LIMITS = { decor: 20, chests: 1, stations: 1 };
+// What one home holds, per group of furniture: chests and crafting stations count toward their own limit, not the decor limit.
+export const LIMITS = { decor: 48, chests: 1, stations: 1 }; // 50 pieces in all (owner, 2026-12-13)
 const NAMES = { decor: ['decor piece', 'decor pieces'], chests: ['chest', 'chests'], stations: ['crafting station', 'crafting stations'] };
 let h;            // helpers from main.js: { el, $, iconBox, flash, refresh }
 let data = null;  // the catalogue
 let canvas = null, flipBtn = null, delBtn = null, stateBtn = null, countEl = null;
 const st = { home: null, layouts: {}, selected: null }; // layouts: homeId -> [{ uid, id, x, y, flip, state }] (later = in front; state is a furniture state id such as 'on', or null for the default)
 let uid = 1;
+// Several pieces selected together (drag a box on empty space, or Shift-click): uids, only ever used while there are 2 or more (a lone piece is `selected`).
+const group = new Set();
+let marquee = null; // the box being dragged on empty space, in home coordinates: { x0, y0, x1, y1 }
+const members = () => layout().filter(p => group.has(p.uid));
 
 const furnitureOf = id => data.furniture.find(f => f.id === id);
 const homeOf = () => data?.homes.find(x => x.id === st.home) ?? data?.homes[0];
@@ -28,7 +32,7 @@ const nextState = (p, f = furnitureOf(p.id)) => { const l = f.states ?? [], i = 
 const stateVerb = (p, f = furnitureOf(p.id)) => { const n = nextState(p, f); return n ? (VERBS[n]?.[0] ?? `Switch to ${f.states.find(s => s.id === n).label}`) : (VERBS[p.state]?.[1] ?? 'Back to default'); };
 const countOf = group => layout().filter(p => furnitureOf(p.id)?.group === group).length;
 export const isFull = group => !!data && countOf(group) >= LIMITS[group];
-// "3/20 decor · 1/1 chest · 0/1 crafting station", for the counter on the stage
+// "3/48 decor · 1/1 chest · 0/1 crafting station", for the counter on the stage
 const countLine = () => `${countOf('decor')}/${LIMITS.decor} decor · ${countOf('chests')}/${LIMITS.chests} chest · ${countOf('stations')}/${LIMITS.stations} crafting station`;
 
 // ---------- saving ----------
@@ -41,7 +45,7 @@ function restore() {
     if (data.homes.some(x => x.id === s.home)) st.home = s.home;
     for (const [k, l] of Object.entries(s.layouts ?? {})) {
       const home = data.homes.find(x => x.id === k); if (!home) continue;
-      st.layouts[k] = (Array.isArray(l) ? l : []).filter(keepWithinLimits()).map(p => ({ uid: uid++, id: p.id, x: clamp(Math.round(+p.x || 0), 0, home.width), y: clamp(Math.round(+p.y || 0), 0, home.height), flip: !!p.flip, state: furnitureOf(p.id).states?.some(s => s.id === p.state) ? p.state : null }));
+      st.layouts[k] = (Array.isArray(l) ? l : []).filter(keepWithinLimits()).map(p => ({ uid: uid++, id: p.id, x: clamp(Math.round(+p.x || 0), home.left, home.left + home.width), y: clamp(Math.round(+p.y || 0), home.top, home.top + home.height), flip: !!p.flip, state: furnitureOf(p.id).states?.some(s => s.id === p.state) ? p.state : null }));
     }
   } catch {}
 }
@@ -50,6 +54,10 @@ export async function load(helpers) {
   h = helpers;
   if (data) return;
   data = await (await fetch('/housing/catalog.json')).json();
+  // A home's catalogue entry is the whole map picture (picW x picH) plus two rectangles in its pixels: `origin` (where a saved piece's 0,0 is: the
+  // top-left of the very first published crop, never changed, so saved furniture never moves) and `crop` (the part shown, free to change).
+  // Here a home is given the shape the rest of this file uses: width/height = the crop's size, left/top = where the crop starts in saved coordinates.
+  for (const m of data.homes) { m.picW = m.width; m.picH = m.height; m.left = m.crop.x - m.origin.x; m.top = m.crop.y - m.origin.y; m.width = m.crop.w; m.height = m.crop.h; }
   st.home = data.homes[0].id;
   restore();
 }
@@ -63,11 +71,15 @@ export function renderContent(c, tab, matches, changed) {
   if (tab === 'homes') {
     const grid = h.el('div', { className: 'grid homes' });
     for (const home of data.homes.filter(x => matches(x.name))) {
-      const img = h.el('img', { className: 'home-thumb', src: assetUrl(home.file), alt: '', loading: 'lazy' });
+      // the card shows just the crop of the whole-map picture (a background, scaled so the crop fills the card's width)
+      const img = h.el('div', { className: 'home-thumb', role: 'img', 'aria-label': home.name });
+      img.style.backgroundImage = `url("${assetUrl(home.file)}")`; img.style.backgroundSize = `${home.picW / home.crop.w * 100}% auto`;
+      img.style.backgroundPosition = `${home.crop.w < home.picW ? home.crop.x / (home.picW - home.crop.w) * 100 : 0}% ${home.crop.h < home.picH ? home.crop.y / (home.picH - home.crop.h) * 100 : 0}%`;
+      img.style.aspectRatio = `${home.crop.w} / ${home.crop.h}`;
       const b = h.el('button', { className: 'card home-card', type: 'button' }, h.el('span', { className: 'art-box' }, img), h.el('span', { className: 'label', textContent: home.name }));
       b.title = home.name;
       b.setAttribute('aria-pressed', String(homeOf().id === home.id));
-      b.onclick = () => { st.home = home.id; st.selected = null; save(); changed(); };
+      b.onclick = () => { st.home = home.id; st.selected = null; group.clear(); save(); changed(); };
       grid.append(b);
     }
     c.append(h.el('p', { className: 'hint', textContent: `Choose a home, then open Decor, Chests or Crafting stations and click furniture to put it in. A home holds up to ${LIMITS.decor} decor pieces, plus 1 chest and 1 crafting station.` }), grid);
@@ -94,27 +106,28 @@ function add(id) {
   const g = furnitureOf(id).group;
   if (isFull(g)) { h.flash(LIMITS[g] === 1 ? `This home already has a ${NAMES[g][0]}` : `This home is full: ${LIMITS[g]} ${NAMES[g][1]} is the most`); return false; }
   const home = homeOf(), n = layout().length;
-  const p = { uid: uid++, id, x: Math.round(home.width * 0.5 + ((n % 5) - 2) * 40), y: Math.round(home.height * 0.6), flip: false, state: null };
-  layout().push(p); st.selected = p.uid; save();
+  const p = { uid: uid++, id, x: Math.round(home.left + home.width * 0.5 + ((n % 5) - 2) * 40), y: Math.round(home.top + home.height * 0.6), flip: false, state: null };
+  layout().push(p); group.clear(); st.selected = p.uid; save();
   return true;
 }
-export function removeItem(u = st.selected) { const l = layout(), i = l.findIndex(p => p.uid === u); if (i === -1) return; l.splice(i, 1); if (st.selected === u) st.selected = null; save(); }
+export function removeItem(u = st.selected) { const l = layout(), i = l.findIndex(p => p.uid === u); if (i === -1) return; l.splice(i, 1); group.delete(u); if (group.size < 2) group.clear(); if (st.selected === u) st.selected = null; save(); }
 export function flipSelected() { const p = picked(); if (p) { p.flip = !p.flip; save(); } }
 export function switchSelected() { const p = picked(); if (p && furnitureOf(p.id).states) { p.state = nextState(p); save(); } }
-export function clearAll() { st.layouts[homeOf().id] = []; st.selected = null; save(); }
+export function clearAll() { st.layouts[homeOf().id] = []; st.selected = null; group.clear(); save(); }
 export const placedCount = () => data ? layout().length : 0;
 
 // ---------- the left panel: what is placed ----------
 export function renderPanel(c, changed) {
-  c.append(h.el('h3', { textContent: `Placed in ${homeOf().name} (${layout().length}/${LIMITS.decor + LIMITS.chests + LIMITS.stations})` }));
+  c.append(h.el('h3', { textContent: `Placed Furniture (${layout().length}/${LIMITS.decor + LIMITS.chests + LIMITS.stations})` }));
   const l = layout();
   if (!l.length) return c.append(h.el('div', { className: 'empty-note', role: 'note' }, h.el('span', { className: 'empty-badge', textContent: 'i', 'aria-hidden': 'true' }), h.el('p', {}, h.el('strong', { textContent: 'Nothing placed yet.' }), ` Pick furniture from the book to add it, then drag it into place. A home holds up to ${LIMITS.decor} decor pieces, plus 1 chest and 1 crafting station.`)));
+  if (l.length > 1) c.append(h.el('p', { className: 'hint', textContent: 'Drag a box on empty space in the home to pick several pieces and move them together (arrow keys and Delete work on all of them). Shift-click adds or removes one.' }));
   const grid = h.el('div', { className: 'equipped grid' });
   [...l].reverse().forEach(p => { // front-most first
     const f = furnitureOf(p.id);
     const b = h.el('button', { className: 'card mini', type: 'button' }, h.iconBox(f.icon, 44), h.el('span', { className: 'label', textContent: f.name }));
-    b.title = f.name; b.setAttribute('aria-label', f.name); b.setAttribute('aria-pressed', String(p.uid === st.selected));
-    b.onclick = () => { st.selected = p.uid; changed(); };
+    b.title = f.name; b.setAttribute('aria-label', f.name); b.setAttribute('aria-pressed', String(p.uid === st.selected || group.has(p.uid)));
+    b.onclick = () => { group.clear(); st.selected = p.uid; changed(); };
     const x = h.el('button', { className: 'remove', type: 'button', title: `Remove ${f.name}` });
     x.setAttribute('aria-label', `Remove ${f.name}`); x.onclick = () => { removeItem(p.uid); changed(); };
     grid.append(h.el('div', { className: 'slot' }, b, x));
@@ -140,7 +153,8 @@ const alphaOf = img => { // the picture's alpha channel, for clicking only on th
 let view = { s: 1, ox: 0, oy: 0, W: 0, H: 0 };
 
 // The stage is sized to the home's own proportions (so the picture always fills it, with no empty space at the sides) and made as
-// big as the left half allows: the left column is widened to suit, and the Placed panel under it keeps a fixed two-row height.
+// big as the left half allows: the left column is widened to suit, and the Placed panel under it fills the height the stage leaves.
+const CATALOGUE_W = 480, MIN_PANEL = 200; // px: three 92px cards and their gaps, plus the book padding and its tab rail; the least height of the Placed Furniture panel
 const narrow = matchMedia('(max-width: 800px)'); // the one-column phone layout
 function sizeStage() {
   const stage = h.$('stage'), home = homeOf(), app = stage.closest('.app'), side = stage.parentElement;
@@ -151,9 +165,10 @@ function sizeStage() {
     W = Math.min(app.clientWidth - 20, Math.floor(window.innerHeight * 0.46 * aspect)); H = Math.round(W / aspect);
   } else {
     const cs = getComputedStyle(side), padX = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight), padY = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
-    const gap = parseFloat(cs.rowGap) || 0, availH = side.clientHeight - padY - h.$('colour').offsetHeight - gap;
+    const gap = parseFloat(cs.rowGap) || 0, availH = side.clientHeight - padY - MIN_PANEL - gap; // the Placed Furniture panel takes whatever height the stage leaves, at least MIN_PANEL
     const idealW = Math.floor(availH * aspect), inner = app.clientWidth - 26;
-    app.style.setProperty('--left', `${Math.round(Math.min(inner * 0.72, Math.max(inner * 0.5, idealW + padX)))}px`); // the catalogue gets the rest
+    // the catalogue is as narrow as three cards across (CATALOGUE_W); the stage gets the rest, as wide as its height allows
+    app.style.setProperty('--left', `${Math.round(Math.min(inner - CATALOGUE_W, Math.max(inner * 0.5, idealW + padX)))}px`);
     W = Math.min(side.clientWidth - padX, idealW); H = Math.round(W / aspect);
   }
   stage.style.width = `${W}px`; stage.style.height = `${H}px`;
@@ -164,7 +179,7 @@ function fit() {
   const stage = h.$('stage'), home = homeOf();
   const W = stage.clientWidth - 2, H = stage.clientHeight - 2;
   const s = Math.max(W / home.width, H / home.height); // the same shape, so this fills the stage exactly
-  view = { s, ox: (W - home.width * s) / 2, oy: (H - home.height * s) / 2, W, H };
+  view = { s, ox: (W - home.width * s) / 2 - home.left * s, oy: (H - home.height * s) / 2 - home.top * s, W, H }; // saved coordinates start at the first crop's corner, so the shown crop sits home.left/top in from there
 }
 const SVG = d => `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 export function renderStage() {
@@ -172,7 +187,7 @@ export function renderStage() {
   const stage = h.$('stage');
   if (!canvas) {
     canvas = h.el('canvas', { id: 'housing', tabIndex: 0 });
-    canvas.setAttribute('aria-label', `Home. Drag furniture to move it. Arrow keys nudge the selected piece, F mirrors it, S switches it on or off if it can be, Delete removes it.`);
+    canvas.setAttribute('aria-label', `Home. Drag furniture to move it, or drag a box on empty space to pick several. Arrow keys nudge the selected piece, F mirrors it, S switches it on or off if it can be, Delete removes it.`);
     canvas.addEventListener('pointerdown', down); canvas.addEventListener('pointermove', move); canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
     canvas.addEventListener('keydown', key);
     // Mirror (top left) and remove (top right) sit on the selected piece itself.
@@ -204,14 +219,18 @@ export function draw() {
   const g = canvas.getContext('2d');
   g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
   g.setTransform(d * view.s, 0, 0, d * view.s, d * view.ox, d * view.oy);
-  const base = pic(home.file); if (base.complete && base.naturalWidth) g.drawImage(base, 0, 0, home.width, home.height);
+  const base = pic(home.file); if (base.complete && base.naturalWidth) g.drawImage(base, home.crop.x, home.crop.y, home.crop.w, home.crop.h, home.left, home.top, home.width, home.height);
   for (const p of layout()) {
     const a = artOf(p), img = pic(a.file); if (!img.complete || !img.naturalWidth) continue;
     g.save(); g.translate(p.x, p.y); if (p.flip) g.scale(-1, 1); g.drawImage(img, -a.ox, -a.oy); g.restore();
   }
   const p = picked();
-  if (p) { // a dashed frame around the selected piece
-    const b = bounds(p, furnitureOf(p.id)); g.lineWidth = 2 / view.s; g.setLineDash([6 / view.s, 4 / view.s]); g.strokeStyle = '#ff8a1c'; g.strokeRect(b.left - 2, b.top - 2, b.w + 4, b.h + 4); g.setLineDash([]);
+  const frame = (q, colour) => { const b = bounds(q, furnitureOf(q.id)); g.lineWidth = 2 / view.s; g.setLineDash([6 / view.s, 4 / view.s]); g.strokeStyle = colour; g.strokeRect(b.left - 2, b.top - 2, b.w + 4, b.h + 4); g.setLineDash([]); };
+  if (p) frame(p, '#ff8a1c'); // a dashed frame around the selected piece
+  for (const q of members()) frame(q, '#ff8a1c'); // and around each piece picked with a box
+  if (marquee) { // the box being dragged
+    const x = Math.min(marquee.x0, marquee.x1), y = Math.min(marquee.y0, marquee.y1), w = Math.abs(marquee.x1 - marquee.x0), hh = Math.abs(marquee.y1 - marquee.y0);
+    g.fillStyle = 'rgba(40, 110, 200, 0.18)'; g.fillRect(x, y, w, hh); g.lineWidth = 1.5 / view.s; g.setLineDash([5 / view.s, 3 / view.s]); g.strokeStyle = '#2a6ec8'; g.strokeRect(x, y, w, hh); g.setLineDash([]);
   }
   countEl.textContent = countLine(); countEl.classList.toggle('full', isFull('decor'));
   placeButtons(p);
@@ -247,25 +266,71 @@ function hit(hx, hy) { // front-most piece with a solid pixel under the point
   }
   return null;
 }
+// Moving a group: the same shift for every piece, limited so none of them leaves the home.
+const shiftBox = ms => { const home = homeOf(); return { minX: home.left - Math.min(...ms.map(m => m.x0)), maxX: home.left + home.width - Math.max(...ms.map(m => m.x0)), minY: home.top - Math.min(...ms.map(m => m.y0)), maxY: home.top + home.height - Math.max(...ms.map(m => m.y0)) }; };
 function down(e) {
   canvas.focus();
   const [hx, hy] = toHome(e), p = hit(hx, hy);
-  if (!p) { if (st.selected != null) { st.selected = null; draw(); h.refresh(); } return; }
-  st.selected = p.uid;
+  if (!p) { // empty space: start a selection box (a plain click with no drag just clears the selection)
+    const had = st.selected != null || group.size > 0;
+    st.selected = null; group.clear(); marquee = { x0: hx, y0: hy, x1: hx, y1: hy, moved: false, had };
+    canvas.setPointerCapture(e.pointerId); canvas.style.cursor = 'crosshair'; draw(); h.refresh(); return;
+  }
+  if (e.shiftKey) { // add or remove one piece from the group
+    if (!group.size && st.selected != null && st.selected !== p.uid) group.add(st.selected);
+    if (group.has(p.uid)) group.delete(p.uid); else group.add(p.uid);
+    if (group.size < 2) { st.selected = group.size ? [...group][0] : null; group.clear(); } else st.selected = null;
+    draw(); h.refresh(); return;
+  }
+  if (group.size > 1 && group.has(p.uid)) { // pick up the whole group
+    const ms = members().map(m => ({ p: m, x0: m.x, y0: m.y }));
+    drag = { group: ms, hx, hy, box: shiftBox(ms) };
+    canvas.setPointerCapture(e.pointerId); canvas.classList.add('dragging'); draw(); return;
+  }
+  group.clear(); st.selected = p.uid;
   const l = layout(); l.push(l.splice(l.indexOf(p), 1)[0]); // the piece you pick up comes to the front
   drag = { p, dx: p.x - hx, dy: p.y - hy };
   canvas.setPointerCapture(e.pointerId); canvas.classList.add('dragging'); draw();
 }
 function move(e) {
+  if (marquee) {
+    const [hx, hy] = toHome(e); marquee.x1 = hx; marquee.y1 = hy;
+    if (Math.abs(hx - marquee.x0) * view.s > 3 || Math.abs(hy - marquee.y0) * view.s > 3) marquee.moved = true;
+    draw(); return;
+  }
   if (!drag) { const [hx, hy] = toHome(e); canvas.style.cursor = hit(hx, hy) ? 'grab' : 'default'; return; }
   const [hx, hy] = toHome(e), home = homeOf();
-  drag.p.x = Math.round(clamp(hx + drag.dx, 0, home.width)); drag.p.y = Math.round(clamp(hy + drag.dy, 0, home.height)); draw();
+  if (drag.group) {
+    const dx = clamp(hx - drag.hx, drag.box.minX, drag.box.maxX), dy = clamp(hy - drag.hy, drag.box.minY, drag.box.maxY);
+    for (const m of drag.group) { m.p.x = Math.round(m.x0 + dx); m.p.y = Math.round(m.y0 + dy); }
+    draw(); return;
+  }
+  drag.p.x = Math.round(clamp(hx + drag.dx, home.left, home.left + home.width)); drag.p.y = Math.round(clamp(hy + drag.dy, home.top, home.top + home.height)); draw();
 }
-function up() { if (!drag) return; drag = null; canvas.classList.remove('dragging'); save(); h.refresh(); }
+function up() {
+  if (marquee) { // the box picks every piece it touches: none keeps nothing, one is an ordinary selection, several become the group
+    const m = marquee; marquee = null; canvas.style.cursor = 'default';
+    if (m.moved) {
+      const x0 = Math.min(m.x0, m.x1), x1 = Math.max(m.x0, m.x1), y0 = Math.min(m.y0, m.y1), y1 = Math.max(m.y0, m.y1);
+      const hits = layout().filter(p => { const b = bounds(p, furnitureOf(p.id)); return b.left < x1 && b.left + b.w > x0 && b.top < y1 && b.top + b.h > y0; });
+      if (hits.length === 1) st.selected = hits[0].uid; else if (hits.length > 1) hits.forEach(q => group.add(q.uid));
+    }
+    draw(); h.refresh(); return;
+  }
+  if (!drag) return; drag = null; canvas.classList.remove('dragging'); save(); h.refresh();
+}
 function key(e) {
-  const p = picked(); if (!p) return;
   const step = e.shiftKey ? 10 : 1, home = homeOf();
-  const nudge = (dx, dy) => { p.x = clamp(p.x + dx, 0, home.width); p.y = clamp(p.y + dy, 0, home.height); };
+  if (group.size > 1) { // arrows and Delete act on every picked piece
+    const ms = members().map(m => ({ p: m, x0: m.x, y0: m.y })), box = shiftBox(ms);
+    const dir = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] }[e.key];
+    if (dir) { const dx = clamp(dir[0], box.minX, box.maxX), dy = clamp(dir[1], box.minY, box.maxY); for (const m of ms) { m.p.x += dx; m.p.y += dy; } }
+    else if (e.key === 'Delete' || e.key === 'Backspace') ms.forEach(m => removeItem(m.p.uid));
+    else return;
+    e.preventDefault(); save(); draw(); h.refresh(); return;
+  }
+  const p = picked(); if (!p) return;
+  const nudge = (dx, dy) => { p.x = clamp(p.x + dx, home.left, home.left + home.width); p.y = clamp(p.y + dy, home.top, home.top + home.height); };
   if (e.key === 'ArrowLeft') nudge(-step, 0); else if (e.key === 'ArrowRight') nudge(step, 0); else if (e.key === 'ArrowUp') nudge(0, -step); else if (e.key === 'ArrowDown') nudge(0, step);
   else if (e.key === 'f' || e.key === 'F') flipSelected();
   else if (e.key === 's' || e.key === 'S') switchSelected();

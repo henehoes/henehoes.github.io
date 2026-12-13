@@ -361,18 +361,18 @@ input { font: inherit; border-radius: 0; }
 .bk:hover { filter: brightness(1.06); }
 .bk[aria-selected="true"] { background: var(--maple); color: oklch(99% .01 90); padding-bottom: 8px; }
 .bk:focus-visible { outline: 2px solid var(--maple-deep); outline-offset: -3px; }
-/* Housing: a wide stage (sized by housing.js to the home's shape), a narrower catalogue, and a Placed panel two rows tall */
+/* Housing: a wide stage (sized by housing.js to the home's shape), a catalogue three cards wide, and a Placed Furniture panel that fills the height under the stage */
 .app.housing { grid-template-columns: minmax(0, var(--left, 62%)) minmax(0, 1fr); }
-.app.housing .side { grid-template-rows: minmax(0, 1fr) auto; }
+.app.housing .side { grid-template-rows: auto minmax(0, 1fr); }
 .app.housing .stage-box { justify-self: center; align-self: start; min-height: 0; }
-@media (min-width: 801px) { .app.housing .colour { height: 200px; overflow: auto; } }
+@media (min-width: 801px) { .app.housing .colour { min-height: 200px; overflow: auto; } }
 .app.housing #content .grid:not(.homes) { grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); }
 #housing { position: absolute; left: 1px; top: 1px; display: block; touch-action: none; outline: none; }
 #housing.dragging { cursor: grabbing; }
 #housing:focus-visible { box-shadow: inset 0 0 0 2px var(--maple); }
 .grid.homes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.home-card .art-box { height: 110px; overflow: hidden; }
-.home-thumb { width: 100%; height: 100%; object-fit: cover; display: block; }
+.home-card .art-box { overflow: hidden; } /* as tall as the crop's shape makes the thumbnail */
+.home-thumb { width: 100%; display: block; background-repeat: no-repeat; } /* the crop of the whole-map picture, set in housing.js */
 .card:disabled { opacity: .45; cursor: not-allowed; }
 .text-fields { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin-bottom: 8px; padding: 3px; }
 .text-field { display: flex; align-items: center; gap: 8px; font: 13px var(--font-pixel); color: var(--bench-dim); }

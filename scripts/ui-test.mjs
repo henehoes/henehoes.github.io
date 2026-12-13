@@ -1049,8 +1049,9 @@ await page.screenshot({ path: 'tmp/ui-final.png' });
   check('Housing book: the rail offers Homes, Decor, Chests and Crafting stations', JSON.stringify(await page.$$eval('.tab', t => t.map(x => x.title))) === JSON.stringify(['Homes', 'Decor', 'Chests', 'Crafting stations']));
   check('Housing book: no pose buttons', (await page.$$('#pose-tools .tool')).length === 0);
   check('Housing book: two homes to choose from, the first selected', (await page.$$eval('.home-card', c => c.map(x => x.getAttribute('aria-pressed')))).join() === 'true,false');
-  await page.waitForFunction(() => [...document.querySelectorAll('.home-thumb')].every(i => i.complete && i.naturalWidth > 0), { timeout: 8000 }).catch(() => {});
-  check('Housing book: the home pictures are the zoomed-in houses only (no zoomed-out version)', (await page.$$eval('.home-thumb', i => i.map(x => `${x.naturalWidth}x${x.naturalHeight}`))).join() === '760x590,900x700');
+  const homesInfo = await page.evaluate(async () => (await (await fetch('/housing/catalog.json')).json()).homes.map(x => ({ id: x.id, file: x.file, pic: `${x.width}x${x.height}`, origin: `${x.origin.x},${x.origin.y}`, crop: `${x.crop.w}x${x.crop.h}` })));
+  check('Housing book: each home is stored as the whole map picture with a crop, and the saved-coordinates origin is the first published crop (330,190 and 300,230)', JSON.stringify(homesInfo.map(x => [x.pic, x.origin, x.crop])) === JSON.stringify([['1408x942', '330,190', '1260x670'], ['1400x1061', '300,230', '1260x670']]), JSON.stringify(homesInfo));
+  check('Housing book: each home card shows its crop as a background picture', (await page.$$eval('.home-thumb', i => i.map(x => getComputedStyle(x).backgroundImage.includes('housing/homes/') && x.offsetHeight > 40))).join() === 'true,true');
   await tabByTitle('Decor'); await settle();
   const addCard = n => page.evaluate(n => [...document.querySelectorAll('#content .card')].find(c => c.querySelector('.label')?.textContent === n)?.click(), n);
   await addCard('Cherry Bed'); await addCard('Potted Sunflower'); await settle();
@@ -1082,22 +1083,64 @@ await page.screenshot({ path: 'tmp/ui-final.png' });
   await page.click('.item-state'); await settle();
   await page.click('.item-del'); await settle();
   check('Housing book: the lit piece can be removed again', (await layout()).length === 1);
-  for (let k = 0; k < 19; k++) await addCard('Oak Window');
+  for (let k = 0; k < 47; k++) await addCard('Oak Window');
   await settle();
   const capped = await page.evaluate(() => ({ count: document.querySelector('.house-count').textContent, full: document.querySelector('.house-count').classList.contains('full'), disabled: [...document.querySelectorAll('#content .card')].every(c => c.disabled), hint: document.querySelector('#content .hint')?.textContent ?? '' }));
-  check('Housing book: 20 decor pieces fills the decor: the counter says so and the decor cards are disabled', (await layout()).length === 20 && capped.count === '20/20 decor · 0/1 chest · 0/1 crafting station' && capped.full && capped.disabled && /20 decor pieces, the most it holds/.test(capped.hint), JSON.stringify(capped));
+  check('Housing book: 48 decor pieces fills the decor: the counter says so and the decor cards are disabled', (await layout()).length === 48 && capped.count === '48/48 decor · 0/1 chest · 0/1 crafting station' && capped.full && capped.disabled && /48 decor pieces, the most it holds/.test(capped.hint), JSON.stringify(capped));
   await addCard('Cherry Bed'); await settle();
-  check('Housing book: a 21st decor piece is refused', (await layout()).length === 20);
-  // Chests and crafting stations have a limit of their own: one of each, on top of the 20 decor pieces
+  check('Housing book: a 49th decor piece is refused', (await layout()).length === 48);
+  // Chests and crafting stations have a limit of their own: one of each, on top of the 48 decor pieces
   await tabByTitle('Chests'); await settle();
   await addCard('Worn Wooden Chest'); await settle(); await addCard('Rusty Safe'); await settle();
   const chestTab = await page.evaluate(() => ({ disabled: [...document.querySelectorAll('#content .card')].every(c => c.disabled), count: document.querySelector('.house-count').textContent }));
-  check('Housing book: a chest goes in even with 20 decor pieces, a second chest is refused', (await layout()).length === 21 && chestTab.disabled && chestTab.count === '20/20 decor · 1/1 chest · 0/1 crafting station', JSON.stringify(chestTab));
+  check('Housing book: a chest goes in even with 48 decor pieces, a second chest is refused', (await layout()).length === 49 && chestTab.disabled && chestTab.count === '48/48 decor · 1/1 chest · 0/1 crafting station', JSON.stringify(chestTab));
   await tabByTitle('Crafting stations'); await settle();
   await addCard('Anvil'); await settle(); await addCard('Sewing Machine'); await settle();
-  check('Housing book: one crafting station goes in on top of that (22 pieces in all), a second is refused', (await layout()).length === 22 && (await page.$eval('.house-count', e => e.textContent)) === '20/20 decor · 1/1 chest · 1/1 crafting station');
+  check('Housing book: one crafting station goes in on top of that (50 pieces in all), a second is refused', (await layout()).length === 50 && (await page.$eval('.house-count', e => e.textContent)) === '48/48 decor · 1/1 chest · 1/1 crafting station');
   await page.click('#stage-tools .tool'); await settle();
   check('Housing book: Clear all empties the home and frees the cards', (await layout()).length === 0 && (await page.$$eval('#content .card', c => c.every(x => !x.disabled))));
+  // Saves made before any crop change are measured from the first published crop's corner (Yellow 330,190): they must stay on the same map spot.
+  {
+    const legacy = await browser.newPage(); await legacy.setViewport({ width: 1440, height: 900 });
+    const spot = await page.evaluate(async () => { const c = await (await fetch('/housing/catalog.json')).json(), f = c.furniture.find(x => x.name === 'Cherry Bed'); return { id: f.id, art: f.art, file: f.art.file }; });
+    await legacy.evaluateOnNewDocument(id => localStorage.setItem('maple-layers:housing-v2', JSON.stringify({ home: 'yellow-mushroom-house', layouts: { 'yellow-mushroom-house': [{ id, x: 380, y: 400, flip: false }] } })), spot.id);
+    await legacy.goto(BASE, { waitUntil: 'networkidle0' });
+    await legacy.evaluate(() => [...document.querySelectorAll('.tab, .bk')].find(x => x.title === 'Housing book')?.click()); await new Promise(r => setTimeout(r, 1500));
+    const saved = await legacy.evaluate(() => JSON.parse(localStorage.getItem('maple-layers:housing-v2')).layouts['yellow-mushroom-house']);
+    check('Housing book: an old save keeps its saved coordinates (380,400) after the crop change', saved.length === 1 && saved[0].x === 380 && saved[0].y === 400, JSON.stringify(saved));
+    // Map pixel (330+380, 190+400) = (710,590); the crop starts at (74,136), so on the stage it is (636,454) of 1260x670. Click on a solid pixel of the piece.
+    const solid = await legacy.evaluate(async art => { const i = new Image(); i.crossOrigin = 'anonymous'; await new Promise(r => { i.onload = r; i.src = '/' + art.file; }); const c = document.createElement('canvas'); c.width = i.naturalWidth; c.height = i.naturalHeight; const g = c.getContext('2d'); g.drawImage(i, 0, 0); const d = g.getImageData(0, 0, c.width, c.height).data; for (let r = Math.floor(c.height / 2); r < c.height; r++) for (let q = 0; q < c.width; q++) if (d[(r * c.width + q) * 4 + 3] > 200) return { dx: q - art.ox, dy: r - art.oy }; return null; }, spot.art);
+    const b = await (await legacy.$('#housing')).boundingBox(), k = b.width / 1260;
+    await legacy.mouse.click(b.x + (636 + solid.dx) * k, b.y + (454 + solid.dy) * k); await new Promise(r => setTimeout(r, 500));
+    check('Housing book: that piece is on the stage at the same map spot as before (clicking there selects it)', await legacy.$eval('.item-del', d => !d.hidden), JSON.stringify({ solid, b }));
+    await legacy.close();
+  }
+  // Drag a box on empty space to pick several pieces, then drag one of them: all move together; the one outside the box stays.
+  {
+    const mq = await browser.newPage(); await mq.setViewport({ width: 1440, height: 900 });
+    const info = await page.evaluate(async () => { const c = await (await fetch('/housing/catalog.json')).json(); const g = n => c.furniture.find(x => x.name === n); return { bed: g('Cherry Bed'), win: g('Oak Window'), sun: g('Potted Sunflower') }; });
+    await mq.evaluateOnNewDocument(i => localStorage.setItem('maple-layers:housing-v2', JSON.stringify({ home: 'yellow-mushroom-house', layouts: { 'yellow-mushroom-house': [{ id: i.bed, x: 380, y: 400, flip: false }, { id: i.win, x: 520, y: 400, flip: false }, { id: i.sun, x: 900, y: 400, flip: false }] } })), { bed: info.bed.id, win: info.win.id, sun: info.sun.id });
+    await mq.goto(BASE, { waitUntil: 'networkidle0' });
+    await mq.evaluate(() => [...document.querySelectorAll('.tab, .bk')].find(x => x.title === 'Housing book')?.click()); await new Promise(r => setTimeout(r, 1500));
+    const b = await (await mq.$('#housing')).boundingBox(), k = b.width / 1260, sx = x => b.x + (x + 256) * k, sy = y => b.y + (y + 54) * k; // saved coordinates -> screen (Yellow crop starts at -256,-54 in them)
+    const got = () => mq.evaluate(() => JSON.parse(localStorage.getItem('maple-layers:housing-v2')).layouts['yellow-mushroom-house'].map(p => [p.x, p.y]));
+    await mq.mouse.move(sx(280), sy(150)); await mq.mouse.down(); await mq.mouse.move(sx(450), sy(300), { steps: 4 }); await mq.mouse.move(sx(660), sy(440), { steps: 4 });
+    const during = await mq.evaluate(() => 1); // (the box is drawn on the canvas)
+    await mq.mouse.up(); await new Promise(r => setTimeout(r, 400));
+    const picked = await mq.$$eval('#colour .card[aria-pressed="true"]', c => c.length);
+    check('Housing book: dragging a box over two pieces picks both (two pressed in the Placed Furniture panel, no per-piece buttons)', picked === 2 && await mq.$eval('.item-del', d => d.hidden), `pressed ${picked}`);
+    const art = await mq.evaluate(async a => { const i = new Image(); i.crossOrigin = 'anonymous'; await new Promise(r => { i.onload = r; i.src = '/' + a.file; }); const c = document.createElement('canvas'); c.width = i.naturalWidth; c.height = i.naturalHeight; const g = c.getContext('2d'); g.drawImage(i, 0, 0); const d = g.getImageData(0, 0, c.width, c.height).data; for (let r = Math.floor(c.height / 2); r < c.height; r++) for (let q = 0; q < c.width; q++) if (d[(r * c.width + q) * 4 + 3] > 200) return { dx: q - a.ox, dy: r - a.oy }; return null; }, info.bed.art);
+    const before = await got(); const px = sx(380) + art.dx * k, py = sy(400) + art.dy * k;
+    await mq.mouse.move(px, py); await mq.mouse.down(); await mq.mouse.move(px + 30, py + 10, { steps: 3 }); await mq.mouse.move(px + 60, py + 20, { steps: 3 }); await mq.mouse.up(); await new Promise(r => setTimeout(r, 400));
+    const after = await got(), moved = after.map((p, i) => [p[0] - before[i][0], p[1] - before[i][1]]), want = [Math.round(60 / k), Math.round(20 / k)];
+    check('Housing book: dragging one of the picked pieces moves both by the same amount and leaves the third where it was', Math.abs(moved[0][0] - want[0]) <= 1 && Math.abs(moved[0][1] - want[1]) <= 1 && moved[1][0] === moved[0][0] && moved[1][1] === moved[0][1] && moved[2][0] === 0 && moved[2][1] === 0, JSON.stringify({ before, after, want }));
+    await mq.keyboard.press('ArrowRight'); await mq.keyboard.press('ArrowRight');
+    const nudged = await got();
+    check('Housing book: arrow keys nudge the whole group', nudged[0][0] === after[0][0] + 2 && nudged[1][0] === after[1][0] + 2 && nudged[2][0] === after[2][0], JSON.stringify({ after, nudged }));
+    await mq.keyboard.press('Delete'); await new Promise(r => setTimeout(r, 300));
+    check('Housing book: Delete removes every picked piece and keeps the other', (await got()).length === 1);
+    await mq.close();
+  }
   await tabByTitle('Character book'); await settle();
   check('Housing book: back to the Character book shows the character tabs again', (await page.$$eval('.tab', t => t.map(x => x.title))).includes('Body') && (await page.$eval('#preview', c => getComputedStyle(c).display)) !== 'none');
 }
