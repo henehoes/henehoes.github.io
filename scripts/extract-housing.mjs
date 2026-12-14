@@ -46,8 +46,12 @@ function draw(dst, s, x, y, flip) {
 //           straight in public/housing/catalog.json (and here, to keep the two in step) with no re-extraction.
 // Owner, 2026-12-13: both homes 1260x670. Yellow is centred; Kerning starts at y=329 (the home sits about 20% higher; its sky is drawn only
 // from row 190 down, so do not start the crop above that).
+// Each home is two pictures of the whole map: the scene (tiles, objects, the backgrounds flagged front) with transparent sky, and `back` (the sky and
+// hills). The app draws `back` first, `backShift` map pixels lower than the map has it (owner, 2026-12-13: the Yellow Mushroom House's background was
+// too high, "about 25% lower", only the upper part of the hill showing as in the game; 168 = 25% of the 670 crop height). backShift is a plain number
+// in public/housing/catalog.json: change it there (and here) with no re-extraction.
 const HOMES = [
-  { key: 'yellow-mushroom-house', name: 'Yellow Mushroom House', mapId: '010001008', origin: [330, 190], crop: [74, 136, 1260, 670] }, // map picture 1408x942
+  { key: 'yellow-mushroom-house', name: 'Yellow Mushroom House', mapId: '010001008', origin: [330, 190], crop: [74, 136, 1260, 670], backShift: 168 }, // map picture 1408x942
   { key: 'kerning-apartment', name: 'Kerning City Apartment', mapId: '010003008', origin: [300, 230], crop: [70, 295, 1260, 670] }, // map picture 1400x1061 (y 329 -> 295: 34 = 5% of 670, to show more of the upper part, 2026-12-13)
 ];
 const maps = openWz('Map/Map/Map0/Map0_000.wz').getWzDirectory();
@@ -57,7 +61,8 @@ for (const h of STATES_ONLY ? [] : HOMES) {
   const info = img.getFromPath('info');
   const L = num(info, 'VRLeft'), T = num(info, 'VRTop'), R = num(info, 'VRRight'), B = num(info, 'VRBottom');
   const dst = { w: R - L, h: B - T, data: new Uint8Array((R - L) * (B - T) * 4) };
-  const put = (s, x, y, flip = false) => { if (s) draw(dst, s, Math.round(x - (flip ? s.w - s.o[0] : s.o[0]) - L), Math.round(y - s.o[1] - T), flip); };
+  const back = { w: dst.w, h: dst.h, data: new Uint8Array(dst.data.length) }; // the sky and hills on their own, so the app can lower them (backShift) without a new picture
+  const put = (s, x, y, flip = false, to = dst) => { if (s) draw(to, s, Math.round(x - (flip ? s.w - s.o[0] : s.o[0]) - L), Math.round(y - s.o[1] - T), flip); };
   const front = [];
   for (const b of img.getFromPath('back')?.wzProperties() ?? []) { // backgrounds
     const bS = str(b, 'bS'); if (!bS) continue;
@@ -66,8 +71,8 @@ for (const h of STATES_ONLY ? [] : HOMES) {
     const cx = num(b, 'cx') || s.w, cy = num(b, 'cy') || s.h;
     const xs = type === 1 || type === 3 ? Array.from({ length: Math.ceil(dst.w / cx) + 3 }, (_, k) => (Math.floor((L - bx) / cx) + k) * cx) : [0];
     const ys = type === 2 || type === 3 ? Array.from({ length: Math.ceil(dst.h / cy) + 3 }, (_, k) => (Math.floor((T - by) / cy) + k) * cy) : [0];
-    const job = () => { for (const dx of xs) for (const dy of ys) put(s, bx + dx, by + dy); };
-    if (num(b, 'front')) front.push(job); else job();
+    const isFront = !!num(b, 'front'), job = () => { for (const dx of xs) for (const dy of ys) put(s, bx + dx, by + dy, false, isFront ? dst : back); }; // the ordinary backgrounds go to the back picture, the ones flagged front over the scene
+    if (isFront) front.push(job); else job();
   }
   for (let l = 0; l < 8; l++) { // layers: tiles, then objects
     const lay = img.getFromPath(`${l}`); if (!lay) continue;
@@ -84,7 +89,8 @@ for (const h of STATES_ONLY ? [] : HOMES) {
   // The whole map picture is stored; the app crops it (see HOMES above). Convert it to lossless WebP afterwards (cwebp -lossless -z 6) and fix
   // the path in public/housing/catalog.json to .webp.
   writeFileSync(`${OUT}/homes/${h.key}.png`, toPng(dst.w, dst.h, dst.data));
-  homes.push({ id: h.key, name: h.name, mapId: h.mapId, file: `housing/homes/${h.key}.png`, width: dst.w, height: dst.h, origin: { x: h.origin[0], y: h.origin[1] }, crop: { x: h.crop[0], y: h.crop[1], w: h.crop[2], h: h.crop[3] } });
+  writeFileSync(`${OUT}/homes/${h.key}-back.png`, toPng(back.w, back.h, back.data));
+  homes.push({ id: h.key, name: h.name, mapId: h.mapId, file: `housing/homes/${h.key}.png`, back: `housing/homes/${h.key}-back.png`, backShift: h.backShift ?? 0, width: dst.w, height: dst.h, origin: { x: h.origin[0], y: h.origin[1] }, crop: { x: h.crop[0], y: h.crop[1], w: h.crop[2], h: h.crop[3] } });
   console.log(h.name, `picture ${dst.w}x${dst.h}, crop ${h.crop.join(',')}`);
 }
 

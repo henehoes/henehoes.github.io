@@ -372,7 +372,7 @@ input { font: inherit; border-radius: 0; }
 #housing:focus-visible { box-shadow: inset 0 0 0 2px var(--maple); }
 .grid.homes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .home-card .art-box { overflow: hidden; } /* as tall as the crop's shape makes the thumbnail */
-.home-thumb { width: 100%; display: block; background-repeat: no-repeat; } /* the crop of the whole-map picture, set in housing.js */
+.home-thumb { width: 100%; height: auto; display: block; } /* a canvas drawn in housing.js: the home's crop */
 .card:disabled { opacity: .45; cursor: not-allowed; }
 .text-fields { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin-bottom: 8px; padding: 3px; }
 .text-field { display: flex; align-items: center; gap: 8px; font: 13px var(--font-pixel); color: var(--bench-dim); }

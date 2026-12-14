@@ -71,11 +71,7 @@ export function renderContent(c, tab, matches, changed) {
   if (tab === 'homes') {
     const grid = h.el('div', { className: 'grid homes' });
     for (const home of data.homes.filter(x => matches(x.name))) {
-      // the card shows just the crop of the whole-map picture (a background, scaled so the crop fills the card's width)
-      const img = h.el('div', { className: 'home-thumb', role: 'img', 'aria-label': home.name });
-      img.style.backgroundImage = `url("${assetUrl(home.file)}")`; img.style.backgroundSize = `${home.picW / home.crop.w * 100}% auto`;
-      img.style.backgroundPosition = `${home.crop.w < home.picW ? home.crop.x / (home.picW - home.crop.w) * 100 : 0}% ${home.crop.h < home.picH ? home.crop.y / (home.picH - home.crop.h) * 100 : 0}%`;
-      img.style.aspectRatio = `${home.crop.w} / ${home.crop.h}`;
+      const img = homeThumb(home); // the card shows just the crop, drawn the same way as the stage
       const b = h.el('button', { className: 'card home-card', type: 'button' }, h.el('span', { className: 'art-box' }, img), h.el('span', { className: 'label', textContent: home.name }));
       b.title = home.name;
       b.setAttribute('aria-pressed', String(homeOf().id === home.id));
@@ -209,6 +205,33 @@ export function renderStage() {
 export const hideStage = () => { for (const e of [canvas, flipBtn, stateBtn, delBtn, countEl]) if (e) e.style.display = 'none'; if (data) resetStageSize(); };
 export const showStage = () => { for (const e of [canvas, flipBtn, stateBtn, delBtn, countEl]) if (e) e.style.display = ''; draw(); };
 
+// A home is two pictures of the whole map: `back` (the sky and hills) and the scene on top of it (transparent where the sky shows). The sky and hills
+// are drawn home.backShift map pixels lower than the map has them (so, say, only the upper part of the hill shows). If that leaves a gap above them, it is
+// filled with the sky's own top edge carried upward (a soft horizontal gradient of its first rows). g is already set so saved coordinates are its units.
+const ready = i => !!i && i.complete && i.naturalWidth > 0;
+function skyEdge(img) { // the picture's top rows, averaged into 24 colours across (cached on the picture)
+  if (img._edge) return img._edge;
+  const c = document.createElement('canvas'); c.width = 24; c.height = 1; const x = c.getContext('2d'); x.imageSmoothingQuality = 'high';
+  x.drawImage(img, 0, 0, img.naturalWidth, 4, 0, 0, 24, 1);
+  const d = x.getImageData(0, 0, 24, 1).data; return (img._edge = Array.from({ length: 24 }, (_, i) => `rgb(${d[i * 4]},${d[i * 4 + 1]},${d[i * 4 + 2]})`));
+}
+function paintHome(g, home, back, front) {
+  const { crop } = home, shift = home.backShift ?? 0;
+  if (ready(back)) {
+    const sy = crop.y - shift, gap = Math.max(0, -sy);
+    if (gap) { const grd = g.createLinearGradient(home.left, 0, home.left + home.width, 0); skyEdge(back).forEach((c, i, a) => grd.addColorStop(i / (a.length - 1), c)); g.fillStyle = grd; g.fillRect(home.left, home.top, home.width, gap + 1); }
+    g.drawImage(back, crop.x, Math.max(sy, 0), crop.w, crop.h - gap, home.left, home.top + gap, home.width, home.height - gap);
+  }
+  if (ready(front)) g.drawImage(front, crop.x, crop.y, crop.w, crop.h, home.left, home.top, home.width, home.height);
+}
+function homeThumb(home) { // a canvas the width of the card (drawn at twice the size so it stays sharp)
+  const c = document.createElement('canvas'); c.className = 'home-thumb'; c.setAttribute('role', 'img'); c.setAttribute('aria-label', home.name);
+  const W = 330, k = W / home.width; c.width = W; c.height = Math.round(home.height * k); c.style.aspectRatio = `${home.width} / ${home.height}`;
+  const load = f => { const i = loadCors(new Image()); i.onload = go; i.src = assetUrl(f); return i; };
+  const go = () => { if (!ready(back) || !ready(front)) return; const g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.setTransform(k, 0, 0, k, -home.left * k, -home.top * k); paintHome(g, home, back, front); c.dataset.ready = '1'; };
+  const back = load(home.back), front = load(home.file);
+  return c;
+}
 const bounds = (p, f) => { const a = artOf(p, f); return { left: p.flip ? p.x - (a.w - a.ox) : p.x - a.ox, top: p.y - a.oy, w: a.w, h: a.h }; };
 export function draw() {
   if (!canvas || !data) return;
@@ -219,7 +242,7 @@ export function draw() {
   const g = canvas.getContext('2d');
   g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
   g.setTransform(d * view.s, 0, 0, d * view.s, d * view.ox, d * view.oy);
-  const base = pic(home.file); if (base.complete && base.naturalWidth) g.drawImage(base, home.crop.x, home.crop.y, home.crop.w, home.crop.h, home.left, home.top, home.width, home.height);
+  paintHome(g, home, pic(home.back), pic(home.file));
   for (const p of layout()) {
     const a = artOf(p), img = pic(a.file); if (!img.complete || !img.naturalWidth) continue;
     g.save(); g.translate(p.x, p.y); if (p.flip) g.scale(-1, 1); g.drawImage(img, -a.ox, -a.oy); g.restore();
