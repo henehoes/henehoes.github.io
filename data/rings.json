@@ -653,7 +653,6 @@
    "w": 112,
    "h": 86,
    "design": 30,
-   "released": false,
    "text": {
     "value": "Maple",
     "colour": "#ffffff",
@@ -2851,7 +2850,6 @@
    "w": 143,
    "h": 30,
    "design": 19,
-   "released": false,
    "tag": {
     "dir": "sprites/ring/tag/1112161",
     "source": "cut from the sample picture",
